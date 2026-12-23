@@ -1,0 +1,136 @@
+{
+  "id": "l_hasselti",
+  "slug": "l-hasselti",
+  "scientificName": "Latrodectus hasselti",
+  "commonNames": [
+    "Redback spider",
+    "Australian black widow"
+  ],
+  "venomGroup": "spider",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Arthropoda",
+    "class": "Arachnida",
+    "order": "Araneae",
+    "family": "Theridiidae",
+    "genus": "Latrodectus",
+    "species": "hasselti",
+    "subspecies": [],
+    "ncbiTaxId": 256736,
+    "whoCategory": "not_applicable"
+  },
+  "regions": [
+    "Australia",
+    "Japan",
+    "Southeast Asia"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "autonomic"
+  ],
+  "toxinFamilyIds": [
+    "Latrotoxin",
+    "ICK"
+  ],
+  "summary": "Closely related to North American black widows; female redback spiders cause painful systemic latrodectism mediated by pore-forming α-latrotoxin inducing massive presynaptic neurotransmitter release.",
+  "distribution": {
+    "text": "Native across mainland Australia and Tasmania; introduced populations established in Japan, New Zealand, and parts of Southeast Asia.",
+    "refIds": [
+      "pmid_11174232"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Venom pharmacology",
+      "finding": "Dominated functionally by α-latrotoxin (~130 kDa), which forms Ca²⁺-permeable presynaptic pores triggering exhaustive catecholamine and acetylcholine exocytosis.",
+      "refIds": [
+        "pmid_22001442"
+      ]
+    },
+    {
+      "population": "Clinical correlation",
+      "finding": "Severe envenoming manifests primarily as refractory pain and localized/generalized autonomic dysfunction rather than fatal collapse.",
+      "refIds": [
+        "pmid_11174232"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Severe increasing local pain radiating proximally, localized diaphoresis (classic patch sweating), hypertension, nausea, and muscle cramping.",
+    "symptoms": [
+      "Intense escalating pain lasting hours to days",
+      "Localized sweating and piloerection",
+      "Hypertension, tachycardia, nausea",
+      "Muscle rigidity and malaise"
+    ],
+    "onset": "Minutes to 1–2 hours",
+    "refIds": [
+      "pmid_11174232"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "csl_redback"
+    ],
+    "hasEffectiveAntivenom": "yes",
+    "notes": [
+      {
+        "text": "Seqirus/bioCSL Redback Spider Antivenom (equine F(ab')2) is available in Australia for severe refractory latrodectism.",
+        "antivenomIds": [
+          "csl_redback"
+        ],
+        "refIds": [
+          "pmid_11174232"
+        ],
+        "evidenceType": "efficacy"
+      }
+    ]
+  },
+  "notableToxins": [
+    "α-Latrotoxin",
+    "Low-MW ICK peptides"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_22001442"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_11174232"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (3 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A256736%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 256736",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=256736"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Tiny cheliceral fangs",
+    "activity": "Nocturnal web-builder",
+    "maxLength": "~10 mm body length (female)",
+    "habitat": "Dry sheltered sites, sheds, outdoor furniture, garden debris",
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "mapCoords": [
+    138.6,
+    -34.9
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 3,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A256736%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

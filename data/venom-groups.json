@@ -70,5 +70,13 @@
     "folder": "hymenoptera",
     "description": "Eusocial insects producing venoms rich in melittin, mastoparans, phospholipases, hyaluronidase, and allergenic peptides.",
     "deliveryMechanism": "Modified ovipositor stinger"
+  },
+  {
+    "id": "fish",
+    "label": "Venomous Fish",
+    "pluralLabel": "Venomous Fish",
+    "folder": "fish",
+    "description": "Marine and freshwater fishes delivering pore-forming cytolysins and pain-inducing protein toxins via dorsal, opercular, or caudal spines.",
+    "deliveryMechanism": "Grooved venomous fin spines connected to basal venom glands"
   }
 ]

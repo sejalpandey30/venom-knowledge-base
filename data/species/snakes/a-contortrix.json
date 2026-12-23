@@ -1,0 +1,151 @@
+{
+  "id": "a_contortrix",
+  "slug": "a-contortrix",
+  "scientificName": "Agkistrodon contortrix",
+  "commonNames": [
+    "Eastern copperhead",
+    "Copperhead"
+  ],
+  "venomGroup": "snake",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Viperidae",
+    "subfamily": "Crotalinae",
+    "genus": "Agkistrodon",
+    "species": "contortrix",
+    "subspecies": [],
+    "whoCategory": "2",
+    "ncbiTaxId": 8720
+  },
+  "regions": [
+    "North America",
+    "United States"
+  ],
+  "primaryVenomTypes": [
+    "cytotoxic",
+    "hemotoxic",
+    "anticoagulant"
+  ],
+  "toxinFamilyIds": [
+    "SVMP",
+    "SVSP",
+    "PLA2",
+    "DIS",
+    "LAAO"
+  ],
+  "summary": "The most frequently biting venomous snake in the eastern United States; causes painful local edema and tissue injury with very low fatality rate and rich disintegrin (contortrostatin) research value.",
+  "distribution": {
+    "text": "Eastern and central United States from southern New England to Florida panhandle and west to Texas and Kansas.",
+    "refIds": [
+      "pmid_27983581"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Eastern US",
+      "finding": "Dominated by PLA2, SVMP, SVSP, and disintegrins; generally lower proteolytic/lethal potency than rattlesnakes or cottonmouths.",
+      "refIds": [
+        "pmid_27983581"
+      ]
+    },
+    {
+      "population": "Disintegrin biology",
+      "finding": "Source of contortrostatin, a homodimeric RGD disintegrin studied extensively for anti-angiogenic and anti-metastatic integrin blockade.",
+      "refIds": [
+        "pmid_24211403"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Moderate-to-severe local pain, swelling, and ecchymosis extending along the bitten extremity; systemic coagulopathy and mortality are rare.",
+    "symptoms": [
+      "Immediate burning local pain",
+      "Progressive limb swelling and bruising",
+      "Occasional blistering or mild thrombocytopenia",
+      "Rare systemic toxicity or mortality"
+    ],
+    "onset": "Minutes to 1 hour",
+    "refIds": [
+      "pmid_27983581"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "crofab"
+    ],
+    "hasEffectiveAntivenom": "yes",
+    "notes": [
+      {
+        "text": "CroFab effectively cross-neutralizes copperhead envenoming and accelerates limb recovery in moderate-to-severe bites.",
+        "antivenomIds": [
+          "crofab"
+        ],
+        "refIds": [
+          "pmid_27983581"
+        ],
+        "evidenceType": "cross_neutralization"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Contortrostatin (disintegrin)",
+    "Fibrinolytic SVSPs",
+    "P-I/P-III SVMPs"
+  ],
+  "therapeutics": [
+    {
+      "name": "Contortrostatin (integrin antagonist research)",
+      "sourceToxin": "Disintegrin (homodimeric RGD)",
+      "status": "preclinical",
+      "indication": "Experimental αvβ3/αIIbβ3 integrin inhibitor studied in tumor angiogenesis and metastasis models",
+      "refIds": [
+        "pmid_24211403"
+      ]
+    }
+  ],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_27983581"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_24211403"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (7 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8720%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8720",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8720"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Solenoglyph (hinged front fangs)",
+    "activity": "Nocturnal / crepuscular",
+    "maxLength": "0.6–1.3 m",
+    "habitat": "Deciduous forests, rocky hillsides, woodlots, suburban edges",
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "mapCoords": [
+    -83.0,
+    35.5
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 7,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8720%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

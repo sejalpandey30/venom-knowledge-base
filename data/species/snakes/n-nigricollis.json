@@ -2,7 +2,9 @@
   "id": "n_nigricollis",
   "slug": "n-nigricollis",
   "scientificName": "Naja nigricollis",
-  "commonNames": ["Black-necked spitting cobra"],
+  "commonNames": [
+    "Black-necked spitting cobra"
+  ],
   "venomGroup": "snake",
   "taxonomy": {
     "kingdom": "Animalia",
@@ -16,61 +18,172 @@
     "ncbiTaxId": 8654,
     "whoCategory": "1"
   },
-  "regions": ["Nigeria", "West Africa"],
-  "primaryVenomTypes": ["cytotoxic", "anticoagulant"],
-  "toxinFamilyIds": ["3FTx", "PLA2"],
+  "regions": [
+    "Nigeria",
+    "West Africa"
+  ],
+  "primaryVenomTypes": [
+    "cytotoxic",
+    "anticoagulant"
+  ],
+  "toxinFamilyIds": [
+    "3FTx",
+    "PLA2"
+  ],
   "summary": "A West African spitting cobra. Venom is rich in three-finger toxins and PLA2, and its anticoagulant effect is driven by PLA2.",
   "distribution": {
     "text": "Studied from Nigeria; African spitting cobras (N. nigricollis, N. katiensis, N. nubiae, N. mossambica, N. pallida) share similar compositional trends.",
-    "refIds": ["dingwoke_2021_toxicon", "pmid_21171584"]
+    "refIds": [
+      "dingwoke_2021_toxicon",
+      "pmid_21171584"
+    ]
   },
   "composition": [
     {
       "population": "Nigeria (proteome)",
       "finding": "3FTx 41% and PLA2 37% of venom proteins, across 12 protein families.",
-      "refIds": ["dingwoke_2021_toxicon"]
+      "refIds": [
+        "dingwoke_2021_toxicon"
+      ]
     },
     {
       "population": "African spitting cobras",
       "finding": "Venomics of five species showed similar compositional trends.",
-      "refIds": ["pmid_21171584"]
+      "refIds": [
+        "pmid_21171584"
+      ]
     },
     {
       "population": "Coagulation",
       "finding": "Anticoagulant activity is mediated by PLA2 and reduced by varespladib, but not by marimastat.",
-      "refIds": ["kazandjian_nnigricollis"]
+      "refIds": [
+        "kazandjian_nnigricollis"
+      ]
     }
   ],
   "quantified": [
-    { "toxinFamilyId": "3FTx", "population": "Nigeria", "percentage": 41, "basis": "proteome", "refId": "dingwoke_2021_toxicon" },
-    { "toxinFamilyId": "PLA2", "population": "Nigeria", "percentage": 37, "basis": "proteome", "refId": "dingwoke_2021_toxicon" }
+    {
+      "toxinFamilyId": "3FTx",
+      "population": "Nigeria",
+      "percentage": 41,
+      "basis": "proteome",
+      "refId": "dingwoke_2021_toxicon"
+    },
+    {
+      "toxinFamilyId": "PLA2",
+      "population": "Nigeria",
+      "percentage": 37,
+      "basis": "proteome",
+      "refId": "dingwoke_2021_toxicon"
+    }
   ],
   "antivenom": {
-    "coveredByIds": ["echitab_plus_icp"],
+    "coveredByIds": [
+      "echitab_plus_icp"
+    ],
     "hasEffectiveAntivenom": "yes",
     "notes": [
       {
         "text": "EchiTAb-Plus-ICP (made from Nigerian E. ocellatus, B. arietans and N. nigricollis venoms) neutralized dermonecrotic and PLA2 activities of all African Naja venoms tested.",
-        "antivenomIds": ["echitab_plus_icp"],
-        "refIds": ["pmid_21171584"],
+        "antivenomIds": [
+          "echitab_plus_icp"
+        ],
+        "refIds": [
+          "pmid_21171584"
+        ],
         "evidenceType": "efficacy"
       },
       {
         "text": "It eliminated lethality of N. nigricollis, N. mossambica and N. pallida venoms, but not N. nubiae or N. katiensis.",
-        "antivenomIds": ["echitab_plus_icp"],
-        "refIds": ["pmid_21171584"],
+        "antivenomIds": [
+          "echitab_plus_icp"
+        ],
+        "refIds": [
+          "pmid_21171584"
+        ],
         "evidenceType": "cross_neutralization"
       }
     ]
   },
-  "notableToxins": ["Cytotoxic 3FTxs", "Anticoagulant PLA2 (varespladib-sensitive)"],
+  "notableToxins": [
+    "Cytotoxic 3FTxs",
+    "Anticoagulant PLA2 (varespladib-sensitive)"
+  ],
   "paperRefs": [
-    { "label": "S1", "refId": "dingwoke_2021_toxicon" },
-    { "label": "S2", "refId": "pmid_21171584" },
-    { "label": "S3", "refId": "kazandjian_nnigricollis" }
+    {
+      "label": "S1",
+      "refId": "dingwoke_2021_toxicon"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_21171584"
+    },
+    {
+      "label": "S3",
+      "refId": "kazandjian_nnigricollis"
+    },
+    {
+      "label": "S4",
+      "refId": "pmid_33790309"
+    },
+    {
+      "label": "S5",
+      "refId": "source_pdf_n_nigricollis"
+    }
   ],
   "externalLinks": [
-    { "label": "NCBI Taxonomy 8654", "source": "NCBI Taxonomy", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8654" }
+    {
+      "label": "UniProt Tox-Prot (4 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8654%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8654",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8654"
+    }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-22",
+  "clinical": {
+    "summary": "Unlike classic neurotoxic cobras, spitting cobra bites produce prominent cytotoxic dermonecrosis with minimal neurotoxicity; venom spat into eyes causes acute ophthalmia.",
+    "symptoms": [
+      "Severe local pain, blistering, and progressive dermonecrosis",
+      "PLA2-mediated anticoagulant effects (mild oozing/bruising)",
+      "Ocular pain, conjunctivitis, and corneal injury if venom enters eyes"
+    ],
+    "onset": "Minutes to hours",
+    "refIds": [
+      "dingwoke_2021_toxicon",
+      "kazandjian_nnigricollis"
+    ],
+    "needsDetail": false
+  },
+  "uniprotData": {
+    "reviewedVenomProteins": 4,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8654%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "iucnStatus": "Least Concern",
+  "fieldGuide": {
+    "iucnStatus": "Least Concern",
+    "authority": "Reinhardt, 1843",
+    "fangType": "Proteroglyph (modified for venom spitting)",
+    "habitat": "Savanna, woodland edges, agricultural areas, human settlements",
+    "activity": "Nocturnal / crepuscular",
+    "maxLength": "1.2–2.2 m"
+  },
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Black-necked_spitting_cobra",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    15.0,
+    6.0
+  ],
+  "toxicology": {
+    "untreatedMortality": "~5–10% untreated (historical estimates); severe local necrosis and venom ophthalmia common",
+    "ld50": []
+  },
+  "sourcePdf": {
+    "label": "Black-necked spitting cobra profile source",
+    "url": "/sources/Black-necked_spitting_cobra.pdf"
+  }
 }

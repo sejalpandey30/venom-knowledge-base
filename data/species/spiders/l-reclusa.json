@@ -1,0 +1,137 @@
+{
+  "id": "l_reclusa",
+  "slug": "l-reclusa",
+  "scientificName": "Loxosceles reclusa",
+  "commonNames": [
+    "Brown recluse spider",
+    "Fiddleback spider",
+    "Violin spider"
+  ],
+  "venomGroup": "spider",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Arthropoda",
+    "class": "Arachnida",
+    "order": "Araneae",
+    "family": "Loxoscelidae",
+    "genus": "Loxosceles",
+    "species": "reclusa",
+    "subspecies": [],
+    "whoCategory": "not_applicable",
+    "ncbiTaxId": 6921
+  },
+  "regions": [
+    "North America",
+    "United States"
+  ],
+  "primaryVenomTypes": [
+    "cytotoxic",
+    "hemotoxic"
+  ],
+  "toxinFamilyIds": [
+    "SMaseD",
+    "HYAL",
+    "ICK"
+  ],
+  "summary": "Medically significant North American recluse spider whose sphingomyelinase D (phospholipase D) toxin induces dermonecrotic loxoscelism and rare systemic complement-mediated hemolysis.",
+  "distribution": {
+    "text": "South-central and Midwestern United States (especially Missouri, Arkansas, Kansas, Oklahoma, Tennessee, Texas).",
+    "refIds": [
+      "pmid_19689420"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Core dermonecrotic toxin",
+      "finding": "Sphingomyelinase D (SMaseD / phospholipase D, ~32 kDa) is necessary and sufficient to trigger dermonecrosis, neutrophil recruitment, and thrombosis.",
+      "refIds": [
+        "pmid_15926888",
+        "pmid_37739813"
+      ]
+    },
+    {
+      "population": "Accessory enzymes",
+      "finding": "Contains hyaluronidase spreading factor, metalloproteases, and insecticidal ICK peptides.",
+      "refIds": [
+        "pmid_19689420"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Most bites remain mild and self-limiting; a minority progress to painful necrotic skin ulcers (cutaneous loxoscelism) or rare systemic hemolysis/AKI (especially in children).",
+    "symptoms": [
+      "Erythema with central pale/violaceous zone",
+      "Delayed painful necrotic ulcer formation",
+      "Rare fever, rash, and intravascular hemolysis",
+      "Occasional coagulopathy / AKI in systemic cases"
+    ],
+    "onset": "Delayed (hours to 2–3 days)",
+    "refIds": [
+      "pmid_19689420"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [],
+    "hasEffectiveAntivenom": "no",
+    "notes": [
+      {
+        "text": "No FDA-approved antivenom exists for North American Loxosceles reclusa (distinct from South American Soro Antiloxoscélico used for L. intermedia/laeta); management is supportive wound care and monitoring for hemolysis.",
+        "refIds": [
+          "pmid_19689420"
+        ],
+        "evidenceType": "gap"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Sphingomyelinase D (SMaseD / PLD)",
+    "Hyaluronidase"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_15926888"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_37739813"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_19689420"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (4 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6921%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 6921",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=6921"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Cheliceral fangs (very small)",
+    "activity": "Nocturnal; reclusive",
+    "maxLength": "6–20 mm leg span",
+    "habitat": "Undisturbed closets, cardboard boxes, woodpiles, rock crevices",
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "mapCoords": [
+    -92.5,
+    36.0
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 4,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6921%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

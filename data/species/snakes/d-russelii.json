@@ -2,7 +2,9 @@
   "id": "d_russelii",
   "slug": "d-russelii",
   "scientificName": "Daboia russelii",
-  "commonNames": ["Russell's viper"],
+  "commonNames": [
+    "Russell's viper"
+  ],
   "venomGroup": "snake",
   "taxonomy": {
     "kingdom": "Animalia",
@@ -17,95 +19,319 @@
     "ncbiTaxId": 8707,
     "whoCategory": "1"
   },
-  "regions": ["India", "Sri Lanka", "South Asia"],
-  "primaryVenomTypes": ["hemotoxic", "procoagulant", "neurotoxic", "nephrotoxic", "myotoxic"],
-  "toxinFamilyIds": ["PLA2", "SVMP", "SVSP", "CTL", "Kunitz"],
+  "regions": [
+    "India",
+    "Sri Lanka",
+    "South Asia"
+  ],
+  "primaryVenomTypes": [
+    "hemotoxic",
+    "procoagulant",
+    "neurotoxic",
+    "nephrotoxic",
+    "myotoxic"
+  ],
+  "toxinFamilyIds": [
+    "PLA2",
+    "SVMP",
+    "SVSP",
+    "CTL",
+    "Kunitz"
+  ],
   "summary": "Near pan-India distribution and arguably India's deadliest snake. Venom composition and clinical picture vary by region, and antivenom is raised from southern Indian venom.",
   "distribution": {
     "text": "Widespread across South Asia (Pakistan, India, Bangladesh, Nepal, Sri Lanka, Bhutan). In India it occurs in all biogeographic zones except the Trans-Himalayas, most of the Northeast and the islands.",
-    "refIds": ["archtox_2024_drusselii", "pmc7993602"]
+    "refIds": [
+      "archtox_2024_drusselii",
+      "pmc7993602"
+    ]
   },
   "composition": [
     {
       "population": "Across South Asia",
       "finding": "PLA2 is the most abundant toxin family across geographic boundaries.",
-      "refIds": ["archtox_2024_drusselii"]
+      "refIds": [
+        "archtox_2024_drusselii"
+      ]
     },
     {
       "population": "South India",
       "finding": "Neurotoxic PLA2 contributes about 30% of the proteome.",
-      "refIds": ["ijms_2025_drusselii"]
+      "refIds": [
+        "ijms_2025_drusselii"
+      ]
     },
     {
       "population": "Kerala vs Tamil Nadu",
       "finding": "52 proteins from 14 families (Irula) versus 61 from 17 families (Western Ghats).",
-      "refIds": ["ijms_2025_drusselii"]
+      "refIds": [
+        "ijms_2025_drusselii"
+      ]
     },
     {
       "population": "Adults",
       "finding": "PLA2 20.4%, C-type lectin 20.2%, SVSP 15%, Kunitz 13.3%, SVMP 11.4%.",
-      "refIds": ["bmcbiol_2024_ontogeny"]
+      "refIds": [
+        "bmcbiol_2024_ontogeny"
+      ]
     },
     {
       "population": "Neonates and juveniles",
       "finding": "PLA2 about 39-44% and SVSP about 39%.",
-      "refIds": ["bmcbiol_2024_ontogeny"]
+      "refIds": [
+        "bmcbiol_2024_ontogeny"
+      ]
     },
     {
       "population": "Sri Lanka vs India",
       "finding": "Venom proteomes compared to test Indian antivenom on Sri Lankan venom.",
-      "refIds": ["pmid_33995514"]
+      "refIds": [
+        "pmid_33995514"
+      ]
     }
   ],
   "quantified": [
-    { "toxinFamilyId": "PLA2", "population": "Adults", "percentage": 20.4, "basis": "proteome", "refId": "bmcbiol_2024_ontogeny" },
-    { "toxinFamilyId": "CTL", "population": "Adults", "percentage": 20.2, "basis": "proteome", "refId": "bmcbiol_2024_ontogeny" },
-    { "toxinFamilyId": "SVSP", "population": "Adults", "percentage": 15.0, "basis": "proteome", "refId": "bmcbiol_2024_ontogeny" },
-    { "toxinFamilyId": "Kunitz", "population": "Adults", "percentage": 13.3, "basis": "proteome", "refId": "bmcbiol_2024_ontogeny" },
-    { "toxinFamilyId": "SVMP", "population": "Adults", "percentage": 11.4, "basis": "proteome", "refId": "bmcbiol_2024_ontogeny" },
-    { "toxinFamilyId": "PLA2", "population": "Neonates/juveniles", "minPct": 39, "maxPct": 44, "basis": "proteome", "refId": "bmcbiol_2024_ontogeny" },
-    { "toxinFamilyId": "SVSP", "population": "Neonates/juveniles", "percentage": 39, "basis": "proteome", "refId": "bmcbiol_2024_ontogeny" }
+    {
+      "toxinFamilyId": "PLA2",
+      "population": "Adults",
+      "percentage": 20.4,
+      "basis": "proteome",
+      "refId": "bmcbiol_2024_ontogeny"
+    },
+    {
+      "toxinFamilyId": "CTL",
+      "population": "Adults",
+      "percentage": 20.2,
+      "basis": "proteome",
+      "refId": "bmcbiol_2024_ontogeny"
+    },
+    {
+      "toxinFamilyId": "SVSP",
+      "population": "Adults",
+      "percentage": 15.0,
+      "basis": "proteome",
+      "refId": "bmcbiol_2024_ontogeny"
+    },
+    {
+      "toxinFamilyId": "Kunitz",
+      "population": "Adults",
+      "percentage": 13.3,
+      "basis": "proteome",
+      "refId": "bmcbiol_2024_ontogeny"
+    },
+    {
+      "toxinFamilyId": "SVMP",
+      "population": "Adults",
+      "percentage": 11.4,
+      "basis": "proteome",
+      "refId": "bmcbiol_2024_ontogeny"
+    },
+    {
+      "toxinFamilyId": "PLA2",
+      "population": "Neonates/juveniles",
+      "minPct": 39,
+      "maxPct": 44,
+      "basis": "proteome",
+      "refId": "bmcbiol_2024_ontogeny"
+    },
+    {
+      "toxinFamilyId": "SVSP",
+      "population": "Neonates/juveniles",
+      "percentage": 39,
+      "basis": "proteome",
+      "refId": "bmcbiol_2024_ontogeny"
+    }
   ],
   "clinical": {
     "summary": "Hemostatic derangement with coagulopathy, internal hemorrhage, shock and organ failure; neurotoxicity, capillary leak, myotoxicity and acute kidney injury reported in some regions.",
-    "symptoms": ["Coagulopathy", "Internal hemorrhage", "Shock and organ failure", "Regional neurotoxicity", "Capillary leak syndrome", "Myotoxicity", "Acute kidney injury"],
-    "refIds": ["archtox_2024_drusselii", "pmc7993602"],
-    "needsDetail": false
+    "symptoms": [
+      "Coagulopathy",
+      "Internal hemorrhage",
+      "Shock and organ failure",
+      "Regional neurotoxicity",
+      "Capillary leak syndrome",
+      "Myotoxicity",
+      "Acute kidney injury",
+      "Delayed hypopituitarism (pituitary infarction / Sheehan-like syndrome) reported in up to ~29% of survivors in a landmark Lancet cohort."
+    ],
+    "refIds": [
+      "archtox_2024_drusselii",
+      "pmc7993602",
+      "pmid_2888987",
+      "pmid_21115460"
+    ],
+    "needsDetail": false,
+    "bedsideFindings": "Non-clotting blood (20WBCT), raised PT/INR, thrombocytopenia, raised creatinine."
   },
   "antivenom": {
-    "coveredByIds": ["indian_pav"],
+    "coveredByIds": [
+      "indian_pav"
+    ],
     "hasEffectiveAntivenom": "partial",
     "notes": [
       {
         "text": "Indian polyvalent antivenoms are raised against the Big Four, with Russell's viper venom from southern India.",
-        "antivenomIds": ["indian_pav"],
-        "refIds": ["pmc7993602"],
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "pmc7993602"
+        ],
         "evidenceType": "production"
       },
       {
         "text": "Commercial antivenom showed similar potency against most Indian populations, but efficacy against the north Indian population was lacking.",
-        "antivenomIds": ["indian_pav"],
-        "refIds": ["pmc7993602"],
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "pmc7993602"
+        ],
         "evidenceType": "gap"
       },
       {
         "text": "Region-specific venoms may need to be added to the immunization mix.",
-        "antivenomIds": ["indian_pav"],
-        "refIds": ["pmc7993602", "pmid_33995514"],
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "pmc7993602",
+          "pmid_33995514"
+        ],
         "evidenceType": "gap"
       }
     ]
   },
-  "notableToxins": ["RVV-X (Factor X activator, SVMP)", "Neurotoxic PLA2", "Kunitz protease inhibitors"],
+  "notableToxins": [
+    "RVV-X (Factor X activator, SVMP)",
+    "Neurotoxic PLA2",
+    "Kunitz protease inhibitors"
+  ],
   "paperRefs": [
-    { "label": "S1", "refId": "pmid_33995514" },
-    { "label": "S2", "refId": "pmc7993602" },
-    { "label": "S3", "refId": "bmcbiol_2024_ontogeny" },
-    { "label": "S4", "refId": "ijms_2025_drusselii" },
-    { "label": "S5", "refId": "archtox_2024_drusselii" }
+    {
+      "label": "S1",
+      "refId": "pmid_33995514"
+    },
+    {
+      "label": "S2",
+      "refId": "pmc7993602"
+    },
+    {
+      "label": "S3",
+      "refId": "bmcbiol_2024_ontogeny"
+    },
+    {
+      "label": "S4",
+      "refId": "ijms_2025_drusselii"
+    },
+    {
+      "label": "S5",
+      "refId": "archtox_2024_drusselii"
+    },
+    {
+      "label": "S6",
+      "refId": "pmid_32633232"
+    },
+    {
+      "label": "S7",
+      "refId": "pmid_32564899"
+    },
+    {
+      "label": "S8",
+      "refId": "pmid_36437303"
+    },
+    {
+      "label": "S9",
+      "refId": "pmid_2888987"
+    },
+    {
+      "label": "S10",
+      "refId": "pmid_21115460"
+    },
+    {
+      "label": "S11",
+      "refId": "pmid_27792190"
+    },
+    {
+      "label": "S12",
+      "refId": "source_pdf_d_russelii"
+    }
   ],
   "externalLinks": [
-    { "label": "NCBI Taxonomy 8707", "source": "NCBI Taxonomy", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8707" }
+    {
+      "label": "UniProt Tox-Prot (24 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8707%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8707",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8707"
+    }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-22",
+  "uniprotData": {
+    "reviewedVenomProteins": 24,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8707%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "fieldGuide": {
+    "authority": "(Shaw & Nodder, 1797)",
+    "fangType": "Solenoglyph (hinged front fangs)",
+    "medicalTier": "Tier 1 — Big Four (India)",
+    "habitat": "Farmland, grassland, scrub, rodent-rich agricultural land",
+    "activity": "Nocturnal / crepuscular",
+    "maxLength": "1.0–1.5 m",
+    "lookAlikes": [
+      "Other large vipers",
+      "Juvenile rat snakes / sand boas"
+    ],
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Russell%27s_viper",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    73.0,
+    27.0
+  ],
+  "toxicology": {
+    "venomYield": "130–250 mg adult typical (range 21–268 mg; juveniles mean 45 mg)",
+    "estimatedHumanLethalDose": "40–70 mg (estimated)",
+    "ld50": [
+      {
+        "value": "0.133 mg/kg",
+        "route": "IV",
+        "model": "Mouse",
+        "refIds": []
+      },
+      {
+        "value": "0.40 mg/kg",
+        "route": "IP",
+        "model": "Mouse",
+        "refIds": []
+      },
+      {
+        "value": "~0.75 mg/kg",
+        "route": "SC",
+        "model": "Mouse",
+        "refIds": []
+      }
+    ]
+  },
+  "therapeutics": [
+    {
+      "name": "dRVVT (Dilute Russell's Viper Venom Time)",
+      "sourceToxin": "SVMP Factor X activator (RVV-X)",
+      "status": "approved",
+      "indication": "Global standard hospital coagulation assay for detecting lupus anticoagulant / antiphospholipid syndrome",
+      "refIds": [
+        "pmid_27792190"
+      ]
+    }
+  ],
+  "sourcePdf": {
+    "label": "Russell's viper profile source",
+    "url": "/sources/Russell's_viper.pdf"
+  }
 }

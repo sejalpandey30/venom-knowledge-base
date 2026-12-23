@@ -1,0 +1,129 @@
+{
+  "id": "c_sculpturatus",
+  "slug": "c-sculpturatus",
+  "scientificName": "Centruroides sculpturatus",
+  "commonNames": [
+    "Arizona bark scorpion"
+  ],
+  "venomGroup": "scorpion",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Arthropoda",
+    "class": "Arachnida",
+    "order": "Scorpiones",
+    "family": "Buthidae",
+    "genus": "Centruroides",
+    "species": "sculpturatus",
+    "subspecies": [],
+    "whoCategory": "not_applicable",
+    "ncbiTaxId": 218467
+  },
+  "regions": [
+    "North America",
+    "United States",
+    "Mexico"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "autonomic"
+  ],
+  "toxinFamilyIds": [
+    "NaTx",
+    "ICK"
+  ],
+  "summary": "The most venomous scorpion in North America; β-scorpion toxins cause dramatic neuromuscular hyperactivity, roving eye movements (opsoclonus), and respiratory compromise in children, effectively reversed by Anascorp.",
+  "distribution": {
+    "text": "Sonoran Desert and surrounding regions of Arizona, southern Nevada, Utah, New Mexico, California, and northwestern Mexico.",
+    "refIds": [
+      "pmid_34357973"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Venom toxinome",
+      "finding": "Contains potent β-scorpion neurotoxins (e.g., CsE1/CsE5) that shift voltage-gated Na⁺ channel activation to hyperpolarized potentials, causing repetitive neuronal firing.",
+      "refIds": [
+        "pmid_29253655",
+        "pmid_34357973"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Severe burning pain, paresthesia, and cranial-nerve/neuromuscular excitation (roving eye movements, tongue fasciculations, stridor, agitation) peaking within hours.",
+    "symptoms": [
+      "Intense local pain and positive tap test",
+      "Roving eye movements (opsoclonus)",
+      "Hypersalivation and dysphagia",
+      "Muscle jerking and respiratory distress in children"
+    ],
+    "onset": "15 minutes to 4 hours",
+    "refIds": [
+      "pmid_34357973"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "anascorp"
+    ],
+    "hasEffectiveAntivenom": "yes",
+    "notes": [
+      {
+        "text": "Anascorp (equine F(ab')2) rapidly reverses severe pediatric neurotoxicity within hours.",
+        "antivenomIds": [
+          "anascorp"
+        ],
+        "refIds": [
+          "pmid_34357973"
+        ],
+        "evidenceType": "efficacy"
+      }
+    ]
+  },
+  "notableToxins": [
+    "CsE1 / CsE5 (β-scorpion NaTx)",
+    "K⁺ channel peptides"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_34357973"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_29253655"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (22 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A218467%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 218467",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=218467"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Telson stinger (aculeus)",
+    "activity": "Nocturnal",
+    "maxLength": "5–8 cm",
+    "habitat": "Desert bark crevices, rocks, walls, palm trees, indoor spaces",
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "mapCoords": [
+    -112.0,
+    33.4
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 22,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A218467%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

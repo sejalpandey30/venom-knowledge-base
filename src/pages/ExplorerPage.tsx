@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search } from 'lucide-react';
+import { Download, Search } from 'lucide-react';
 import { Button } from '@astryxdesign/core/Button';
 import { Code } from '@astryxdesign/core/Code';
 import { Heading } from '@astryxdesign/core/Heading';
@@ -13,8 +13,10 @@ import { ToggleButton } from '@astryxdesign/core/ToggleButton';
 import {
   DATASET,
   getToxinMap,
+  getVenomGroupMap,
   getVenomTypeMap,
 } from '@/lib/dataset';
+import { speciesListToCsv, triggerDownload } from '@/lib/export';
 import { expandQueryTerms, scoreSpecies } from '@/lib/search';
 import { HighlightText } from '@/components/HighlightText';
 import { SpeciesProfileView } from '@/components/SpeciesProfileView';
@@ -37,6 +39,7 @@ export function ExplorerPage() {
 
   const toxinMap = useMemo(() => getToxinMap(), []);
   const venomTypeMap = useMemo(() => getVenomTypeMap(), []);
+  const venomGroupMap = useMemo(() => getVenomGroupMap(), []);
 
   const options = useMemo(() => {
     const groups = Array.from(new Set(DATASET.species.map((s) => s.venomGroup))).sort();
@@ -151,7 +154,10 @@ export function ExplorerPage() {
               hasClear
               value={group || null}
               onChange={(value) => setGroup(value ?? '')}
-              options={options.groups.map((g) => ({ value: g, label: g }))}
+              options={options.groups.map((g) => ({
+                value: g,
+                label: venomGroupMap.get(g)?.pluralLabel ?? g,
+              }))}
             />
           )}
 
@@ -231,7 +237,47 @@ export function ExplorerPage() {
               onClick={clearFilters}
             />
           )}
+
+          <Button
+            label={`Export CSV (${results.length})`}
+            variant="secondary"
+            size="sm"
+            tooltip="Download filtered species as CSV"
+            icon={<Icon icon={Download} size="sm" />}
+            onClick={() =>
+              triggerDownload(
+                'venom-species-export.csv',
+                speciesListToCsv(results.map((r) => r.species)),
+                'text/csv;charset=utf-8'
+              )
+            }
+          />
         </div>
+
+        {/* Taxon group quick picks */}
+        {options.groups.length > 1 && (
+          <div className="atlas-chip-grid" role="group" aria-label="Filter by taxon group">
+            <ToggleButton
+              label={`All taxa (${DATASET.species.length})`}
+              size="sm"
+              isPressed={group === ''}
+              onPressedChange={() => setGroup('')}
+            />
+            {options.groups.map((g) => {
+              const active = group === g;
+              const count = DATASET.species.filter((s) => s.venomGroup === g).length;
+              return (
+                <ToggleButton
+                  key={g}
+                  label={`${venomGroupMap.get(g)?.pluralLabel ?? g} (${count})`}
+                  size="sm"
+                  isPressed={active}
+                  onPressedChange={() => setGroup(active ? '' : g)}
+                />
+              );
+            })}
+          </div>
+        )}
 
         {/* Toxin chips */}
         <div className="atlas-chip-grid" role="group" aria-label="Filter by toxin family">

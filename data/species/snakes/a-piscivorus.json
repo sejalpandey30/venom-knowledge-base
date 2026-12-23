@@ -1,0 +1,187 @@
+{
+  "id": "a_piscivorus",
+  "slug": "a-piscivorus",
+  "scientificName": "Agkistrodon piscivorus",
+  "commonNames": [
+    "Cottonmouth",
+    "Water moccasin"
+  ],
+  "venomGroup": "snake",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Viperidae",
+    "subfamily": "Crotalinae",
+    "genus": "Agkistrodon",
+    "species": "piscivorus",
+    "subspecies": [],
+    "ncbiTaxId": 8715,
+    "whoCategory": "2"
+  },
+  "regions": [
+    "North America"
+  ],
+  "primaryVenomTypes": [
+    "hemotoxic",
+    "cytotoxic",
+    "myotoxic"
+  ],
+  "toxinFamilyIds": [
+    "PLA2",
+    "SVMP",
+    "SVSP",
+    "LAAO",
+    "DIS"
+  ],
+  "summary": "A semi-aquatic North American pit viper and one of the four immunizing venoms used in CroFab antivenom. Venom produces pronounced local tissue injury, edema, and mild-to-moderate coagulopathy.",
+  "distribution": {
+    "text": "Southeastern United States, inhabiting freshwater swamps, marshes, rivers, and coastal lowlands.",
+    "refIds": [
+      "pmid_24211403"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Genus-wide Agkistrodon venomics",
+      "finding": "Comparative proteomics shows Agkistrodon venoms are dominated by PLA2, SVMP, and SVSP families with variable relative ratios across species and populations, alongside disintegrins and L-amino acid oxidases.",
+      "refIds": [
+        "pmid_24211403"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Typically causes immediate severe pain, progressive local edema, ecchymosis, blistering, and occasional local necrosis; systemic thrombocytopenia and coagulopathy occur less frequently than in rattlesnake bites.",
+    "symptoms": [
+      "Immediate severe local pain and fang marks",
+      "Progressive edema and bruising (ecchymosis)",
+      "Hemorrhagic bullae and local tissue necrosis",
+      "Mild-to-moderate thrombocytopenia and coagulopathy",
+      "Nausea, diaphoresis, and systemic weakness"
+    ],
+    "onset": "Immediate local symptoms (minutes)",
+    "refIds": [
+      "pmid_24211403",
+      "pmc8066378"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "crofab",
+      "anavip"
+    ],
+    "hasEffectiveAntivenom": "yes",
+    "notes": [
+      {
+        "text": "Agkistrodon piscivorus venom is one of the four immunizing species in CroFab (ovine Fab) antivenom.",
+        "antivenomIds": [
+          "crofab"
+        ],
+        "refIds": [
+          "pmc8066378"
+        ],
+        "evidenceType": "production"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Acidic and basic PLA2 isoforms",
+    "Hemorrhagic SVMPs",
+    "Thrombin-like SVSPs"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_24211403"
+    },
+    {
+      "label": "S2",
+      "refId": "pmc8066378"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_22977071"
+    },
+    {
+      "label": "S4",
+      "refId": "pmid_27823955"
+    },
+    {
+      "label": "S5",
+      "refId": "source_pdf_a_piscivorus"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (14 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8715%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8715",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8715"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "uniprotData": {
+    "reviewedVenomProteins": 14,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8715%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "iucnStatus": "Least Concern",
+  "fieldGuide": {
+    "iucnStatus": "Least Concern",
+    "authority": "(Lacépède, 1789)",
+    "fangType": "Solenoglyph (long hinged front fangs)",
+    "habitat": "Swamps, marshes, slow streams, lakes, brackish estuaries",
+    "activity": "Nocturnal / crepuscular; semiaquatic",
+    "maxLength": "0.65–1.89 m (commonly ~0.8–1.2 m)",
+    "lookAlikes": [
+      "Nonvenomous watersnakes (Nerodia spp.)",
+      "Copperhead (Agkistrodon contortrix)"
+    ]
+  },
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Agkistrodon_piscivorus",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    -88.0,
+    33.0
+  ],
+  "toxicology": {
+    "venomYield": "125 mg avg dry weight (range 80–237 mg; Brown 1973)",
+    "estimatedHumanLethalDose": "100–150 mg (estimated)",
+    "untreatedMortality": "Rare; severe local necrosis/scarring possible",
+    "ld50": [
+      {
+        "value": "2.0–4.0 mg/kg",
+        "route": "IV",
+        "model": "Mouse",
+        "note": "Brown (1973) series",
+        "refIds": []
+      },
+      {
+        "value": "3.8–6.8 mg/kg",
+        "route": "IP",
+        "model": "Mouse",
+        "note": "Brown (1973) series",
+        "refIds": []
+      },
+      {
+        "value": "25.8 mg/kg",
+        "route": "SC",
+        "model": "Mouse",
+        "note": "Brown (1973)",
+        "refIds": []
+      }
+    ]
+  },
+  "sourcePdf": {
+    "label": "Cottonmouth profile source",
+    "url": "/sources/Agkistrodon_piscivorus.pdf"
+  }
+}

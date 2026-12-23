@@ -2,7 +2,9 @@
   "id": "n_kaouthia",
   "slug": "n-kaouthia",
   "scientificName": "Naja kaouthia",
-  "commonNames": ["Monocled cobra"],
+  "commonNames": [
+    "Monocled cobra"
+  ],
   "venomGroup": "snake",
   "taxonomy": {
     "kingdom": "Animalia",
@@ -16,73 +18,244 @@
     "ncbiTaxId": 8649,
     "whoCategory": "1"
   },
-  "regions": ["Northeast India", "Bangladesh", "Southeast Asia"],
-  "primaryVenomTypes": ["neurotoxic", "postsynaptic_neurotoxic", "cytotoxic"],
-  "toxinFamilyIds": ["3FTx", "PLA2"],
+  "regions": [
+    "Northeast India",
+    "Bangladesh",
+    "Southeast Asia"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "postsynaptic_neurotoxic",
+    "cytotoxic"
+  ],
+  "toxinFamilyIds": [
+    "3FTx",
+    "PLA2"
+  ],
   "summary": "A category I medically important cobra of the eastern Indian subcontinent and Indochina. Venom is rich in neurotoxins and differs between countries, so region-specific antivenoms are advised.",
   "distribution": {
     "text": "Eastern and northeastern India, Nepal, Bangladesh, Myanmar, Thailand, Vietnam, Malaysia and southern China. Co-occurs with Naja naja in the northern Gangetic plain.",
-    "refIds": ["deka_2023_toxins", "peerj_3142"]
+    "refIds": [
+      "deka_2023_toxins",
+      "peerj_3142"
+    ]
   },
   "composition": [
     {
       "population": "Thailand (proteome)",
       "finding": "38 proteins identified or assigned to families, including 3FTx, PLA2 and several minor families.",
-      "refIds": ["pmid_25771242"]
+      "refIds": [
+        "pmid_25771242"
+      ]
     },
     {
       "population": "Thailand vs Malaysia",
       "finding": "Long-chain neurotoxin is about 33% in Thai venom versus about 4% in Malaysian.",
-      "refIds": ["peerj_3142"]
+      "refIds": [
+        "peerj_3142"
+      ]
     },
     {
       "population": "Malaysia vs Thailand (transcriptome)",
       "finding": "α-neurotoxins make up about 80% of toxin expression.",
-      "refIds": ["peerj_3142"]
+      "refIds": [
+        "peerj_3142"
+      ]
     },
     {
       "population": "India",
       "finding": "Less compositional variation among N. kaouthia than among N. naja.",
-      "refIds": ["deka_2023_toxins"]
+      "refIds": [
+        "deka_2023_toxins"
+      ]
     }
   ],
   "quantified": [
-    { "toxinFamilyId": "3FTx", "population": "Thailand (long-chain neurotoxin)", "percentage": 33, "basis": "proteome", "refId": "peerj_3142" },
-    { "toxinFamilyId": "3FTx", "population": "Malaysia (long-chain neurotoxin)", "percentage": 4, "basis": "proteome", "refId": "peerj_3142" },
-    { "toxinFamilyId": "3FTx", "population": "Malaysia/Thailand (α-neurotoxins)", "percentage": 80, "basis": "transcriptome", "refId": "peerj_3142" }
+    {
+      "toxinFamilyId": "3FTx",
+      "population": "Thailand (long-chain neurotoxin)",
+      "percentage": 33,
+      "basis": "proteome",
+      "refId": "peerj_3142"
+    },
+    {
+      "toxinFamilyId": "3FTx",
+      "population": "Malaysia (long-chain neurotoxin)",
+      "percentage": 4,
+      "basis": "proteome",
+      "refId": "peerj_3142"
+    },
+    {
+      "toxinFamilyId": "3FTx",
+      "population": "Malaysia/Thailand (α-neurotoxins)",
+      "percentage": 80,
+      "basis": "transcriptome",
+      "refId": "peerj_3142"
+    }
   ],
   "antivenom": {
-    "coveredByIds": ["qsmi_n_kaouthia", "qsmi_neuro_poly"],
+    "coveredByIds": [
+      "qsmi_n_kaouthia",
+      "qsmi_neuro_poly"
+    ],
     "hasEffectiveAntivenom": "partial",
     "notes": [
       {
         "text": "Commercial polyvalent antivenom did not effectively neutralize the lethality and toxicity of several N. kaouthia venom samples.",
-        "antivenomIds": ["indian_pav"],
-        "refIds": ["deka_2023_toxins", "dst_nkaouthia_news"],
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "deka_2023_toxins",
+          "dst_nkaouthia_news"
+        ],
         "evidenceType": "gap"
       },
       {
         "text": "A human IgG response study found weaker responses to the key α-neurotoxins and no neutralization.",
-        "refIds": ["pmid_25771242"],
+        "refIds": [
+          "pmid_25771242"
+        ],
         "evidenceType": "gap"
       },
       {
         "text": "Thai N. kaouthia monovalent antivenom cross-neutralizes the related N. sumatrana to varying degrees.",
-        "antivenomIds": ["qsmi_n_kaouthia"],
-        "refIds": ["peerj_3142"],
+        "antivenomIds": [
+          "qsmi_n_kaouthia"
+        ],
+        "refIds": [
+          "peerj_3142"
+        ],
         "evidenceType": "cross_neutralization"
       }
     ]
   },
-  "notableToxins": ["α-cobratoxin (long-chain 3FTx)", "Cobrotoxin / short-chain 3FTx", "Cytotoxins"],
+  "notableToxins": [
+    "α-cobratoxin (long-chain 3FTx)",
+    "Cobrotoxin / short-chain 3FTx",
+    "Cytotoxins"
+  ],
   "paperRefs": [
-    { "label": "S1", "refId": "pmid_25771242" },
-    { "label": "S2", "refId": "peerj_3142" },
-    { "label": "S3", "refId": "deka_2023_toxins" },
-    { "label": "S4", "refId": "dst_nkaouthia_news" }
+    {
+      "label": "S1",
+      "refId": "pmid_25771242"
+    },
+    {
+      "label": "S2",
+      "refId": "peerj_3142"
+    },
+    {
+      "label": "S3",
+      "refId": "deka_2023_toxins"
+    },
+    {
+      "label": "S4",
+      "refId": "dst_nkaouthia_news"
+    },
+    {
+      "label": "S5",
+      "refId": "pmid_29244815"
+    },
+    {
+      "label": "S6",
+      "refId": "source_pdf_n_kaouthia"
+    }
   ],
   "externalLinks": [
-    { "label": "NCBI Taxonomy 8649", "source": "NCBI Taxonomy", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8649" }
+    {
+      "label": "UniProt Tox-Prot (32 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8649%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8649",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8649"
+    }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-22",
+  "clinical": {
+    "summary": "Potent postsynaptic neurotoxicity paired with variable local cytotoxicity and necrosis; high-α-neurotoxin bites can progress swiftly to respiratory arrest.",
+    "symptoms": [
+      "Ptosis, diplopia, and difficulty swallowing",
+      "Progressive descending respiratory paralysis",
+      "Local swelling, pain, blistering, and dermonecrosis"
+    ],
+    "onset": "30 minutes to 4 hours",
+    "refIds": [
+      "pmid_25771242",
+      "peerj_3142"
+    ],
+    "needsDetail": false,
+    "bedsideFindings": "Neurological signs alongside prominent local swelling and necrosis."
+  },
+  "uniprotData": {
+    "reviewedVenomProteins": 32,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8649%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "fieldGuide": {
+    "authority": "Lesson, 1831",
+    "fangType": "Proteroglyph (fixed front fangs)",
+    "medicalTier": "Tier 2 — other medically important (India)",
+    "habitat": "Wetlands, paddy fields, forest edge, villages",
+    "activity": "Nocturnal / crepuscular",
+    "maxLength": "1.5–2.0 m",
+    "lookAlikes": [
+      "Naja naja (spectacled vs monocled hood mark)",
+      "Rat snakes"
+    ],
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Monocled_cobra",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    92.0,
+    23.0
+  ],
+  "toxicology": {
+    "venomYield": "~263 mg avg dry weight per bite",
+    "ld50": [
+      {
+        "value": "0.18–0.22 mg/kg",
+        "route": "IV / SC",
+        "model": "Mouse",
+        "note": "Thailand population",
+        "refIds": [
+          "pmid_29244815"
+        ]
+      },
+      {
+        "value": "0.90–1.11 mg/kg",
+        "route": "IV / SC",
+        "model": "Mouse",
+        "note": "Malaysia population",
+        "refIds": [
+          "pmid_29244815"
+        ]
+      },
+      {
+        "value": "0.90–1.00 mg/kg",
+        "route": "IV / SC",
+        "model": "Mouse",
+        "note": "Vietnam population",
+        "refIds": [
+          "pmid_29244815"
+        ]
+      },
+      {
+        "value": "0.373 mg/kg (IV), 0.225 mg/kg (IP)",
+        "route": "IV / IP",
+        "model": "Mouse",
+        "refIds": [
+          "pmid_29244815"
+        ]
+      }
+    ]
+  },
+  "sourcePdf": {
+    "label": "Monocled cobra profile source",
+    "url": "/sources/Monocled_cobra.pdf"
+  }
 }

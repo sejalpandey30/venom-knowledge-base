@@ -1,0 +1,125 @@
+{
+  "id": "d_typus",
+  "slug": "d-typus",
+  "scientificName": "Dispholidus typus",
+  "commonNames": [
+    "Boomslang",
+    "South African green tree snake"
+  ],
+  "venomGroup": "snake",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Colubridae",
+    "subfamily": "Colubrinae",
+    "genus": "Dispholidus",
+    "species": "typus",
+    "subspecies": [],
+    "ncbiTaxId": 46295,
+    "whoCategory": "1"
+  },
+  "regions": [
+    "South Africa",
+    "Sub-Saharan Africa",
+    "Kenya",
+    "Tanzania"
+  ],
+  "primaryVenomTypes": [
+    "hemotoxic",
+    "procoagulant"
+  ],
+  "toxinFamilyIds": [
+    "SVMP",
+    "CRISP",
+    "PLA2",
+    "CTL"
+  ],
+  "summary": "A rear-fanged colubrid famous for its extraordinarily potent hemotoxic, procoagulant venom that induces severe delayed disseminated intravascular coagulation (DIC) and systemic hemorrhage.",
+  "distribution": {
+    "text": "Widely distributed across sub-Saharan Africa, particularly wooded savannas and tree canopies from South Africa northward to East and West Africa.",
+    "refIds": [
+      "pmid_28130154"
+    ]
+  },
+  "composition": [
+    {
+      "population": "South Africa (venomics & transcriptomics)",
+      "finding": "Integrated Duvernoy's gland transcriptomics and venom proteomics show P-III snake venom metalloproteinases (SVMPs) dominate the venom proteome alongside CRISPs, C-type lectins, and minor PLA2s.",
+      "refIds": [
+        "pmid_28130154"
+      ]
+    },
+    {
+      "population": "Antivenomics",
+      "finding": "SAIMR monovalent boomslang antivenom immunodepletes the key lethal P-III SVMP prothrombin-activating fractions responsible for severe coagulopathy.",
+      "refIds": [
+        "pmid_28130154"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Initial bite may appear trivial with minimal local pain, followed hours to a day later by catastrophic venom-induced consumption coagulopathy, systemic hemorrhage, and multi-organ bleeding.",
+    "symptoms": [
+      "Minimal initial local pain or swelling",
+      "Delayed severe coagulopathy and defibrination (6–24 hours)",
+      "Mucosal, gingival, gastrointestinal, and internal hemorrhage",
+      "Thrombocytopenia and incoagulable blood",
+      "Risk of fatal intracranial hemorrhage"
+    ],
+    "onset": "Delayed (6–24 hours)",
+    "refIds": [
+      "pmid_28130154"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "saimr_boomslang"
+    ],
+    "hasEffectiveAntivenom": "yes",
+    "notes": [
+      {
+        "text": "SAIMR Boomslang monovalent antivenom is the only specific antivenom effective against Dispholidus typus envenoming; standard polyvalent antivenoms do not neutralize its procoagulant SVMPs.",
+        "antivenomIds": [
+          "saimr_boomslang"
+        ],
+        "refIds": [
+          "pmid_28130154"
+        ],
+        "evidenceType": "efficacy"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Dispholidus P-III SVMP prothrombin activators",
+    "Boomslang CRISPs"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_28130154"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (4 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A46295%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 46295",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=46295"
+    }
+  ],
+  "lastUpdated": "2026-12-21",
+  "uniprotData": {
+    "reviewedVenomProteins": 4,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A46295%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  }
+}

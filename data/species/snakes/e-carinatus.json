@@ -2,7 +2,9 @@
   "id": "e_carinatus",
   "slug": "e-carinatus",
   "scientificName": "Echis carinatus",
-  "commonNames": ["Saw-scaled viper"],
+  "commonNames": [
+    "Saw-scaled viper"
+  ],
   "venomGroup": "snake",
   "taxonomy": {
     "kingdom": "Animalia",
@@ -13,74 +15,222 @@
     "subfamily": "Viperinae",
     "genus": "Echis",
     "species": "carinatus",
-    "subspecies": ["E. c. carinatus", "E. c. sochureki"],
+    "subspecies": [
+      "E. c. carinatus",
+      "E. c. sochureki"
+    ],
     "ncbiTaxId": 40353,
     "whoCategory": "1"
   },
-  "regions": ["India", "Sri Lanka", "Middle East"],
-  "primaryVenomTypes": ["hemotoxic", "procoagulant", "cytotoxic"],
-  "toxinFamilyIds": ["SVMP", "PLA2", "SVSP", "CTL"],
+  "regions": [
+    "India",
+    "Sri Lanka",
+    "Middle East"
+  ],
+  "primaryVenomTypes": [
+    "hemotoxic",
+    "procoagulant",
+    "cytotoxic"
+  ],
+  "toxinFamilyIds": [
+    "SVMP",
+    "PLA2",
+    "SVSP",
+    "CTL"
+  ],
   "summary": "A Big Four species and a category I medically important snake in India. Two subspecies occur there: E. c. carinatus (peninsular India) and E. c. sochureki (northwest India). Indian polyvalent antivenom performs poorly against the northwestern form.",
   "distribution": {
     "text": "Found from Sri Lanka to eastern Iraq. E. c. carinatus is confined to peninsular India; E. c. sochureki occurs in the arid northwest, including Rajasthan.",
-    "refIds": ["pmc7322182", "pmc12845857"]
+    "refIds": [
+      "pmc7322182",
+      "pmc12845857"
+    ]
   },
   "composition": [
     {
       "population": "E. c. sochureki, Rajasthan",
       "finding": "148-174 toxin isoforms from 21-25 families in 22 snakes; high abundance of SVMPs, especially class III.",
-      "refIds": ["pmc12845857"]
+      "refIds": [
+        "pmc12845857"
+      ]
     },
     {
       "population": "E. c. carinatus, southern India",
       "finding": "First tandem-MS proteome, correlated with pharmacology and clinical features of envenoming.",
-      "refIds": ["pmid_29215036"]
+      "refIds": [
+        "pmid_29215036"
+      ]
     },
     {
       "population": "E. c. carinatus",
       "finding": "First venom gland transcriptome and proteotranscriptomic profile.",
-      "refIds": ["pmc12298760"]
+      "refIds": [
+        "pmc12298760"
+      ]
     },
     {
       "population": "Tamil Nadu, Goa, Rajasthan",
       "finding": "Compositional differences between three Indian populations.",
-      "refIds": ["pmc7322182"]
+      "refIds": [
+        "pmc7322182"
+      ]
     }
   ],
   "quantified": [],
   "antivenom": {
-    "coveredByIds": ["indian_pav"],
+    "coveredByIds": [
+      "indian_pav"
+    ],
     "hasEffectiveAntivenom": "partial",
     "notes": [
       {
         "text": "Indian polyvalent antivenom (IPAV) recognition was poor at low antivenom concentrations.",
-        "antivenomIds": ["indian_pav"],
-        "refIds": ["pmc12845857"],
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "pmc12845857"
+        ],
         "evidenceType": "gap"
       },
       {
         "text": "SVMP classes II and III were poorly recognized in all E. c. sochureki venoms, and neutralization of procoagulant activity was poor.",
-        "antivenomIds": ["indian_pav"],
-        "refIds": ["pmc12845857"],
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "pmc12845857"
+        ],
         "evidenceType": "gap"
       },
       {
         "text": "Authors call for regionally specific antivenoms.",
-        "antivenomIds": ["indian_pav"],
-        "refIds": ["pmc7322182", "pmc12845857"],
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "pmc7322182",
+          "pmc12845857"
+        ],
         "evidenceType": "gap"
       }
     ]
   },
-  "notableToxins": ["Ecarin (prothrombin-activating P-III SVMP)", "Class II/III SVMPs"],
+  "notableToxins": [
+    "Ecarin (prothrombin-activating P-III SVMP)",
+    "Class II/III SVMPs"
+  ],
   "paperRefs": [
-    { "label": "S1", "refId": "pmid_29215036" },
-    { "label": "S2", "refId": "pmc7322182" },
-    { "label": "S3", "refId": "pmc12298760" },
-    { "label": "S4", "refId": "pmc12845857" }
+    {
+      "label": "S1",
+      "refId": "pmid_29215036"
+    },
+    {
+      "label": "S2",
+      "refId": "pmc7322182"
+    },
+    {
+      "label": "S3",
+      "refId": "pmc12298760"
+    },
+    {
+      "label": "S4",
+      "refId": "pmc12845857"
+    },
+    {
+      "label": "S5",
+      "refId": "pmid_38603643"
+    },
+    {
+      "label": "S6",
+      "refId": "pmid_22679522"
+    },
+    {
+      "label": "S7",
+      "refId": "source_pdf_e_carinatus"
+    }
   ],
   "externalLinks": [
-    { "label": "NCBI Taxonomy 40353", "source": "NCBI Taxonomy", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=40353" }
+    {
+      "label": "UniProt Tox-Prot (25 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A40353%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 40353",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=40353"
+    }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-22",
+  "clinical": {
+    "summary": "Causes severe local pain, progressive swelling, blistering, and systemic venom-induced consumption coagulopathy with spontaneous hemorrhage.",
+    "symptoms": [
+      "Immediate local pain, swelling, and hemorrhagic blistering",
+      "Persistent bleeding from fang marks and mucosal sites",
+      "Defibrination / incoagulable blood (prolonged 20-min WBCT)",
+      "Local tissue necrosis and secondary acute kidney injury in severe bites"
+    ],
+    "onset": "Minutes (local) to hours (coagulopathy)",
+    "refIds": [
+      "pmid_29215036",
+      "pmc12845857"
+    ],
+    "needsDetail": false,
+    "bedsideFindings": "Non-clotting blood (20WBCT), spontaneous bleeding, raised PT/INR."
+  },
+  "uniprotData": {
+    "reviewedVenomProteins": 25,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A40353%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "fieldGuide": {
+    "authority": "(Schneider, 1801)",
+    "fangType": "Solenoglyph (hinged front fangs)",
+    "medicalTier": "Tier 1 — Big Four (India)",
+    "habitat": "Dry scrub, rocky and sandy areas, arid farmland, coastal dunes",
+    "activity": "Nocturnal",
+    "maxLength": "0.3–0.6 m (E. c. sochureki up to 0.8 m)",
+    "lookAlikes": [
+      "Sand boas (Eryx / Gongylophis spp.) juveniles",
+      "Small vipers"
+    ],
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Echis_carinatus",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    77.0,
+    13.0
+  ],
+  "toxicology": {
+    "venomYield": "~18 mg avg dry weight (max 72 mg; injects up to ~12 mg)",
+    "estimatedHumanLethalDose": "~5 mg (estimated adult lethal dose)",
+    "ld50": []
+  },
+  "therapeutics": [
+    {
+      "name": "Tirofiban (Aggrastat) — template from Echistatin",
+      "sourceToxin": "Disintegrin (echistatin, RGD peptide)",
+      "status": "approved",
+      "indication": "GPIIb/IIIa (αIIbβ3) antiplatelet inhibitor for acute coronary syndrome",
+      "refIds": [
+        "pmid_22679522"
+      ]
+    },
+    {
+      "name": "Ecarin (Ecarin Clotting Time / ECT assay)",
+      "sourceToxin": "SVMP prothrombin activator (ecarin)",
+      "status": "approved",
+      "indication": "Clinical laboratory diagnostic assay for direct thrombin inhibitors",
+      "refIds": [
+        "pmid_22679522"
+      ]
+    }
+  ],
+  "sourcePdf": {
+    "label": "Saw-scaled viper profile source",
+    "url": "/sources/Echis_carinatus.pdf"
+  }
 }

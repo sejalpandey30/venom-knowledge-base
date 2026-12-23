@@ -1,0 +1,154 @@
+{
+  "id": "a_mellifera",
+  "slug": "a-mellifera",
+  "scientificName": "Apis mellifera",
+  "commonNames": [
+    "Western honeybee",
+    "European honeybee"
+  ],
+  "venomGroup": "hymenoptera",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Arthropoda",
+    "class": "Insecta",
+    "order": "Hymenoptera",
+    "family": "Apidae",
+    "genus": "Apis",
+    "species": "mellifera",
+    "subspecies": [],
+    "ncbiTaxId": 7460,
+    "whoCategory": "not_applicable"
+  },
+  "regions": [
+    "Global"
+  ],
+  "primaryVenomTypes": [
+    "allergenic",
+    "cytotoxic"
+  ],
+  "toxinFamilyIds": [
+    "Melittin",
+    "PLA2",
+    "HYAL"
+  ],
+  "summary": "A globally distributed eusocial insect responsible for more human anaphylaxis fatalities in many temperate regions than snakes. Its venom is dominated by the cytolytic peptide melittin alongside allergenic PLA2 and hyaluronidase.",
+  "distribution": {
+    "text": "Native to Europe, western Asia, and Africa; now distributed globally through apiculture across every continent except Antarctica.",
+    "refIds": [
+      "pmid_24156641"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Proteome & phosphoproteome",
+      "finding": "Large-scale LC-MS/MS mapping confirms melittin (~50% dry weight) as the predominant peptide, accompanied by phospholipase A2 (Api m 1), hyaluronidase (Api m 2), apamin, and mast cell degranulating peptide.",
+      "refIds": [
+        "pmid_24156641"
+      ]
+    },
+    {
+      "population": "Therapeutic bioactivity studies",
+      "finding": "Whole venom and purified melittin selectively suppress growth factor receptor signaling in HER2-enriched and triple-negative breast cancer models in preclinical research.",
+      "refIds": [
+        "pmid_32923684",
+        "pmid_41097424"
+      ]
+    }
+  ],
+  "quantified": [
+    {
+      "toxinFamilyId": "Melittin",
+      "population": "Dry venom weight (approx.)",
+      "percentage": 50,
+      "basis": "proteome",
+      "note": "Primary amphipathic cytolytic peptide component",
+      "refId": "pmid_41097424"
+    }
+  ],
+  "clinical": {
+    "summary": "Single stings cause sharp local pain and wheal formation; in sensitized individuals, IgE-mediated anaphylaxis can be rapidly fatal. Massive stings cause direct hemolysis, rhabdomyolysis, and kidney injury.",
+    "symptoms": [
+      "Sharp immediate pain, erythema, and local wheal",
+      "Systemic urticaria, angioedema, and bronchospasm (anaphylaxis)",
+      "Hypotension and anaphylactic shock",
+      "Hemolysis and acute kidney injury in massive envenoming"
+    ],
+    "onset": "Immediate (seconds to 15 minutes for anaphylaxis)",
+    "refIds": [
+      "pmid_24156641"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [],
+    "hasEffectiveAntivenom": "no",
+    "notes": [
+      {
+        "text": "Emergency treatment for systemic allergy is intramuscular epinephrine (adrenaline), not antivenom. Venom immunotherapy (VIT) provides long-term desensitization.",
+        "refIds": [
+          "pmid_24156641"
+        ],
+        "evidenceType": "general"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Melittin",
+    "PLA2 (Api m 1 allergen)",
+    "Hyaluronidase (Api m 2)",
+    "Apamin"
+  ],
+  "therapeutics": [
+    {
+      "name": "Venom Immunotherapy (VIT)",
+      "sourceToxin": "Whole venom allergens (Api m 1/2)",
+      "status": "approved",
+      "indication": "Long-term desensitization for IgE-mediated honeybee sting anaphylaxis",
+      "refIds": [
+        "pmid_24156641"
+      ]
+    },
+    {
+      "name": "Melittin conjugates",
+      "sourceToxin": "Melittin",
+      "status": "preclinical",
+      "indication": "Anti-inflammatory and selective anticancer signaling research",
+      "refIds": [
+        "pmid_32923684",
+        "pmid_41097424"
+      ]
+    }
+  ],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_24156641"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_32923684"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_41097424"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (8 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A7460%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 7460",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=7460"
+    }
+  ],
+  "lastUpdated": "2026-12-21",
+  "uniprotData": {
+    "reviewedVenomProteins": 8,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A7460%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  }
+}

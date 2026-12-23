@@ -2,7 +2,9 @@
   "id": "p_textilis",
   "slug": "p-textilis",
   "scientificName": "Pseudonaja textilis",
-  "commonNames": ["Eastern brown snake"],
+  "commonNames": [
+    "Eastern brown snake"
+  ],
   "venomGroup": "snake",
   "taxonomy": {
     "kingdom": "Animalia",
@@ -16,52 +18,172 @@
     "ncbiTaxId": 8673,
     "whoCategory": "1"
   },
-  "regions": ["Australia"],
-  "primaryVenomTypes": ["procoagulant", "neurotoxic", "nephrotoxic"],
-  "toxinFamilyIds": ["3FTx", "PLA2", "Kunitz", "FXa_FVa", "SVMP", "CTL", "CRISP"],
+  "regions": [
+    "Australia"
+  ],
+  "primaryVenomTypes": [
+    "procoagulant",
+    "neurotoxic",
+    "nephrotoxic"
+  ],
+  "toxinFamilyIds": [
+    "3FTx",
+    "PLA2",
+    "Kunitz",
+    "FXa_FVa",
+    "SVMP",
+    "CTL",
+    "CRISP"
+  ],
   "summary": "The predominant cause of snakebites in mainland Australia. Venom causes defibrination coagulopathy, renal failure and microangiopathic hemolytic anemia.",
   "distribution": {
     "text": "Mainland Australia.",
-    "refIds": ["pmid_26079951"]
+    "refIds": [
+      "pmid_26079951"
+    ]
   },
   "composition": [
     {
       "population": "Proteome and transcriptome",
       "finding": "Prothrombinase coagulation factors, textilotoxin PLA2 subunits, 3FTx, Kunitz inhibitor textilinin, SVMP, C-type lectins and CRISPs; a new coagulation factor 5a splice variant found.",
-      "refIds": ["pmid_26079951"]
+      "refIds": [
+        "pmid_26079951"
+      ]
     },
     {
       "population": "12 individuals",
       "finding": "Venom variation is high; captivity has limited effect on composition; nearby snakes have more similar profiles.",
-      "refIds": ["pmid_27240975"]
+      "refIds": [
+        "pmid_27240975"
+      ]
     },
     {
       "population": "Adults vs hatchlings",
       "finding": "Procoagulant activity is present in adults but absent in hatchlings.",
-      "refIds": ["pmc13700484"]
+      "refIds": [
+        "pmc13700484"
+      ]
     }
   ],
-  "quantified": [],
+  "quantified": [
+    {
+      "toxinFamilyId": "PLA2",
+      "population": "Adult crude venom (textilotoxin)",
+      "percentage": 3,
+      "basis": "proteome",
+      "note": "Six-subunit presynaptic neurotoxin complex (TxI ~83.8 kDa, TxII ~87 kDa)",
+      "refId": "pmid_26829229"
+    }
+  ],
   "antivenom": {
-    "coveredByIds": ["csl_brown"],
+    "coveredByIds": [
+      "csl_brown"
+    ],
     "hasEffectiveAntivenom": "yes",
     "notes": [
       {
         "text": "Because much antivenom is made from captive animals, the finding that captivity has limited effects on venom composition matters for antivenom production.",
-        "antivenomIds": ["csl_brown"],
-        "refIds": ["pmid_27240975"],
+        "antivenomIds": [
+          "csl_brown"
+        ],
+        "refIds": [
+          "pmid_27240975"
+        ],
         "evidenceType": "production"
       }
     ]
   },
-  "notableToxins": ["Pseutarin-C (FXa/FVa prothrombinase)", "Textilotoxin (PLA2)", "Textilinin (Kunitz)"],
+  "notableToxins": [
+    "Pseutarin-C (FXa/FVa prothrombinase)",
+    "Textilotoxin (PLA2)",
+    "Textilinin (Kunitz)"
+  ],
   "paperRefs": [
-    { "label": "S1", "refId": "pmid_26079951" },
-    { "label": "S2", "refId": "pmid_27240975" },
-    { "label": "S3", "refId": "pmc13700484" }
+    {
+      "label": "S1",
+      "refId": "pmid_26079951"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_27240975"
+    },
+    {
+      "label": "S3",
+      "refId": "pmc13700484"
+    },
+    {
+      "label": "S4",
+      "refId": "pmid_26829229"
+    },
+    {
+      "label": "S5",
+      "refId": "source_pdf_p_textilis"
+    }
   ],
   "externalLinks": [
-    { "label": "NCBI Taxonomy 8673", "source": "NCBI Taxonomy", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8673" }
+    {
+      "label": "UniProt Tox-Prot (26 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8673%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8673",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8673"
+    }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-22",
+  "clinical": {
+    "summary": "Rapid, potentially fatal procoagulant venom-induced consumption coagulopathy (VICC), microangiopathic hemolytic anemia, acute kidney injury, and early cardiovascular collapse.",
+    "symptoms": [
+      "Often minor local pain or fang marks",
+      "Early collapse, hypotension, and headache/vomiting",
+      "Severe defibrination coagulopathy and major hemorrhage",
+      "Microangiopathic hemolytic anemia and acute renal failure"
+    ],
+    "onset": "Very rapid (minutes to 1 hour)",
+    "refIds": [
+      "pmid_26079951",
+      "pmc13700484"
+    ],
+    "needsDetail": false
+  },
+  "therapeutics": [
+    {
+      "name": "Textilinin-1 (Q8008)",
+      "sourceToxin": "Kunitz serine protease inhibitor",
+      "status": "clinical_trial",
+      "indication": "Plasmin inhibitor investigated as an antifibrinolytic to reduce surgical bleeding",
+      "refIds": [
+        "pmid_26079951"
+      ]
+    }
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 26,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8673%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "iucnStatus": "Least Concern",
+  "fieldGuide": {
+    "iucnStatus": "Least Concern",
+    "authority": "(Duméril, Bibron & Duméril, 1854)",
+    "fangType": "Proteroglyph (short fixed front fangs, 2.8–4 mm)",
+    "maxLength": "1.5–2.1 m",
+    "habitat": "Dry forests, coastal heath, savanna woodland, grassland, arid scrub, and farmland; often near urban edges."
+  },
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Eastern_brown_snake",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    148.0,
+    -30.0
+  ],
+  "toxicology": {
+    "venomYield": "<5 mg avg per milking (SA ~3 mg vs QLD ~11 mg; max recorded 41.4 mg)",
+    "ld50": []
+  },
+  "sourcePdf": {
+    "label": "Eastern brown snake profile source",
+    "url": "/sources/Eastern_brown_snake.pdf"
+  }
 }

@@ -1,0 +1,140 @@
+{
+  "id": "d_angusticeps",
+  "slug": "d-angusticeps",
+  "scientificName": "Dendroaspis angusticeps",
+  "commonNames": [
+    "Eastern green mamba"
+  ],
+  "venomGroup": "snake",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Elapidae",
+    "genus": "Dendroaspis",
+    "species": "angusticeps",
+    "subspecies": [],
+    "ncbiTaxId": 8617,
+    "whoCategory": "1"
+  },
+  "regions": [
+    "Kenya",
+    "Tanzania",
+    "South Africa",
+    "Sub-Saharan Africa"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "cardiotoxic"
+  ],
+  "toxinFamilyIds": [
+    "3FTx",
+    "Kunitz"
+  ],
+  "summary": "An arboreal East African mamba whose venom contrasts sharply with the black mamba by having fewer classical α-neurotoxins and higher levels of fasciculins, muscarinic toxins, and dendrotoxins.",
+  "distribution": {
+    "text": "Coastal and lowland forests of East and southern Africa, from Kenya and Tanzania through Mozambique into eastern South Africa.",
+    "refIds": [
+      "petras_2016_jprot",
+      "redureau_2025_toxins"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Top-down venomics (East Africa)",
+      "finding": "Top-down mass spectrometry resolved complex proteoforms dominated by three-finger toxins (fasciculins, muscarinic toxins, green mamba mambalgins) and Kunitz-type dendrotoxins.",
+      "refIds": [
+        "petras_2016_jprot"
+      ]
+    },
+    {
+      "population": "Comparative African venomics",
+      "finding": "Confirmed Dendroaspis genus reliance on 3FTx and Kunitz-type protein scaffolds across nine medically important African snake venoms.",
+      "refIds": [
+        "redureau_2025_toxins"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Causes local pain and swelling followed by autonomic disturbance, fasciculations, cardiac arrhythmia, and progressive neuromuscular weakness; generally slower onset than black mamba bites.",
+    "symptoms": [
+      "Local swelling and pain",
+      "Muscle fasciculations and sweating",
+      "Hypotension and cardiac arrhythmias",
+      "Progressive neuromuscular weakness and respiratory compromise"
+    ],
+    "onset": "Moderate (30 minutes to several hours)",
+    "refIds": [
+      "petras_2016_jprot"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "saimr_poly"
+    ],
+    "hasEffectiveAntivenom": "yes",
+    "notes": [
+      {
+        "text": "SAIMR Polyvalent Snake Antivenom includes Dendroaspis angusticeps venom as an immunogen.",
+        "antivenomIds": [
+          "saimr_poly"
+        ],
+        "refIds": [
+          "redureau_2025_toxins"
+        ],
+        "evidenceType": "production"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Fasciculins (AChE-inhibiting 3FTx)",
+    "Dendrotoxins (Kunitz)",
+    "Muscarinic toxins (3FTx)"
+  ],
+  "therapeutics": [
+    {
+      "name": "Muscarinic toxins & fasciculins",
+      "sourceToxin": "3FTx subtypes",
+      "status": "research_tool",
+      "indication": "Selective GPCR/muscarinic receptor and acetylcholinesterase pharmacology probes",
+      "refIds": [
+        "pmid_41155192"
+      ]
+    }
+  ],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "petras_2016_jprot"
+    },
+    {
+      "label": "S2",
+      "refId": "redureau_2025_toxins"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_41155192"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (74 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8617%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8617",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8617"
+    }
+  ],
+  "lastUpdated": "2026-12-21",
+  "uniprotData": {
+    "reviewedVenomProteins": 74,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8617%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  }
+}

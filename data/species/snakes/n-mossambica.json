@@ -1,0 +1,147 @@
+{
+  "id": "n_mossambica",
+  "slug": "n-mossambica",
+  "scientificName": "Naja mossambica",
+  "commonNames": [
+    "Mozambique spitting cobra",
+    "M'fezi"
+  ],
+  "venomGroup": "snake",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Elapidae",
+    "genus": "Naja",
+    "species": "mossambica",
+    "subspecies": [],
+    "whoCategory": "1",
+    "ncbiTaxId": 8644
+  },
+  "regions": [
+    "Sub-Saharan Africa",
+    "South Africa",
+    "Tanzania"
+  ],
+  "primaryVenomTypes": [
+    "cytotoxic",
+    "cardiotoxic",
+    "myotoxic"
+  ],
+  "toxinFamilyIds": [
+    "3FTx",
+    "PLA2",
+    "SVMP",
+    "CRISP"
+  ],
+  "summary": "Widely distributed southern African spitting cobra whose venom is strongly cytotoxic and causes extensive local tissue necrosis as well as painful venom ophthalmia.",
+  "distribution": {
+    "text": "Southeastern Africa including South Africa, Mozambique, Zimbabwe, Botswana, Namibia, Zambia, Malawi, and southern Tanzania.",
+    "refIds": [
+      "pmid_38557658"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Southern Africa",
+      "finding": "Dominated by cytotoxic 3FTx (cardiotoxins/cytotoxins) and PLA2 isoforms responsible for potent local tissue destruction rather than classic neurotoxic paralysis.",
+      "refIds": [
+        "pmid_32823821",
+        "pmid_21171584"
+      ]
+    },
+    {
+      "population": "Neutralization profiling",
+      "finding": "Preclinical evaluation shows variable neutralization of necrotic activity across African polyvalent antivenoms.",
+      "refIds": [
+        "pmid_38557658"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Severe burning pain, progressive edema, blistering, and deep local necrosis; ocular venom projection causes acute painful conjunctivitis and potential corneal ulceration.",
+    "symptoms": [
+      "Intense local pain and swelling",
+      "Extensive blistering and dermonecrosis",
+      "Venom ophthalmia (ocular projection)",
+      "Secondary soft-tissue infection"
+    ],
+    "onset": "Immediate to 1 hour",
+    "refIds": [
+      "pmid_38557658"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "saimr_poly",
+      "echitab_plus_icp"
+    ],
+    "hasEffectiveAntivenom": "partial",
+    "notes": [
+      {
+        "text": "SAIMR Polyvalent and EchiTAb-Plus-ICP show partial efficacy against systemic lethality, but local cytotoxin-induced necrosis remains a major therapeutic gap.",
+        "antivenomIds": [
+          "saimr_poly",
+          "echitab_plus_icp"
+        ],
+        "refIds": [
+          "pmid_38557658",
+          "pmid_21171584"
+        ],
+        "evidenceType": "gap"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Cytotoxic 3FTx (cytotoxins)",
+    "Spitting-cobra PLA2"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_38557658"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_32823821"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_21171584"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (12 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8644%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8644",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8644"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Proteroglyph (modified for venom spitting)",
+    "activity": "Nocturnal / crepuscular",
+    "maxLength": "0.9–1.5 m",
+    "habitat": "Savanna, bushveld, rocky outcrops, near human dwellings",
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "mapCoords": [
+    30.0,
+    -23.0
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 12,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8644%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

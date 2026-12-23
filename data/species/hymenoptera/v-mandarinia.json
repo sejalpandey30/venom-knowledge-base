@@ -1,0 +1,132 @@
+{
+  "id": "v_mandarinia",
+  "slug": "v-mandarinia",
+  "scientificName": "Vespa mandarinia",
+  "commonNames": [
+    "Asian giant hornet",
+    "Japanese giant hornet"
+  ],
+  "venomGroup": "hymenoptera",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Arthropoda",
+    "class": "Insecta",
+    "order": "Hymenoptera",
+    "family": "Vespidae",
+    "genus": "Vespa",
+    "species": "mandarinia",
+    "subspecies": [],
+    "whoCategory": "not_applicable",
+    "ncbiTaxId": 7446
+  },
+  "regions": [
+    "East Asia",
+    "Japan",
+    "China",
+    "South China",
+    "Taiwan"
+  ],
+  "primaryVenomTypes": [
+    "cytotoxic",
+    "allergenic",
+    "nephrotoxic",
+    "myotoxic",
+    "cardiotoxic"
+  ],
+  "toxinFamilyIds": [
+    "Melittin",
+    "PLA2",
+    "HYAL"
+  ],
+  "summary": "The world's largest hornet; single stings cause severe pain and allergic risk, while mass stings inject large doses of cytolytic mastoparan/vespakinin peptides and PLA2 driving rhabdomyolysis, hemolysis, and acute kidney injury.",
+  "distribution": {
+    "text": "Temperate and subtropical East Asia (Japan, Korea, China, Taiwan, Russian Far East) and mountainous parts of mainland Southeast Asia.",
+    "refIds": [
+      "pmid_42256179"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Venom profile",
+      "finding": "Rich in mastoparan cytolytic peptides, mandaratoxin, phospholipase A1/A2, hyaluronidase, acetylcholine, and allergenic antigen-5 proteins.",
+      "refIds": [
+        "pmid_34237341"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Severe immediate local pain and swelling; mass envenoming (>30–50 stings) causes systemic rhabdomyolysis, intravascular hemolysis, hepatic injury, and acute renal failure independent of IgE anaphylaxis.",
+    "symptoms": [
+      "Severe immediate pain and local edema",
+      "IgE-mediated anaphylaxis (single or multiple stings)",
+      "Rhabdomyolysis and hemolysis (mass stings)",
+      "Acute kidney injury and multiorgan failure"
+    ],
+    "onset": "Immediate (minutes)",
+    "refIds": [
+      "pmid_34237341"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [],
+    "hasEffectiveAntivenom": "no",
+    "notes": [
+      {
+        "text": "No antivenom exists; epinephrine/airway care treats anaphylaxis, while mass stings require ICU hydration, blood purification/dialysis for AKI and rhabdomyolysis.",
+        "refIds": [
+          "pmid_34237341"
+        ],
+        "evidenceType": "gap"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Mastoparan peptides",
+    "Mandaratoxin",
+    "Antigen 5 allergen",
+    "Phospholipases"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_42256179"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_34237341"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (3 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A7446%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 7446",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=7446"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Barbless modified ovipositor stinger (~6 mm)",
+    "activity": "Diurnal",
+    "maxLength": "3.5–5.5 cm body length",
+    "habitat": "Forested hills, rural valleys, subterranean nests",
+    "iucnStatus": "Not Evaluated"
+  },
+  "iucnStatus": "Not Evaluated",
+  "mapCoords": [
+    138.0,
+    36.0
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 3,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A7446%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

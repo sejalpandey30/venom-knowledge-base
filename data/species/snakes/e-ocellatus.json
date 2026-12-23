@@ -2,7 +2,9 @@
   "id": "e_ocellatus",
   "slug": "e-ocellatus",
   "scientificName": "Echis ocellatus",
-  "commonNames": ["West African carpet viper"],
+  "commonNames": [
+    "West African carpet viper"
+  ],
   "venomGroup": "snake",
   "taxonomy": {
     "kingdom": "Animalia",
@@ -17,58 +19,184 @@
     "ncbiTaxId": 40354,
     "whoCategory": "1"
   },
-  "regions": ["Nigeria", "West Africa"],
-  "primaryVenomTypes": ["hemotoxic", "procoagulant", "cytotoxic"],
-  "toxinFamilyIds": ["SVMP", "PLA2", "SVSP", "CTL"],
+  "regions": [
+    "Nigeria",
+    "West Africa"
+  ],
+  "primaryVenomTypes": [
+    "hemotoxic",
+    "procoagulant",
+    "cytotoxic"
+  ],
+  "toxinFamilyIds": [
+    "SVMP",
+    "PLA2",
+    "SVSP",
+    "CTL"
+  ],
   "summary": "The single most medically important snake species in West Africa. Metalloproteinase-rich venom is consistent with the hemorrhagic pathology of envenoming.",
   "distribution": {
     "text": "West Africa; venom studied from Nigeria (Kaltungo).",
-    "refIds": ["eocellatus_jprot_71", "dingwoke_2021_bbrep"]
+    "refIds": [
+      "eocellatus_jprot_71",
+      "dingwoke_2021_bbrep"
+    ]
   },
   "composition": [
     {
       "population": "Proteome",
       "finding": "SVMPs are 66.5% of venom proteins; 58% of these are PIII class and 32% are a PIV-SVMP with two C-type lectin-like domains.",
-      "refIds": ["eocellatus_jprot_71"]
+      "refIds": [
+        "eocellatus_jprot_71"
+      ]
     },
     {
       "population": "Nigeria (second study)",
       "finding": "Metalloproteinases 34.84%, PLA2 21.19% and serine proteases 15.50%.",
-      "refIds": ["dingwoke_2021_bbrep"]
+      "refIds": [
+        "dingwoke_2021_bbrep"
+      ]
     }
   ],
   "quantified": [
-    { "toxinFamilyId": "SVMP", "population": "Proteome (J Proteomics 71)", "percentage": 66.5, "basis": "proteome", "note": "58% P-III class, 32% P-IV class", "refId": "eocellatus_jprot_71" },
-    { "toxinFamilyId": "SVMP", "population": "Nigeria (Dingwoke 2021)", "percentage": 34.84, "basis": "proteome", "refId": "dingwoke_2021_bbrep" },
-    { "toxinFamilyId": "PLA2", "population": "Nigeria (Dingwoke 2021)", "percentage": 21.19, "basis": "proteome", "refId": "dingwoke_2021_bbrep" },
-    { "toxinFamilyId": "SVSP", "population": "Nigeria (Dingwoke 2021)", "percentage": 15.5, "basis": "proteome", "refId": "dingwoke_2021_bbrep" }
+    {
+      "toxinFamilyId": "SVMP",
+      "population": "Proteome (J Proteomics 71)",
+      "percentage": 66.5,
+      "basis": "proteome",
+      "note": "58% P-III class, 32% P-IV class",
+      "refId": "eocellatus_jprot_71"
+    },
+    {
+      "toxinFamilyId": "SVMP",
+      "population": "Nigeria (Dingwoke 2021)",
+      "percentage": 34.84,
+      "basis": "proteome",
+      "refId": "dingwoke_2021_bbrep"
+    },
+    {
+      "toxinFamilyId": "PLA2",
+      "population": "Nigeria (Dingwoke 2021)",
+      "percentage": 21.19,
+      "basis": "proteome",
+      "refId": "dingwoke_2021_bbrep"
+    },
+    {
+      "toxinFamilyId": "SVSP",
+      "population": "Nigeria (Dingwoke 2021)",
+      "percentage": 15.5,
+      "basis": "proteome",
+      "refId": "dingwoke_2021_bbrep"
+    }
   ],
   "antivenom": {
-    "coveredByIds": ["echitab_plus_icp"],
+    "coveredByIds": [
+      "echitab_plus_icp"
+    ],
     "hasEffectiveAntivenom": "yes",
     "notes": [
       {
         "text": "EchiTAb-Plus-ICP shows extensive cross-reactivity against all Echis and Bitis venoms studied, completely immunodepleting most components.",
-        "antivenomIds": ["echitab_plus_icp"],
-        "refIds": ["pmc2877433"],
+        "antivenomIds": [
+          "echitab_plus_icp"
+        ],
+        "refIds": [
+          "pmc2877433"
+        ],
         "evidenceType": "efficacy"
       },
       {
         "text": "An SVMP-epitope DNA-immunization antiserum neutralized hemorrhage from E. ocellatus and Cerastes cerastes venoms.",
-        "refIds": ["pmc1472699"],
+        "refIds": [
+          "pmc1472699"
+        ],
         "evidenceType": "cross_neutralization"
       }
     ]
   },
-  "notableToxins": ["P-III / P-IV SVMPs (hemorrhagins)"],
+  "notableToxins": [
+    "P-III / P-IV SVMPs (hemorrhagins)"
+  ],
   "paperRefs": [
-    { "label": "S1", "refId": "eocellatus_jprot_71" },
-    { "label": "S2", "refId": "dingwoke_2021_bbrep" },
-    { "label": "S3", "refId": "pmc2877433" },
-    { "label": "S4", "refId": "pmc1472699" }
+    {
+      "label": "S1",
+      "refId": "eocellatus_jprot_71"
+    },
+    {
+      "label": "S2",
+      "refId": "dingwoke_2021_bbrep"
+    },
+    {
+      "label": "S3",
+      "refId": "pmc2877433"
+    },
+    {
+      "label": "S4",
+      "refId": "pmc1472699"
+    },
+    {
+      "label": "S5",
+      "refId": "pmid_26674950"
+    },
+    {
+      "label": "S6",
+      "refId": "source_pdf_e_ocellatus"
+    }
   ],
   "externalLinks": [
-    { "label": "NCBI Taxonomy 40354", "source": "NCBI Taxonomy", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=40354" }
+    {
+      "label": "UniProt Tox-Prot (0 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A40354%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 40354",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=40354"
+    }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-22",
+  "clinical": {
+    "summary": "Leading cause of fatal hemorrhagic snakebite in West Africa, causing severe local swelling, blistering, incoagulable blood, and life-threatening systemic bleeding.",
+    "symptoms": [
+      "Local pain, swelling, and hemorrhagic blistering",
+      "Persistent bleeding from bite, gums, and gastrointestinal tract",
+      "Prolonged clotting time / defibrination coagulopathy",
+      "Hypotension, anemia, and risk of intracranial hemorrhage"
+    ],
+    "onset": "Minutes (local) to hours (systemic hemorrhage)",
+    "refIds": [
+      "eocellatus_jprot_71",
+      "pmc2877433"
+    ],
+    "needsDetail": false
+  },
+  "uniprotData": {
+    "reviewedVenomProteins": 0,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A40354%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "iucnStatus": "Least Concern",
+  "fieldGuide": {
+    "iucnStatus": "Least Concern",
+    "authority": "Stemmler, 1970",
+    "fangType": "Solenoglyph (hinged front fangs)",
+    "habitat": "Sudan and Guinea savanna, farmlands, rocky hills",
+    "activity": "Nocturnal / crepuscular",
+    "maxLength": "Usually 0.3–0.5 m; reported maximum about 0.65 m."
+  },
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Echis_ocellatus",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    -2.0,
+    11.0
+  ],
+  "toxicology": {
+    "untreatedMortality": "10–20% mortality (80% envenoming rate in West Africa)",
+    "ld50": []
+  },
+  "sourcePdf": {
+    "label": "West African carpet viper profile source",
+    "url": "/sources/Echis_ocellatus.pdf"
+  }
 }

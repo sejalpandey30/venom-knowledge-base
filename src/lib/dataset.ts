@@ -130,6 +130,29 @@ export function getVenomTypeTone(colorToken: string): BadgeTone {
 export function getFamilyTone(family: string): BadgeTone {
   if (family === 'Elapidae') return 'blue';
   if (family === 'Viperidae') return 'orange';
+  if (family === 'Colubridae' || family === 'Natricidae') return 'teal';
+  if (
+    family === 'Atracidae' ||
+    family === 'Theridiidae' ||
+    family === 'Loxoscelidae' ||
+    family === 'Ctenidae'
+  ) {
+    return 'purple';
+  }
+  if (family === 'Buthidae') return 'yellow';
+  if (
+    family === 'Conidae' ||
+    family === 'Octopodidae' ||
+    family === 'Chirodropidae' ||
+    family === 'Carukiidae' ||
+    family === 'Synanceiidae'
+  ) {
+    return 'cyan';
+  }
+  if (family === 'Helodermatidae' || family === 'Dendrobatidae') return 'green';
+  if (family === 'Apidae' || family === 'Vespidae' || family === 'Formicidae') {
+    return 'pink';
+  }
   return 'neutral';
 }
 

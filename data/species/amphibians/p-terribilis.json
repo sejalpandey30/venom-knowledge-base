@@ -1,0 +1,139 @@
+{
+  "id": "p_terribilis",
+  "slug": "p-terribilis",
+  "scientificName": "Phyllobates terribilis",
+  "commonNames": [
+    "Golden poison frog",
+    "Golden dart frog"
+  ],
+  "venomGroup": "amphibian",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Amphibia",
+    "order": "Anura",
+    "family": "Dendrobatidae",
+    "genus": "Phyllobates",
+    "species": "terribilis",
+    "subspecies": [],
+    "whoCategory": "not_applicable",
+    "ncbiTaxId": 111132
+  },
+  "regions": [
+    "South America",
+    "Colombia"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "cardiotoxic"
+  ],
+  "toxinFamilyIds": [
+    "Batrachotoxin"
+  ],
+  "summary": "Widely regarded as the most poisonous vertebrate on Earth; sequesters batrachotoxin (a steroidal alkaloid) from arthropod prey into dermal granular glands — irreversibly locking Na⁺ channels open.",
+  "distribution": {
+    "text": "Endemic to a small region of humid lowland Pacific rainforest in Cauca Department, western Colombia.",
+    "refIds": [
+      "pmid_6246586"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Dermal alkaloid secretion",
+      "finding": "Contains ~1 mg of batrachotoxin / homobatrachotoxin per wild adult (far above other Phyllobates spp.); frogs raised in captivity without dietary precursors remain non-toxic.",
+      "refIds": [
+        "pmid_6246586"
+      ]
+    },
+    {
+      "population": "Autoresistance",
+      "finding": "A single amino acid substitution (N1584T) in the frog's own skeletal muscle NaV1.4 channel prevents batrachotoxin binding.",
+      "refIds": [
+        "pmid_28874544"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Exposures are exceedingly rare outside traditional dart use; systemic absorption causes rapid irreversible Na⁺ channel depolarization, ventricular fibrillation, paralysis, and cardiac arrest.",
+    "symptoms": [
+      "Rapid paresthesia and numbness on contact/ingestion",
+      "Severe muscle spasms and paralysis",
+      "Ventricular arrhythmias and cardiac arrest"
+    ],
+    "onset": "Minutes",
+    "refIds": [
+      "pmid_6246586"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [],
+    "hasEffectiveAntivenom": "no",
+    "notes": [
+      {
+        "text": "No specific antidote or antivenom exists (tetrodotoxin exhibits experimental functional antagonism only); strict avoidance and advanced cardiac life support are essential.",
+        "refIds": [
+          "pmid_6246586"
+        ],
+        "evidenceType": "gap"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Batrachotoxin (BTX)",
+    "Homobatrachotoxin"
+  ],
+  "therapeutics": [
+    {
+      "name": "Batrachotoxin (ion channel probe)",
+      "sourceToxin": "Batrachotoxin (steroidal alkaloid)",
+      "status": "research_tool",
+      "indication": "Canonical pharmacological tool for locking voltage-gated Na⁺ channels open in biophysical research",
+      "refIds": [
+        "pmid_6246586",
+        "pmid_28874544"
+      ]
+    }
+  ],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_6246586"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_28874544"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (0 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A111132%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 111132",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=111132"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Dermal granular poison glands (no fangs/stinger)",
+    "activity": "Diurnal; terrestrial",
+    "maxLength": "4–5.5 cm",
+    "habitat": "Primary humid lowland tropical rainforest",
+    "iucnStatus": "Endangered"
+  },
+  "iucnStatus": "Endangered",
+  "mapCoords": [
+    -77.5,
+    2.7
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 0,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A111132%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

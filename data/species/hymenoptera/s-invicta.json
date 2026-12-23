@@ -1,0 +1,129 @@
+{
+  "id": "s_invicta",
+  "slug": "s-invicta",
+  "scientificName": "Solenopsis invicta",
+  "commonNames": [
+    "Red imported fire ant",
+    "RIFA"
+  ],
+  "venomGroup": "hymenoptera",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Arthropoda",
+    "class": "Insecta",
+    "order": "Hymenoptera",
+    "family": "Formicidae",
+    "genus": "Solenopsis",
+    "species": "invicta",
+    "subspecies": [],
+    "whoCategory": "not_applicable",
+    "ncbiTaxId": 13686
+  },
+  "regions": [
+    "South America",
+    "Brazil",
+    "North America",
+    "United States",
+    "Australia",
+    "China"
+  ],
+  "primaryVenomTypes": [
+    "cytotoxic",
+    "allergenic"
+  ],
+  "toxinFamilyIds": [
+    "PLA2",
+    "Melittin",
+    "HYAL"
+  ],
+  "summary": "Globally invasive stinging ant whose venom is uniquely dominated (~95%) by cytotoxic piperidine alkaloids (solenopsins) causing sterile pustules, paired with potent protein allergens (Sol i 1–4) driving anaphylaxis.",
+  "distribution": {
+    "text": "Native to South America (Brazil/Argentina/Paraguay basin); invasive across the southern US, Australia, China, and Taiwan.",
+    "refIds": [
+      "pmid_22881118"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Alkaloid & protein venom",
+      "finding": "~95% non-aqueous trans-2-methyl-6-alkylpiperidine alkaloids (solenopsins) plus ~0.1–1% protein allergens (Sol i 1–4, PLA1, venom allergen 3).",
+      "refIds": [
+        "pmid_22881118",
+        "pmid_29656567"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Immediate fiery burning pain followed by wheel-and-flare and characteristic sterile white pustules within 24 hours; severe systemic IgE anaphylaxis occurs in sensitized individuals.",
+    "symptoms": [
+      "Immediate burning pain and itching",
+      "Sterile white pustules within 24 hours",
+      "Large local allergic swelling",
+      "Systemic anaphylaxis in sensitized patients"
+    ],
+    "onset": "Immediate (pustules at 24 h)",
+    "refIds": [
+      "pmid_29656567"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [],
+    "hasEffectiveAntivenom": "no",
+    "notes": [
+      {
+        "text": "No antivenom; acute anaphylaxis is managed with epinephrine, and recurrent severe allergy can be prevented with whole-body extract venom immunotherapy.",
+        "refIds": [
+          "pmid_29656567"
+        ],
+        "evidenceType": "gap"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Solenopsins (piperidine alkaloids)",
+    "Sol i 1–4 allergens"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_22881118"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_29656567"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (0 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A13686%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 13686",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=13686"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Stinger (ovipositor) anchored by mandibles",
+    "activity": "Diurnal; mound-building eusocial",
+    "maxLength": "3–6 mm",
+    "habitat": "Open sunny fields, lawns, pastures, disturbed soils",
+    "iucnStatus": "Not Evaluated"
+  },
+  "iucnStatus": "Not Evaluated",
+  "mapCoords": [
+    -90.0,
+    32.0
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 0,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A13686%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

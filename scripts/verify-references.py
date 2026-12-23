@@ -117,17 +117,17 @@ def verify_one(ref_id: str, ref: dict[str, Any], today: str) -> tuple[dict[str, 
     http_status: int | None = None
     source_api: str | None = None
 
-    # Database / news resources: check URL directly
-    if ref.get("type") in ("database", "news", "report"):
+    # Non-article resources: check URL directly
+    if ref.get("type") in ("database", "news", "report", "encyclopedia"):
         code, final_url, err = http_check(ref["canonicalUrl"])
         http_status = code
         resolved_url = final_url or ref["canonicalUrl"]
         source_api = "http"
         if code and 200 <= code < 400:
-            status = "secondary" if ref.get("type") == "news" else "verified"
+            status = "secondary" if ref.get("type") in ("news", "encyclopedia") else "verified"
             notes.append(f"HTTP {code} reachable")
         else:
-            status = "needs_review" if ref.get("type") in ("database", "news") else "broken"
+            status = "needs_review" if ref.get("type") in ("database", "news", "encyclopedia") else "broken"
             notes.append(err or f"HTTP {code}")
         updated["verification"] = {
             "status": status,
@@ -366,6 +366,7 @@ def write_markdown_report(rows: list[dict[str, Any]], today: str) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--apply", action="store_true", help="Write enriched metadata back to data/references.json")
+    parser.add_argument("--only-unverified", action="store_true", help="Only query APIs for entries not yet verified")
     args = parser.parse_args()
 
     refs: dict[str, dict[str, Any]] = json.loads(REFS_PATH.read_text(encoding="utf-8"))
@@ -375,6 +376,24 @@ def main() -> int:
 
     print(f"Verifying {len(refs)} unique references...")
     for idx, (ref_id, ref) in enumerate(refs.items(), 1):
+        st = ref.get("verification", {}).get("status", "unverified")
+        if args.only_unverified and st in ("verified", "secondary"):
+            updated_refs[ref_id] = ref
+            rows.append({
+                "id": ref_id,
+                "status": st,
+                "httpStatus": ref.get("verification", {}).get("httpStatus"),
+                "source": ref.get("verification", {}).get("source"),
+                "originalUrl": (ref.get("originalUrls") or [ref["canonicalUrl"]])[0],
+                "canonicalUrl": ref["canonicalUrl"],
+                "pmid": ref.get("pmid"),
+                "pmcid": ref.get("pmcid"),
+                "doi": ref.get("doi"),
+                "title": ref.get("title"),
+                "year": ref.get("year"),
+                "notes": [ref["verification"]["notes"]] if ref.get("verification", {}).get("notes") else [],
+            })
+            continue
         upd, row = verify_one(ref_id, ref, today)
         updated_refs[ref_id] = upd
         rows.append(row)

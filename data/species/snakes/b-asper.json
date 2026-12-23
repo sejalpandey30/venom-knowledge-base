@@ -2,7 +2,10 @@
   "id": "b_asper",
   "slug": "b-asper",
   "scientificName": "Bothrops asper",
-  "commonNames": ["Terciopelo", "Fer-de-lance"],
+  "commonNames": [
+    "Terciopelo",
+    "Fer-de-lance"
+  ],
   "venomGroup": "snake",
   "taxonomy": {
     "kingdom": "Animalia",
@@ -17,60 +20,183 @@
     "ncbiTaxId": 8722,
     "whoCategory": "1"
   },
-  "regions": ["Costa Rica", "Colombia", "Central America", "South America"],
-  "primaryVenomTypes": ["hemotoxic", "cytotoxic", "myotoxic", "procoagulant"],
-  "toxinFamilyIds": ["SVMP", "PLA2", "SVSP"],
+  "regions": [
+    "Costa Rica",
+    "Colombia",
+    "Central America",
+    "South America"
+  ],
+  "primaryVenomTypes": [
+    "hemotoxic",
+    "cytotoxic",
+    "myotoxic",
+    "procoagulant"
+  ],
+  "toxinFamilyIds": [
+    "SVMP",
+    "PLA2",
+    "SVSP"
+  ],
   "summary": "The clinically most important snake in Central America and northern South America, responsible for an estimated 50-80% of snakebites. Venom changes with geography and age.",
   "distribution": {
     "text": "Central America and northern South America; studied in Caribbean and Pacific populations of Costa Rica and in south-western Colombian lineages.",
-    "refIds": ["pmid_18557640", "pmc7877754"]
+    "refIds": [
+      "pmid_18557640",
+      "pmc7877754"
+    ]
   },
   "composition": [
     {
       "population": "Costa Rica, neonate vs adult",
       "finding": "Shift from PIII-SVMP-rich to PI-SVMP-rich venom with age, and a different set of PLA2s in adults.",
-      "refIds": ["pmid_18557640"]
+      "refIds": [
+        "pmid_18557640"
+      ]
     },
     {
       "population": "Caribbean vs Pacific",
       "finding": "Venom protein similarity between the two populations may be around 52%.",
-      "refIds": ["pmid_19539636"]
+      "refIds": [
+        "pmid_19539636"
+      ]
     }
   ],
   "quantified": [],
   "antivenom": {
-    "coveredByIds": ["icp_poly_cr", "ins_col_probiol", "anavip"],
+    "coveredByIds": [
+      "icp_poly_cr",
+      "ins_col_probiol",
+      "anavip"
+    ],
     "hasEffectiveAntivenom": "yes",
     "notes": [
       {
         "text": "Antivenoms made in Colombia (INS-COL, PROBIOL) and Costa Rica (ICP) effectively neutralized the lethality and major toxic activities of south-western Colombian B. asper lineage venoms; clinical testing is still pending.",
-        "antivenomIds": ["icp_poly_cr", "ins_col_probiol"],
-        "refIds": ["pmc7877754"],
+        "antivenomIds": [
+          "icp_poly_cr",
+          "ins_col_probiol"
+        ],
+        "refIds": [
+          "pmc7877754"
+        ],
         "evidenceType": "efficacy"
       },
       {
         "text": "Costa Rican monospecific antivenoms raised against the Caribbean population were effective against the Pacific population.",
-        "antivenomIds": ["icp_poly_cr"],
-        "refIds": ["gutierrez_2010_jpr"],
+        "antivenomIds": [
+          "icp_poly_cr"
+        ],
+        "refIds": [
+          "gutierrez_2010_jpr"
+        ],
         "evidenceType": "cross_neutralization"
       },
       {
         "text": "Pooled venoms from both regions are recommended for antivenom production.",
-        "antivenomIds": ["icp_poly_cr"],
-        "refIds": ["gutierrez_2010_jpr"],
+        "antivenomIds": [
+          "icp_poly_cr"
+        ],
+        "refIds": [
+          "gutierrez_2010_jpr"
+        ],
         "evidenceType": "production"
       }
     ]
   },
-  "notableToxins": ["P-I / P-III SVMPs", "Myotoxic Lys49/Asp49 PLA2s"],
+  "notableToxins": [
+    "P-I / P-III SVMPs",
+    "Myotoxic Lys49/Asp49 PLA2s"
+  ],
   "paperRefs": [
-    { "label": "S1", "refId": "pmid_18557640" },
-    { "label": "S2", "refId": "pmid_19539636" },
-    { "label": "S3", "refId": "pmc7877754" },
-    { "label": "S4", "refId": "gutierrez_2010_jpr" }
+    {
+      "label": "S1",
+      "refId": "pmid_18557640"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_19539636"
+    },
+    {
+      "label": "S3",
+      "refId": "pmc7877754"
+    },
+    {
+      "label": "S4",
+      "refId": "gutierrez_2010_jpr"
+    },
+    {
+      "label": "S5",
+      "refId": "pmid_23300888"
+    },
+    {
+      "label": "S6",
+      "refId": "source_pdf_b_asper"
+    }
   ],
   "externalLinks": [
-    { "label": "NCBI Taxonomy 8722", "source": "NCBI Taxonomy", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8722" }
+    {
+      "label": "UniProt Tox-Prot (11 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8722%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8722",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8722"
+    }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-22",
+  "clinical": {
+    "summary": "Leading cause of severe snakebite in Central America; causes intense local necrosis, hemorrhage, myonecrosis, consumptive coagulopathy, and acute kidney injury.",
+    "symptoms": [
+      "Severe local pain, massive edema, and blistering",
+      "Extensive local hemorrhage and myonecrosis (risk of compartment syndrome)",
+      "Incoagulable blood and systemic gingival/internal bleeding",
+      "Hypotension, shock, and acute kidney injury"
+    ],
+    "onset": "Immediate local effects; systemic within hours",
+    "refIds": [
+      "pmid_18557640",
+      "pmid_19539636"
+    ],
+    "needsDetail": false
+  },
+  "uniprotData": {
+    "reviewedVenomProteins": 11,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8722%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "iucnStatus": "Least Concern",
+  "fieldGuide": {
+    "iucnStatus": "Least Concern",
+    "authority": "(Garman, 1884)",
+    "fangType": "Solenoglyph (hinged front fangs)",
+    "habitat": "Lowland humid forest, plantations, pasture edges, near dwellings",
+    "activity": "Nocturnal",
+    "maxLength": "1.2–1.8 m (rare females up to 2.5 m)"
+  },
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Bothrops_asper",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    -84.0,
+    10.0
+  ],
+  "toxicology": {
+    "venomYield": "458 mg avg dry weight (max 1,530 mg; Bolaños 1984)",
+    "untreatedMortality": "~6–9% historically (declined near 0% in Costa Rica with ICP antivenom)",
+    "ld50": [
+      {
+        "value": "2.844 mg/kg",
+        "route": "IP",
+        "model": "Mouse",
+        "refIds": [
+          "pmid_23300888"
+        ]
+      }
+    ]
+  },
+  "sourcePdf": {
+    "label": "Terciopelo profile source",
+    "url": "/sources/Bothrops_asper.pdf"
+  }
 }

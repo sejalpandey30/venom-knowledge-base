@@ -11,7 +11,7 @@ export function speciesToMarkdown(s: CompiledSpecies, refs: Record<string, Refer
     '',
     s.summary,
     '',
-    `**Group:** ${s.venomGroup} | **Family:** ${s.taxonomy.family} | **WHO Category:** ${s.taxonomy.whoCategory} | **Regions:** ${s.regions.join(', ')}`,
+    `**Group:** ${s.venomGroup} | **Family:** ${s.taxonomy.family} | **WHO Category:** ${s.taxonomy.whoCategory} | **IUCN:** ${s.iucnStatus ?? s.fieldGuide?.iucnStatus ?? 'N/A'} | **Regions:** ${s.regions.join(', ')}`,
     `**Venom types:** ${s.primaryVenomTypes.join(', ')} | **Toxin families:** ${s.toxinFamilyIds.join(', ')}`,
     `**Completeness score:** ${s.completeness.score}%`,
     '',
@@ -30,6 +30,17 @@ export function speciesToMarkdown(s: CompiledSpecies, refs: Record<string, Refer
           ? `${q.percentage}%`
           : `${q.minPct ?? '?'}–${q.maxPct ?? '?'}%`;
       lines.push(`- **${q.toxinFamilyId}** (${q.population}, ${q.basis}): ${val}${citeTag([q.refId])}`);
+    }
+  }
+
+  if (s.toxicology && (s.toxicology.ld50.length > 0 || s.toxicology.venomYield || s.toxicology.estimatedHumanLethalDose || s.toxicology.untreatedMortality)) {
+    lines.push('', '## Toxicology & Lethality');
+    if (s.toxicology.venomYield) lines.push(`- **Venom yield:** ${s.toxicology.venomYield}`);
+    if (s.toxicology.estimatedHumanLethalDose) lines.push(`- **Estimated human lethal dose:** ${s.toxicology.estimatedHumanLethalDose}`);
+    if (s.toxicology.untreatedMortality) lines.push(`- **Untreated mortality:** ${s.toxicology.untreatedMortality}`);
+    for (const l of s.toxicology.ld50) {
+      const meta = [l.route, l.model].filter(Boolean).join(', ');
+      lines.push(`- **LD50${meta ? ` (${meta})` : ''}:** ${l.value}${citeTag(l.refIds)}`);
     }
   }
 
@@ -60,6 +71,9 @@ export function speciesToMarkdown(s: CompiledSpecies, refs: Record<string, Refer
   }
 
   lines.push('', '---', '*Research prototype. Verify details against original cited papers. Not medical advice.*');
+  if (s.sourceAttribution) {
+    lines.push(`*${s.sourceAttribution}*`);
+  }
   return lines.join('\n') + '\n';
 }
 
@@ -67,7 +81,7 @@ export function speciesToBibTeX(s: CompiledSpecies, refs: Record<string, Referen
   const entries: string[] = [];
   for (const p of s.paperRefs) {
     const r = refs[p.refId];
-    if (!r || r.type === 'database' || r.type === 'news') continue;
+    if (!r || r.type === 'database' || r.type === 'news' || r.type === 'encyclopedia') continue;
     const key = r.id.replace(/[^a-zA-Z0-9_]/g, '_');
     const fields: string[] = [
       `  title = {${stripInlineHtml(r.title)}}`,
@@ -95,4 +109,58 @@ export function triggerDownload(filename: string, content: string, mime = 'text/
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+}
+
+function csvCell(value: string | number | undefined | null): string {
+  const str = String(value ?? '');
+  if (/[",\n\r]/.test(str)) {
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+  return str;
+}
+
+export function speciesListToCsv(species: CompiledSpecies[]): string {
+  const headers = [
+    'id',
+    'scientificName',
+    'commonNames',
+    'venomGroup',
+    'family',
+    'whoCategory',
+    'iucnStatus',
+    'regions',
+    'primaryVenomTypes',
+    'toxinFamilies',
+    'venomYield',
+    'ld50Summary',
+    'antivenomStatus',
+    'uniprotReviewedVenomProteins',
+    'completenessScore',
+    'verifiedRefs',
+    'totalRefs',
+  ];
+  const rows = species.map((s) =>
+    [
+      s.id,
+      s.scientificName,
+      s.commonNames.join('; '),
+      s.venomGroup,
+      s.taxonomy.family,
+      s.taxonomy.whoCategory,
+      s.iucnStatus ?? s.fieldGuide?.iucnStatus ?? '',
+      s.regions.join('; '),
+      s.primaryVenomTypes.join('; '),
+      s.toxinFamilyIds.join('; '),
+      s.toxicology?.venomYield ?? '',
+      s.toxicology?.ld50.map((l) => `${l.value}${l.route ? ` (${l.route})` : ''}`).join('; ') ?? '',
+      s.antivenom.hasEffectiveAntivenom,
+      s.uniprotData?.reviewedVenomProteins ?? '',
+      s.completeness.score,
+      s.verifiedRefCount,
+      s.totalRefCount,
+    ]
+      .map(csvCell)
+      .join(',')
+  );
+  return [headers.join(','), ...rows].join('\n') + '\n';
 }

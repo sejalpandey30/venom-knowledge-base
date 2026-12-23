@@ -19,6 +19,7 @@ import { WorldMap } from '@/components/WorldMap';
 import { AppLink } from '@/components/AppLink';
 import { Eyebrow, LedgerCell, MeterBar, SectionHeading } from '@/components/atlas';
 import { ToneBadge } from '@/components/badges';
+import type { BadgeTone } from '@/lib/dataset';
 
 const TOOLTIP_STYLE = {
   background: 'var(--color-background-popover)',
@@ -26,6 +27,13 @@ const TOOLTIP_STYLE = {
   borderRadius: 10,
   color: 'var(--color-text-primary)',
   fontSize: 12,
+};
+
+const THERAPEUTIC_STATUS: Record<string, { label: string; tone: BadgeTone }> = {
+  approved: { label: 'approved', tone: 'success' },
+  clinical_trial: { label: 'clinical trial', tone: 'info' },
+  preclinical: { label: 'preclinical', tone: 'neutral' },
+  research_tool: { label: 'research tool', tone: 'neutral' },
 };
 
 export function OverviewPage() {
@@ -57,6 +65,26 @@ export function OverviewPage() {
     { name: 'Unknown', value: species.filter((s) => s.antivenom.hasEffectiveAntivenom === 'unknown').length, color: 'var(--color-border-emphasized)' },
   ].filter((x) => x.value > 0);
 
+  const topUniprot = [...species]
+    .filter((s) => (s.uniprotData?.reviewedVenomProteins ?? 0) > 0)
+    .sort((a, b) => (b.uniprotData?.reviewedVenomProteins ?? 0) - (a.uniprotData?.reviewedVenomProteins ?? 0))
+    .slice(0, 10)
+    .map((s) => ({
+      name: `${s.scientificName.split(' ')[0][0]}. ${s.scientificName.split(' ')[1]}`,
+      fullName: s.scientificName,
+      count: s.uniprotData?.reviewedVenomProteins ?? 0,
+      slug: s.slug,
+    }));
+
+  const therapeuticsList = species.flatMap((s) =>
+    (s.therapeutics ?? []).map((tx) => ({
+      ...tx,
+      speciesName: s.scientificName,
+      speciesSlug: s.slug,
+      group: s.venomGroup,
+    }))
+  );
+
   const activeGroups = new Set(species.map((s) => s.venomGroup));
   const lowestCompleteness = [...species]
     .sort((a, b) => a.completeness.score - b.completeness.score)
@@ -70,16 +98,16 @@ export function OverviewPage() {
         <div className="lab-hero-copy">
           <Eyebrow>
             <span className="lab-pulse" aria-hidden="true" />
-            Multi-Taxon Architecture · Extensible Schema
+            {stats.venomGroupCount} Taxon Groups · Extensible Schema · UniProt &amp; PubMed Verified
           </Eyebrow>
           <h1 id="hero-title" className="lab-hero-title">
             Venom &amp; Antivenom <span className="lab-hero-em">Knowledge</span> Dashboard
           </h1>
           <p className="lab-hero-lede">
-            A structured, literature-linked atlas of medically important venomous species—tracking
-            venom composition, toxin families, syndromes, genomes, and regional antivenom gaps.
-            Built to expand seamlessly from snakes to spiders, scorpions, cone snails, jellyfish,
-            and beyond.
+            A structured, literature-linked atlas spanning snakes, spiders, scorpions, cone snails,
+            jellyfish, blue-ringed octopuses, venomous lizards, poison frogs, hymenopterans, and
+            venomous fish—tracking toxin families, clinical syndromes, antivenom gaps, and
+            venom-derived therapeutics.
           </p>
           <div className="lab-hero-actions">
             <Button
@@ -123,7 +151,7 @@ export function OverviewPage() {
             icon={<Icon icon={Dna} size="sm" />}
             label="Species Profiled"
             value={stats.speciesCount}
-            sub={`${stats.familyCount} families`}
+            sub={`${stats.venomGroupCount} taxa · ${stats.familyCount} families`}
           />
           <LedgerCell
             icon={<Icon icon={FileCheck2} size="sm" />}
@@ -170,7 +198,10 @@ export function OverviewPage() {
               title="Toxin Family Prevalence"
               description="Number of documented species expressing each major toxin family"
             />
-            <div className="atlas-chart atlas-chart-tall">
+            <div
+              className="atlas-chart atlas-chart-tall"
+              style={{ height: Math.max(256, toxinCounts.length * 26 + 24) }}
+            >
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={toxinCounts}
@@ -261,7 +292,7 @@ export function OverviewPage() {
           </section>
         </div>
 
-        {/* Syndromes & curation queue */}
+        {/* Syndromes & therapeutics */}
         <div className="lab-grid-2">
           <section className="atlas-section">
             <SectionHeading
@@ -284,6 +315,101 @@ export function OverviewPage() {
           <section className="atlas-section">
             <SectionHeading
               index="05"
+              title="Venom-Derived Drugs & Therapeutic Leads"
+              description={`${therapeuticsList.length} drug leads and research probes traced to their source species`}
+            />
+            {therapeuticsList.length === 0 ? (
+              <p className="atlas-prose">No therapeutics catalogued yet.</p>
+            ) : (
+              <div className="atlas-queue">
+                {therapeuticsList.slice(0, 8).map((tx) => {
+                  const status = THERAPEUTIC_STATUS[tx.status] ?? {
+                    label: tx.status.replace('_', ' '),
+                    tone: 'neutral' as BadgeTone,
+                  };
+                  return (
+                    <div key={`${tx.speciesSlug}-${tx.name}`} className="atlas-queue-row">
+                      <span className="atlas-queue-name">
+                        <span className="atlas-queue-link">{tx.name}</span>
+                        <span className="atlas-queue-meta">
+                          <AppLink to={`/species/${tx.speciesSlug}`} className="atlas-latin">
+                            {tx.speciesName}
+                          </AppLink>{' '}
+                          · {tx.indication} · Derived from {tx.sourceToxin}
+                        </span>
+                      </span>
+                      <ToneBadge label={status.label} tone={status.tone} />
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        </div>
+
+        {/* UniProt & curation */}
+        <div className="lab-grid-2">
+          <section className="atlas-section">
+            <SectionHeading
+              index="06"
+              title="Reviewed Venom Proteins"
+              description="Top 10 species by live reviewed toxin and venom protein entries in UniProtKB (Tox-Prot)"
+            />
+            {topUniprot.length === 0 ? (
+              <p className="atlas-prose">No UniProt records linked yet.</p>
+            ) : (
+              <div
+                className="atlas-chart atlas-chart-tall"
+                style={{ height: Math.max(240, topUniprot.length * 24 + 24) }}
+              >
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={topUniprot}
+                    layout="vertical"
+                    margin={{ top: 2, right: 18, bottom: 2, left: 4 }}
+                  >
+                    <CartesianGrid horizontal={false} stroke="var(--color-border)" strokeDasharray="2 4" />
+                    <XAxis
+                      type="number"
+                      allowDecimals={false}
+                      tick={{ fontSize: 11, fill: 'var(--color-text-secondary)' }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      type="category"
+                      dataKey="name"
+                      width={84}
+                      interval={0}
+                      tick={{
+                        fontSize: 11,
+                        fill: 'var(--color-text-secondary)',
+                        fontFamily: 'var(--font-family-code)',
+                        fontStyle: 'italic',
+                      }}
+                      axisLine={{ stroke: 'var(--color-border)' }}
+                      tickLine={false}
+                    />
+                    <Tooltip
+                      cursor={{ fill: 'var(--color-background-muted)', fillOpacity: 0.55 }}
+                      formatter={(value: number, _name, item) => [
+                        `${value} reviewed proteins`,
+                        (item?.payload as { fullName?: string } | undefined)?.fullName ?? 'Species',
+                      ]}
+                      contentStyle={TOOLTIP_STYLE}
+                      labelStyle={{ color: 'var(--color-text-secondary)' }}
+                      itemStyle={{ color: 'var(--color-text-primary)' }}
+                    />
+                    <Bar dataKey="count" fill="var(--color-accent)" radius={[0, 4, 4, 0]} maxBarSize={14} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            )}
+          </section>
+
+          <section className="atlas-section">
+            <SectionHeading
+              index="07"
               title="Curation Priority Queue"
               description="Profiles with the lowest auto-computed completeness scores (good targets for clinical/proteomic enrichment)"
             />
@@ -316,21 +442,35 @@ export function OverviewPage() {
         {/* Taxa roadmap */}
         <section className="atlas-section">
           <SectionHeading
-            index="06"
+            index="08"
             title="Venomous Taxa Roadmap"
-            description={`Folder structure and Zod schemas are pre-configured for all ${venomGroups.length} taxonomic groups`}
+            description={`${activeGroups.size} of ${venomGroups.length} taxonomic groups populated — select an active group to filter the Explorer`}
             action={<AppLink to="/contribute">Scaffold a species →</AppLink>}
           />
           <div className="atlas-taxa">
             {venomGroups.map((g) => {
               const count = species.filter((s) => s.venomGroup === g.id).length;
               const active = activeGroups.has(g.id);
-              return (
-                <div key={g.id} className="atlas-taxon" data-active={active}>
+              const body = (
+                <>
                   <span className="atlas-taxon-name">{g.pluralLabel}</span>
                   <span className="atlas-taxon-status">
-                    {count > 0 ? `${count} species active` : 'Schema ready'}
+                    {active ? `${count} species active →` : 'Schema ready'}
                   </span>
+                </>
+              );
+              return active ? (
+                <a
+                  key={g.id}
+                  href={`#/explorer?group=${encodeURIComponent(g.id)}`}
+                  className="atlas-taxon"
+                  data-active="true"
+                >
+                  {body}
+                </a>
+              ) : (
+                <div key={g.id} className="atlas-taxon" data-active="false">
+                  {body}
                 </div>
               );
             })}

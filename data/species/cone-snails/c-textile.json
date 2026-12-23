@@ -1,0 +1,136 @@
+{
+  "id": "c_textile",
+  "slug": "c-textile",
+  "scientificName": "Conus textile",
+  "commonNames": [
+    "Cloth of gold cone",
+    "Textile cone snail"
+  ],
+  "venomGroup": "cone_snail",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Mollusca",
+    "class": "Gastropoda",
+    "order": "Neogastropoda",
+    "family": "Conidae",
+    "genus": "Conus",
+    "species": "textile",
+    "subspecies": [],
+    "whoCategory": "not_applicable",
+    "ncbiTaxId": 6494
+  },
+  "regions": [
+    "Indo-Pacific",
+    "Australia",
+    "Indonesia",
+    "Philippines",
+    "Southeast Asia"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic"
+  ],
+  "toxinFamilyIds": [
+    "Conotoxin"
+  ],
+  "summary": "Ornately patterned mollusc-hunting cone snail with extraordinarily diverse conopeptides (δ-, μ-, α-, and κ-families); capable of severe and occasionally fatal human stings.",
+  "distribution": {
+    "text": "Coral reefs and shallow sandy substrates throughout the tropical Indo-Pacific from East Africa and Red Sea to Australia and Polynesia.",
+    "refIds": [
+      "pmid_20334424"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Venom proteomics",
+      "finding": "Liquid chromatography–mass spectrometry reveals hundreds of post-translationally modified conopeptide isoforms spanning multiple superfamilies.",
+      "refIds": [
+        "pmid_20334424",
+        "pmid_40543482"
+      ]
+    },
+    {
+      "population": "Evolutionary genomics",
+      "finding": "Rapid gene duplication and positive selection diversify toxin cocktails adapted to mollusc prey.",
+      "refIds": [
+        "pmid_42600100"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Painful sting followed by swelling, numbness, nausea, and rare severe paralysis or fatal systemic envenoming.",
+    "symptoms": [
+      "Local stinging pain and edema",
+      "Spreading numbness and tingling",
+      "Visual disturbance or weakness in severe cases"
+    ],
+    "onset": "Minutes to 2 hours",
+    "refIds": [
+      "pmid_20334424"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [],
+    "hasEffectiveAntivenom": "no",
+    "notes": [
+      {
+        "text": "No antivenom exists for Conus textile; requires pressure-immobilization and supportive ventilatory care if systemic signs develop.",
+        "refIds": [
+          "pmid_20334424"
+        ],
+        "evidenceType": "gap"
+      }
+    ]
+  },
+  "notableToxins": [
+    "δ-Conotoxin TxVIA",
+    "MrIA-related peptides",
+    "Diverse conopeptide superfamilies"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_20334424"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_40543482"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_42600100"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (100 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6494%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 6494",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=6494"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Hollow harpoon-like radular tooth",
+    "activity": "Nocturnal",
+    "maxLength": "6–15 cm shell",
+    "habitat": "Under coral rubble and sandy reef flats",
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "mapCoords": [
+    146.0,
+    -16.0
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 100,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6494%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

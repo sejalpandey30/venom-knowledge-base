@@ -1,0 +1,125 @@
+{
+  "id": "a_robustus",
+  "slug": "a-robustus",
+  "scientificName": "Atrax robustus",
+  "commonNames": [
+    "Sydney funnel-web spider"
+  ],
+  "venomGroup": "spider",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Arthropoda",
+    "class": "Arachnida",
+    "order": "Araneae",
+    "family": "Atracidae",
+    "genus": "Atrax",
+    "species": "robustus",
+    "subspecies": [],
+    "ncbiTaxId": 6903,
+    "whoCategory": "not_applicable"
+  },
+  "regions": [
+    "Australia"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "autonomic",
+    "cardiotoxic"
+  ],
+  "toxinFamilyIds": [
+    "ICK",
+    "NaTx",
+    "HYAL"
+  ],
+  "summary": "One of the world's most dangerously venomous spiders to primates. Male venom contains δ-hexatoxin-Ar1a, which slows inactivation of voltage-gated Na⁺ channels and triggers a life-threatening autonomic storm.",
+  "distribution": {
+    "text": "Native to eastern Australia, centered within roughly 100–160 km of Sydney, New South Wales, inhabiting moist sheltered microhabitats.",
+    "refIds": [
+      "pmid_32987556"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Australian funnel-web spiders (proteomics/transcriptomics)",
+      "finding": "Venom contains remarkably diverse disulfide-rich ICK/knottin peptides (including δ- and ω-hexatoxins) alongside enzymes such as neprilysins and hyaluronidase.",
+      "refIds": [
+        "pmid_36361863"
+      ]
+    },
+    {
+      "population": "Evolutionary profiling of δ-hexatoxins",
+      "finding": "δ-hexatoxin-Ar1a evolved as a potent vertebrate-defense peptide that slows inactivation of primate voltage-gated sodium channels (Nav).",
+      "refIds": [
+        "pmid_32987556"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Bite causes immediate intense pain followed rapidly by parasympathetic and sympathetic autonomic storm, muscle fasciculations, severe hypertension progressing to hypotension, and acute pulmonary edema.",
+    "symptoms": [
+      "Immediate severe local pain and fang marks",
+      "Piloerection, diaphoresis, salivation, and lacrimation",
+      "Perioral tingling and muscle fasciculations",
+      "Hypertension, tachycardia, then refractory hypotension",
+      "Acute neurogenic pulmonary edema"
+    ],
+    "onset": "Rapid (10–60 minutes)",
+    "refIds": [
+      "pmid_32987556"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "csl_funnel_web"
+    ],
+    "hasEffectiveAntivenom": "yes",
+    "notes": [
+      {
+        "text": "Rabbit-derived Funnel-Web Spider Antivenom (Seqirus/bioCSL, introduced 1981) rapidly reverses systemic envenoming and eliminated fatalities from confirmed bites.",
+        "antivenomIds": [
+          "csl_funnel_web"
+        ],
+        "refIds": [
+          "pmid_32987556"
+        ],
+        "evidenceType": "efficacy"
+      }
+    ]
+  },
+  "notableToxins": [
+    "δ-hexatoxin-Ar1a (robustoxin)",
+    "ω-hexatoxins",
+    "Neprilysin-like enzymes"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_32987556"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_36361863"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (9 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6903%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 6903",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=6903"
+    }
+  ],
+  "lastUpdated": "2026-12-21",
+  "uniprotData": {
+    "reviewedVenomProteins": 9,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6903%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  }
+}

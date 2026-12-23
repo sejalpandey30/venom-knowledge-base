@@ -28,6 +28,7 @@ export const ReferenceTypeSchema = z.enum([
   'preprint',
   'news',
   'report',
+  'encyclopedia',
 ]);
 
 export type ReferenceType = z.infer<typeof ReferenceTypeSchema>;
@@ -165,6 +166,11 @@ export const ExternalLinkSchema = z.object({
   url: z.string().url(),
 });
 
+export const SourcePdfSchema = z.object({
+  label: z.string().min(1),
+  url: z.string().min(1),
+});
+
 export const TaxonomySchema = z.object({
   kingdom: z.string().default('Animalia'),
   phylum: z.string().default('Chordata'),
@@ -177,6 +183,21 @@ export const TaxonomySchema = z.object({
   subspecies: z.array(z.string()).default([]),
   ncbiTaxId: z.number().int().positive().optional(),
   whoCategory: z.enum(['1', '2', 'not_listed', 'not_applicable']).default('not_applicable'),
+});
+
+export const Ld50EntrySchema = z.object({
+  value: z.string().min(1),
+  route: z.string().optional(),
+  model: z.string().optional(),
+  note: z.string().optional(),
+  refIds: z.array(z.string()).default([]),
+});
+
+export const ToxicologySchema = z.object({
+  ld50: z.array(Ld50EntrySchema).default([]),
+  venomYield: z.string().optional(),
+  estimatedHumanLethalDose: z.string().optional(),
+  untreatedMortality: z.string().optional(),
 });
 
 export const SpeciesRecordSchema = z.object({
@@ -207,17 +228,53 @@ export const SpeciesRecordSchema = z.object({
     .object({
       summary: z.string().min(1),
       symptoms: z.array(z.string()).default([]),
+      bedsideFindings: z.string().optional(),
       onset: z.string().optional(),
       refIds: z.array(z.string()).default([]),
       needsDetail: z.boolean().default(false),
     })
     .optional(),
+  fieldGuide: z
+    .object({
+      authority: z.string().optional(),
+      fangType: z.string().optional(),
+      medicalTier: z.string().optional(),
+      habitat: z.string().optional(),
+      activity: z.string().optional(),
+      maxLength: z.string().optional(),
+      lookAlikes: z.array(z.string()).default([]),
+      iucnStatus: z.string().optional(),
+    })
+    .optional(),
+  iucnStatus: z.string().optional(),
+  wikipediaUrl: z.string().url().optional(),
+  sourceAttribution: z.string().optional(),
+  mapCoords: z.tuple([z.number(), z.number()]).optional(),
+  toxicology: ToxicologySchema.optional(),
   antivenom: z.object({
     coveredByIds: z.array(z.string()).default([]),
     notes: z.array(AntivenomNoteSchema).default([]),
     hasEffectiveAntivenom: z.enum(['yes', 'partial', 'no', 'unknown']).default('unknown'),
   }),
   notableToxins: z.array(z.string()).default([]),
+  therapeutics: z
+    .array(
+      z.object({
+        name: z.string().min(1),
+        sourceToxin: z.string().min(1),
+        status: z.enum(['approved', 'clinical_trial', 'preclinical', 'research_tool']),
+        indication: z.string().min(1),
+        refIds: z.array(z.string()).default([]),
+      })
+    )
+    .default([]),
+  uniprotData: z
+    .object({
+      reviewedVenomProteins: z.number().int().nonnegative(),
+      queryUrl: z.string().url(),
+      checkedAt: z.string(),
+    })
+    .optional(),
   paperRefs: z
     .array(
       z.object({
@@ -227,6 +284,7 @@ export const SpeciesRecordSchema = z.object({
     )
     .min(1),
   externalLinks: z.array(ExternalLinkSchema).default([]),
+  sourcePdf: SourcePdfSchema.optional(),
   lastUpdated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
 });
 

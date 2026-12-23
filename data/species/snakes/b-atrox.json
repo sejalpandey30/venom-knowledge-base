@@ -1,0 +1,154 @@
+{
+  "id": "b_atrox",
+  "slug": "b-atrox",
+  "scientificName": "Bothrops atrox",
+  "commonNames": [
+    "Common lancehead",
+    "Amazonian fer-de-lance",
+    "Barba amarilla"
+  ],
+  "venomGroup": "snake",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Viperidae",
+    "subfamily": "Crotalinae",
+    "genus": "Bothrops",
+    "species": "atrox",
+    "subspecies": [],
+    "whoCategory": "1",
+    "ncbiTaxId": 8725
+  },
+  "regions": [
+    "South America",
+    "Brazil",
+    "Colombia",
+    "Ecuador",
+    "Peru",
+    "Venezuela"
+  ],
+  "primaryVenomTypes": [
+    "hemotoxic",
+    "procoagulant",
+    "cytotoxic",
+    "myotoxic",
+    "nephrotoxic"
+  ],
+  "toxinFamilyIds": [
+    "SVMP",
+    "SVSP",
+    "PLA2",
+    "CTL",
+    "LAAO",
+    "DIS"
+  ],
+  "summary": "The leading cause of snakebite across the Amazon basin; produces classic SVMP- and PLA2-rich bothropic venom driving severe hemorrhage, coagulopathy, necrosis, and acute kidney injury.",
+  "distribution": {
+    "text": "Tropical lowlands of South America east of the Andes across Brazil, Colombia, Ecuador, Peru, Venezuela, Guyana, Suriname, and French Guiana.",
+    "refIds": [
+      "pmid_19665598"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Amazonian basin",
+      "finding": "Dominated by P-III and P-I SVMPs, basic/acidic PLA2, SVSPs, and CTLs with notable inter-population and habitat-linked variation.",
+      "refIds": [
+        "pmid_19665598",
+        "pmid_16689994"
+      ]
+    },
+    {
+      "population": "Antivenomics",
+      "finding": "Geographic variation across Amazonian lineages affects recognition of low-MW PLA2 and disintegrin fractions by regional antivenoms.",
+      "refIds": [
+        "pmid_28274896"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Intense local pain, edema, blistering, and necrosis combined with consumption coagulopathy, spontaneous systemic hemorrhage, and risk of acute kidney injury.",
+    "symptoms": [
+      "Rapid local edema, pain, and ecchymosis",
+      "Incoagulable blood and gum/GI bleeding",
+      "Local necrosis and secondary infection",
+      "Acute kidney injury in severe envenoming"
+    ],
+    "onset": "Minutes to 2 hours",
+    "refIds": [
+      "pmid_28274896"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "butantan_antibothropic"
+    ],
+    "hasEffectiveAntivenom": "yes",
+    "notes": [
+      {
+        "text": "Treated effectively with South American polyvalent antibothropic antivenoms (e.g., Instituto Butantan Soro Antibotrópico); early dosing prevents severe renal and hemorrhagic sequelae.",
+        "antivenomIds": [
+          "butantan_antibothropic"
+        ],
+        "refIds": [
+          "pmid_28274896"
+        ],
+        "evidenceType": "efficacy"
+      }
+    ]
+  },
+  "notableToxins": [
+    "P-III/P-I SVMPs (atroxlysin)",
+    "Batroxobin (SVSP)",
+    "Myotoxic Lys49 PLA2"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_19665598"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_28274896"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_16689994"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (13 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8725%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8725",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8725"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Solenoglyph (hinged front fangs)",
+    "activity": "Nocturnal",
+    "maxLength": "1.0–1.8 m",
+    "habitat": "Amazon rainforest, riverbanks, agricultural clearings",
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "mapCoords": [
+    -62.0,
+    -3.5
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 13,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8725%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

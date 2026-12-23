@@ -1,0 +1,135 @@
+{
+  "id": "h_suspectum",
+  "slug": "h-suspectum",
+  "scientificName": "Heloderma suspectum",
+  "commonNames": [
+    "Gila monster"
+  ],
+  "venomGroup": "lizard",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Helodermatidae",
+    "genus": "Heloderma",
+    "species": "suspectum",
+    "subspecies": [
+      "H. s. suspectum",
+      "H. s. cinctum"
+    ],
+    "ncbiTaxId": 8553,
+    "whoCategory": "not_applicable"
+  },
+  "regions": [
+    "North America"
+  ],
+  "primaryVenomTypes": [
+    "cytotoxic",
+    "cardiotoxic"
+  ],
+  "toxinFamilyIds": [
+    "Exendin",
+    "SVSP",
+    "PLA2",
+    "CRISP",
+    "HYAL"
+  ],
+  "summary": "One of the few venomous lizards and a landmark story in venom drug discovery: its peptide exendin-4 inspired exenatide, a first-in-class GLP-1 receptor agonist for type 2 diabetes.",
+  "distribution": {
+    "text": "Arid desert regions of the southwestern United States (Arizona, Nevada, Utah, New Mexico, California) and northwestern Mexico (Sonora).",
+    "refIds": [
+      "pmid_25603280"
+    ]
+  },
+  "composition": [
+    {
+      "population": "H. s. suspectum (proteome)",
+      "finding": "2D-gel electrophoresis and LC-MS/MS revealed kallikrein-like serine proteinases, PLA2 enzymes, CRISPs (helothermine), hyaluronidase, and convertase enzymes processing bioactive peptides such as exendins.",
+      "refIds": [
+        "pmid_25603280"
+      ]
+    },
+    {
+      "population": "Exendin-4 pharmacology",
+      "finding": "The 39-residue incretin peptide exendin-4 mimics GLP-1 while resisting DPP-4 enzymatic breakdown, enabling long-acting glycemic control.",
+      "refIds": [
+        "pmid_30417596"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Characteristically causes agonizing local pain, rapid swelling, hypotension, and occasional angioedema or nausea; rarely fatal in humans.",
+    "symptoms": [
+      "Excruciating local burning pain and radiating soreness",
+      "Rapid localized edema and ecchymosis",
+      "Transient hypotension, dizziness, and tachycardia",
+      "Nausea, vomiting, and diaphoresis",
+      "Rare angioedema or anaphylaxis"
+    ],
+    "onset": "Immediate (minutes)",
+    "refIds": [
+      "pmid_25603280"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [],
+    "hasEffectiveAntivenom": "no",
+    "notes": [
+      {
+        "text": "No commercial antivenom exists; clinical management is supportive (analgesia, wound care, tetanus prophylaxis, and monitoring for hypotension/allergy).",
+        "refIds": [
+          "pmid_25603280"
+        ],
+        "evidenceType": "gap"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Exendin-4",
+    "Exendin-3",
+    "Helothermine (CRISP)",
+    "Kallikrein-like gilatoxin"
+  ],
+  "therapeutics": [
+    {
+      "name": "Exenatide (Byetta / Bydureon)",
+      "sourceToxin": "Exendin-4",
+      "status": "approved",
+      "indication": "First-in-class GLP-1 receptor agonist approved for type 2 diabetes mellitus",
+      "refIds": [
+        "pmid_30417596"
+      ]
+    }
+  ],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_25603280"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_30417596"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (0 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8553%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8553",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8553"
+    }
+  ],
+  "lastUpdated": "2026-12-21",
+  "uniprotData": {
+    "reviewedVenomProteins": 0,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8553%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  }
+}

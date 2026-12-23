@@ -1,0 +1,158 @@
+{
+  "id": "l_quinquestriatus",
+  "slug": "l-quinquestriatus",
+  "scientificName": "Leiurus quinquestriatus",
+  "commonNames": [
+    "Deathstalker",
+    "Israeli yellow scorpion",
+    "Omdurman scorpion"
+  ],
+  "venomGroup": "scorpion",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Arthropoda",
+    "class": "Arachnida",
+    "order": "Scorpiones",
+    "family": "Buthidae",
+    "genus": "Leiurus",
+    "species": "quinquestriatus",
+    "subspecies": [],
+    "whoCategory": "not_applicable",
+    "ncbiTaxId": 6883
+  },
+  "regions": [
+    "North Africa",
+    "Egypt",
+    "Middle East",
+    "Arabian Peninsula"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "autonomic",
+    "cardiotoxic"
+  ],
+  "toxinFamilyIds": [
+    "NaTx",
+    "Chlorotoxin",
+    "ICK"
+  ],
+  "summary": "One of the most dangerous scorpions globally, producing potent α-scorpion Na⁺ channel toxins—and the famous tumor-targeting peptide chlorotoxin (BLZ-100 / tozuleristide) used in fluorescence-guided brain cancer surgery.",
+  "distribution": {
+    "text": "North Africa (Egypt, Sudan, Libya) through the Levant and Arabian Peninsula desert and scrub habitats.",
+    "refIds": [
+      "pmid_40819823"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Venom peptidome",
+      "finding": "Rich in α-scorpion Na⁺ channel toxins (LqhαIT/LqqV), K⁺ channel blockers (charybdotoxin), and Cl⁻ channel-binding chlorotoxin (36 aa, 4 disulfide bonds).",
+      "refIds": [
+        "pmid_25826056",
+        "pmid_40819823"
+      ]
+    },
+    {
+      "population": "Biomedical imaging",
+      "finding": "Chlorotoxin binds MMP-2/annexin A2 complexes selectively on glioma cells, enabling optical tumor-margin visualization (BLZ-100).",
+      "refIds": [
+        "pmid_25826056",
+        "pmid_26418522"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Severe immediate pain with high risk of systemic autonomic storm, catecholamine-driven cardiomyopathy, pulmonary edema, and pancreatitis (particularly dangerous in children).",
+    "symptoms": [
+      "Excruciating local sting pain",
+      "Hypertension, tachycardia, arrhythmias",
+      "Pulmonary edema and respiratory distress",
+      "Agitation, sweating, vomiting"
+    ],
+    "onset": "Minutes to 2 hours",
+    "refIds": [
+      "pmid_40819823"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "androctonus_av"
+    ],
+    "hasEffectiveAntivenom": "partial",
+    "notes": [
+      {
+        "text": "Regional Middle Eastern and North African polyvalent scorpion antivenoms are used alongside intensive sympathetic-storm management.",
+        "antivenomIds": [
+          "androctonus_av"
+        ],
+        "refIds": [
+          "pmid_40819823"
+        ],
+        "evidenceType": "general"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Chlorotoxin (ClTx)",
+    "Charybdotoxin (KTx)",
+    "LqhαIT (NaTx)"
+  ],
+  "therapeutics": [
+    {
+      "name": "Tozuleristide / BLZ-100 ('Tumor Paint')",
+      "sourceToxin": "Chlorotoxin (36-aa peptide)",
+      "status": "clinical_trial",
+      "indication": "Near-infrared fluorescent conjugate for intraoperative visualization of gliomas and solid tumors",
+      "refIds": [
+        "pmid_25826056",
+        "pmid_26418522"
+      ]
+    }
+  ],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_25826056"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_26418522"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_40819823"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (7 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6883%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 6883",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=6883"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Telson stinger (aculeus)",
+    "activity": "Nocturnal",
+    "maxLength": "8–11 cm",
+    "habitat": "Arid deserts, rocky scrubland, under stones",
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "mapCoords": [
+    35.0,
+    29.0
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 7,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6883%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

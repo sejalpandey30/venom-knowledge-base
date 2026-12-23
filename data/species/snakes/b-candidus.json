@@ -1,0 +1,144 @@
+{
+  "id": "b_candidus",
+  "slug": "b-candidus",
+  "scientificName": "Bungarus candidus",
+  "commonNames": [
+    "Malayan krait",
+    "Blue krait"
+  ],
+  "venomGroup": "snake",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Elapidae",
+    "genus": "Bungarus",
+    "species": "candidus",
+    "subspecies": [],
+    "whoCategory": "1",
+    "ncbiTaxId": 92438
+  },
+  "regions": [
+    "Southeast Asia",
+    "Thailand",
+    "Malaysia",
+    "Indonesia",
+    "Vietnam"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "presynaptic_neurotoxic",
+    "postsynaptic_neurotoxic"
+  ],
+  "toxinFamilyIds": [
+    "PLA2",
+    "3FTx",
+    "Kunitz",
+    "AChE"
+  ],
+  "summary": "Nocturnal Southeast Asian krait causing painless bites with severe delayed pre- and postsynaptic neuromuscular paralysis requiring prolonged mechanical ventilation.",
+  "distribution": {
+    "text": "Widely distributed across mainland Southeast Asia (Thailand, Peninsular Malaysia, Vietnam, Cambodia, Laos) and western Indonesia (Sumatra, Java, Bali).",
+    "refIds": [
+      "pmid_25154052"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Malaysia / Thailand",
+      "finding": "Dominated by PLA2 (including β-bungarotoxin-like presynaptic neurotoxins) and 3FTx (α-neurotoxins), with Kunitz peptides and AChE.",
+      "refIds": [
+        "pmid_25154052"
+      ]
+    },
+    {
+      "population": "Regional comparisons",
+      "finding": "Quantitative proteomics reveals geographic variation in PLA2 vs 3FTx stoichiometry affecting antivenom immunoreactivity.",
+      "refIds": [
+        "doi_pone_0227122"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Minimal local pain/swelling followed by progressive descending paralysis, ptosis, dysarthria, and respiratory failure; often poorly responsive to anticholinesterases due to presynaptic nerve terminal injury.",
+    "symptoms": [
+      "Minimal local signs",
+      "Bilateral ptosis and ophthalmoplegia",
+      "Dysphagia and bulbar paralysis",
+      "Respiratory muscle failure",
+      "Autonomic instability / hyponatremia"
+    ],
+    "onset": "1 to 12 hours",
+    "refIds": [
+      "pmid_25154052"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "qsmi_neuro_poly"
+    ],
+    "hasEffectiveAntivenom": "partial",
+    "notes": [
+      {
+        "text": "Covered by Thai Neuro Polyvalent Antivenom (QSMI); regional cross-neutralization varies across Indonesian and Malaysian populations.",
+        "antivenomIds": [
+          "qsmi_neuro_poly"
+        ],
+        "refIds": [
+          "pmid_25154052",
+          "doi_pone_0227122"
+        ],
+        "evidenceType": "efficacy"
+      }
+    ]
+  },
+  "notableToxins": [
+    "β-bungarotoxin-like PLA2",
+    "α-neurotoxins (candoxin)",
+    "Kunitz peptides"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_25154052"
+    },
+    {
+      "label": "S2",
+      "refId": "doi_pone_0227122"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (33 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A92438%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 92438",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=92438"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Proteroglyph (short fixed front fangs)",
+    "activity": "Nocturnal",
+    "maxLength": "1.0–1.5 m",
+    "habitat": "Lowland forest, agricultural land, near water and villages",
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "mapCoords": [
+    101.5,
+    5.0
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 33,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A92438%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

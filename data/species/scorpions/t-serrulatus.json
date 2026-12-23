@@ -1,0 +1,140 @@
+{
+  "id": "t_serrulatus",
+  "slug": "t-serrulatus",
+  "scientificName": "Tityus serrulatus",
+  "commonNames": [
+    "Brazilian yellow scorpion",
+    "Yellow scorpion"
+  ],
+  "venomGroup": "scorpion",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Arthropoda",
+    "class": "Arachnida",
+    "order": "Scorpiones",
+    "family": "Buthidae",
+    "genus": "Tityus",
+    "species": "serrulatus",
+    "subspecies": [],
+    "whoCategory": "not_applicable",
+    "ncbiTaxId": 6887
+  },
+  "regions": [
+    "South America",
+    "Brazil"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "autonomic",
+    "cardiotoxic"
+  ],
+  "toxinFamilyIds": [
+    "NaTx",
+    "ICK",
+    "HYAL"
+  ],
+  "summary": "Brazil's most medically important scorpion; parthenogenetic urban adapter responsible for severe pediatric autonomic storms, cardiogenic shock, and acute pulmonary edema.",
+  "distribution": {
+    "text": "Widely established across Brazil (Southeast, Northeast, Central-West, and expanding South), adapting readily to urban sewer and housing networks.",
+    "refIds": [
+      "pmid_30059695"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Venom gland transcriptome",
+      "finding": "Dominated by disulfide-rich Na⁺ channel toxins (α- and β-scorpion toxins like Ts1/TsTX) and K⁺ channel blockers plus hypotensins and metalloproteases.",
+      "refIds": [
+        "doi_pone_0193739"
+      ]
+    },
+    {
+      "population": "Pathophysiology",
+      "finding": "Prolonged depolarization of autonomic nerve terminals produces massive catecholamine and acetylcholine surge driving myocardial injury and pulmonary edema.",
+      "refIds": [
+        "pmid_30059695"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Intense local pain in all victims; moderate-to-severe cases (especially children) progress rapidly to vomiting, profuse sweating, hypertension/hypotension, arrhythmias, and acute pulmonary edema.",
+    "symptoms": [
+      "Immediate severe burning sting pain",
+      "Vomiting, diaphoresis, and hypersalivation",
+      "Tachycardia, arrhythmias, and labile BP",
+      "Acute pulmonary edema and cardiogenic shock"
+    ],
+    "onset": "Minutes to 2 hours",
+    "refIds": [
+      "pmid_30059695"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "butantan_antiscorpion",
+      "butantan_antiarachnid"
+    ],
+    "hasEffectiveAntivenom": "yes",
+    "notes": [
+      {
+        "text": "Butantan Antiscorpion Serum (Soro Antiescorpiônico) is standard therapy in Brazil for moderate-to-severe systemic scorpionism alongside ICU hemodynamic support.",
+        "antivenomIds": [
+          "butantan_antiscorpion",
+          "butantan_antiarachnid"
+        ],
+        "refIds": [
+          "pmid_30059695"
+        ],
+        "evidenceType": "efficacy"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Ts1 (β-scorpion NaTx)",
+    "TsTX / Ts2 (α-scorpion NaTx)",
+    "Hypotensins"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_30059695"
+    },
+    {
+      "label": "S2",
+      "refId": "doi_pone_0193739"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (47 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6887%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 6887",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=6887"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Telson stinger (aculeus)",
+    "activity": "Nocturnal",
+    "maxLength": "6–7 cm",
+    "habitat": "Urban sewage systems, construction rubble, houses, cerrado",
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "mapCoords": [
+    -44.0,
+    -19.9
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 47,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6887%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

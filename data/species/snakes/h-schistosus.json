@@ -2,7 +2,9 @@
   "id": "h_schistosus",
   "slug": "h-schistosus",
   "scientificName": "Hydrophis schistosus",
-  "commonNames": ["Beaked sea snake"],
+  "commonNames": [
+    "Beaked sea snake"
+  ],
   "venomGroup": "snake",
   "taxonomy": {
     "kingdom": "Animalia",
@@ -17,64 +19,213 @@
     "ncbiTaxId": 8685,
     "whoCategory": "1"
   },
-  "regions": ["Malaysia", "Southeast Asia"],
-  "primaryVenomTypes": ["neurotoxic", "postsynaptic_neurotoxic", "myotoxic", "nephrotoxic"],
-  "toxinFamilyIds": ["3FTx", "PLA2", "CRISP", "SVMP", "LAAO"],
+  "regions": [
+    "Malaysia",
+    "Southeast Asia"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "postsynaptic_neurotoxic",
+    "myotoxic",
+    "nephrotoxic"
+  ],
+  "toxinFamilyIds": [
+    "3FTx",
+    "PLA2",
+    "CRISP",
+    "SVMP",
+    "LAAO"
+  ],
   "summary": "A common sea snake. Envenoming causes neuromuscular paralysis and systemic myotoxicity, sometimes with acute kidney injury; its venom is a minimalist arsenal dominated by short neurotoxins.",
   "distribution": {
     "text": "Coastal waters of Southeast Asia, studied from Malaysian waters.",
-    "refIds": ["pmid_26047715"]
+    "refIds": [
+      "pmid_26047715"
+    ]
   },
   "composition": [
     {
       "population": "Malaysia",
       "finding": "Short neurotoxin up to about 60%, with moderate long neurotoxin and PLA2; minor CRISP (1.3%), SVMP (0.5%) and LAAO (0.2%).",
-      "refIds": ["pmid_26047715"]
+      "refIds": [
+        "pmid_26047715"
+      ]
     },
     {
       "population": "Toxin comparison",
       "finding": "Venom is predominated by short neurotoxin, unlike Thai Naja kaouthia, which is richer in long neurotoxin.",
-      "refIds": ["pmc4848613"]
+      "refIds": [
+        "pmc4848613"
+      ]
     }
   ],
   "quantified": [
-    { "toxinFamilyId": "3FTx", "population": "Malaysia (short neurotoxin)", "percentage": 60, "basis": "proteome", "note": "Reported as up to about 60%", "refId": "pmid_26047715" },
-    { "toxinFamilyId": "CRISP", "population": "Malaysia", "percentage": 1.3, "basis": "proteome", "refId": "pmid_26047715" },
-    { "toxinFamilyId": "SVMP", "population": "Malaysia", "percentage": 0.5, "basis": "proteome", "refId": "pmid_26047715" },
-    { "toxinFamilyId": "LAAO", "population": "Malaysia", "percentage": 0.2, "basis": "proteome", "refId": "pmid_26047715" }
+    {
+      "toxinFamilyId": "3FTx",
+      "population": "Malaysia (short neurotoxin)",
+      "percentage": 60,
+      "basis": "proteome",
+      "note": "Reported as up to about 60%",
+      "refId": "pmid_26047715"
+    },
+    {
+      "toxinFamilyId": "CRISP",
+      "population": "Malaysia",
+      "percentage": 1.3,
+      "basis": "proteome",
+      "refId": "pmid_26047715"
+    },
+    {
+      "toxinFamilyId": "SVMP",
+      "population": "Malaysia",
+      "percentage": 0.5,
+      "basis": "proteome",
+      "refId": "pmid_26047715"
+    },
+    {
+      "toxinFamilyId": "LAAO",
+      "population": "Malaysia",
+      "percentage": 0.2,
+      "basis": "proteome",
+      "refId": "pmid_26047715"
+    }
   ],
   "antivenom": {
-    "coveredByIds": ["csl_sea_snake", "qsmi_neuro_poly"],
+    "coveredByIds": [
+      "csl_sea_snake",
+      "qsmi_neuro_poly"
+    ],
     "hasEffectiveAntivenom": "yes",
     "notes": [
       {
         "text": "Australian CSL Sea Snake Antivenom is the definitive treatment, produced from H. schistosus venom from Penang.",
-        "antivenomIds": ["csl_sea_snake"],
-        "refIds": ["pmid_26047715"],
+        "antivenomIds": [
+          "csl_sea_snake"
+        ],
+        "refIds": [
+          "pmid_26047715"
+        ],
         "evidenceType": "production"
       },
       {
         "text": "Cobra and neuro-polyvalent antivenoms neutralized long neurotoxin and basic PLA2 moderately but short neurotoxin weakly.",
-        "antivenomIds": ["qsmi_neuro_poly"],
-        "refIds": ["pmc4848613"],
+        "antivenomIds": [
+          "qsmi_neuro_poly"
+        ],
+        "refIds": [
+          "pmc4848613"
+        ],
         "evidenceType": "cross_neutralization"
       },
       {
         "text": "Thai neuro polyvalent antivenom gave the strongest paraspecific protection against sea snake venom among three antivenoms tested.",
-        "antivenomIds": ["qsmi_neuro_poly"],
-        "refIds": ["pmc4344642"],
+        "antivenomIds": [
+          "qsmi_neuro_poly"
+        ],
+        "refIds": [
+          "pmc4344642"
+        ],
         "evidenceType": "cross_neutralization"
       }
     ]
   },
-  "notableToxins": ["Short-chain α-neurotoxin (3FTx)", "Enhydrina / basic myotoxic PLA2"],
+  "notableToxins": [
+    "Short-chain α-neurotoxin (3FTx)",
+    "Enhydrina / basic myotoxic PLA2"
+  ],
   "paperRefs": [
-    { "label": "S1", "refId": "pmid_26047715" },
-    { "label": "S2", "refId": "pmc4848613" },
-    { "label": "S3", "refId": "pmc4344642" }
+    {
+      "label": "S1",
+      "refId": "pmid_26047715"
+    },
+    {
+      "label": "S2",
+      "refId": "pmc4848613"
+    },
+    {
+      "label": "S3",
+      "refId": "pmc4344642"
+    },
+    {
+      "label": "S4",
+      "refId": "pmid_21226389"
+    },
+    {
+      "label": "S5",
+      "refId": "source_pdf_h_schistosus"
+    }
   ],
   "externalLinks": [
-    { "label": "NCBI Taxonomy 8685", "source": "NCBI Taxonomy", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8685" }
+    {
+      "label": "UniProt Tox-Prot (1 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8685%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8685",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8685"
+    }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-22",
+  "clinical": {
+    "summary": "Marine elapid bite characterized by minimal local pain followed by severe systemic myotoxicity (rhabdomyolysis), neuromuscular paralysis, hyperkalemia, and acute kidney injury.",
+    "symptoms": [
+      "Minimal or painless bite marks",
+      "Severe muscle stiffness, pain, and myoglobinuria (dark urine)",
+      "Hyperkalemia with risk of cardiac arrhythmia",
+      "Ptosis, dysphagia, and respiratory paralysis",
+      "Acute kidney injury secondary to rhabdomyolysis"
+    ],
+    "onset": "30 minutes to 3 hours",
+    "refIds": [
+      "pmid_26047715",
+      "pmc4848613"
+    ],
+    "needsDetail": false,
+    "bedsideFindings": "Raised CK, myoglobinuria (dark urine), hyperkalemia (K+)."
+  },
+  "uniprotData": {
+    "reviewedVenomProteins": 1,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8685%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "fieldGuide": {
+    "authority": "Daudin, 1803",
+    "fangType": "Proteroglyph (fixed front fangs)",
+    "medicalTier": "Tier 2 — other medically important (India)",
+    "habitat": "Shallow coastal seas, estuaries, fishing nets (syn. Enhydrina schistosa)",
+    "activity": "Nocturnal / diurnal",
+    "maxLength": "1.2–1.5 m",
+    "lookAlikes": [
+      "Other sea snakes (Hydrophis spp.)",
+      "Eels"
+    ],
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Hydrophis_schistosus",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    90.0,
+    10.0
+  ],
+  "toxicology": {
+    "venomYield": "7.9–9.0 mg avg per bite",
+    "estimatedHumanLethalDose": "~1.5 mg (estimated)",
+    "ld50": [
+      {
+        "value": "0.1125 mg/kg",
+        "route": "Unspecified",
+        "model": "Mouse",
+        "refIds": [
+          "pmid_21226389"
+        ]
+      }
+    ]
+  },
+  "sourcePdf": {
+    "label": "Beaked sea snake profile source",
+    "url": "/sources/Hydrophis_schistosus.pdf"
+  }
 }

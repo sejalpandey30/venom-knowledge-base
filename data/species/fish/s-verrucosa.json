@@ -1,0 +1,146 @@
+{
+  "id": "s_verrucosa",
+  "slug": "s-verrucosa",
+  "scientificName": "Synanceia verrucosa",
+  "commonNames": [
+    "Reef stonefish",
+    "Stonefish"
+  ],
+  "venomGroup": "fish",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Actinopterygii",
+    "order": "Scorpaeniformes",
+    "family": "Synanceiidae",
+    "genus": "Synanceia",
+    "species": "verrucosa",
+    "subspecies": [],
+    "whoCategory": "not_applicable",
+    "ncbiTaxId": 51996
+  },
+  "regions": [
+    "Indo-Pacific",
+    "Australia",
+    "Indonesia",
+    "Philippines",
+    "Southeast Asia"
+  ],
+  "primaryVenomTypes": [
+    "cardiotoxic",
+    "cytotoxic",
+    "myotoxic"
+  ],
+  "toxinFamilyIds": [
+    "Stonustoxin",
+    "HYAL"
+  ],
+  "summary": "Master-camouflaged Indo-Pacific reef fish possessing 13 venomous dorsal spines; delivers MACPF pore-forming toxins (verrucotoxin/stonustoxin) causing arguably the most intense pain of marine envenomations plus shock.",
+  "distribution": {
+    "text": "Shallow coral reefs, lagoons, and tidal flats throughout the tropical Indo-Pacific from the Red Sea and East Africa to Australia and Polynesia.",
+    "refIds": [
+      "pmid_17023116"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Pore-forming cytolysins",
+      "finding": "Dominated functionally by heterodimeric MACPF toxins — stonustoxin (SNTX, ~148 kDa) and verrucotoxin (VTX) — causing pore formation, hemolysis, and potent hypotension.",
+      "refIds": [
+        "pmid_8810331",
+        "pmid_17023116",
+        "doi_pnas_1507622112"
+      ]
+    },
+    {
+      "population": "Accessory enzymes",
+      "finding": "High hyaluronidase activity accelerates local toxin spread through subcutaneous tissue.",
+      "refIds": [
+        "pmid_17023116"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Excruciating immediate pain radiating up the limb, marked swelling, local ischemia/necrosis, and in severe stings hypotension, arrhythmias, respiratory distress, and shock.",
+    "symptoms": [
+      "Immediate unbearable stabbing pain",
+      "Rapid limb edema and bluish ischemic discoloration",
+      "Nausea, diaphoresis, and hypotension",
+      "Arrhythmias or respiratory distress in severe stings"
+    ],
+    "onset": "Immediate",
+    "refIds": [
+      "pmid_17023116"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "csl_stonefish"
+    ],
+    "hasEffectiveAntivenom": "yes",
+    "notes": [
+      {
+        "text": "Immediate hot-water immersion (~42–45°C, non-scalding) helps denature heat-labile toxins; Seqirus/bioCSL Stonefish Antivenom is indicated for severe systemic toxicity or refractory pain.",
+        "antivenomIds": [
+          "csl_stonefish"
+        ],
+        "refIds": [
+          "pmid_17023116"
+        ],
+        "evidenceType": "efficacy"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Stonustoxin (SNTX, MACPF)",
+    "Verrucotoxin (VTX)",
+    "Stonefish hyaluronidase"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_17023116"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_8810331"
+    },
+    {
+      "label": "S3",
+      "refId": "doi_pnas_1507622112"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (3 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A51996%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 51996",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=51996"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "13 grooved venomous dorsal fin spines",
+    "activity": "Bottom-dwelling ambush predator",
+    "maxLength": "30–40 cm",
+    "habitat": "Shallow coral reefs, rubble, mudflats, tide pools",
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "mapCoords": [
+    146.5,
+    -18.2
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 3,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A51996%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

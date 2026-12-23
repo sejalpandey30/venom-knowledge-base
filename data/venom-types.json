@@ -78,5 +78,21 @@
     "colorToken": "cyto",
     "description": "Alters cardiac membrane excitability, vascular tone, or systemic perfusion causing arrhythmia or shock.",
     "clinicalHallmarks": ["Arrhythmias", "Hypotension", "Cardiovascular collapse"]
+  },
+  {
+    "id": "autonomic",
+    "label": "Autonomic / Catecholamine Storm",
+    "shortLabel": "Autonomic",
+    "colorToken": "neuro",
+    "description": "Triggers excessive sympathetic/parasympathetic neurotransmitter release (characteristic of funnel-web spiders, widow spiders, and buthid scorpions).",
+    "clinicalHallmarks": ["Hypertension or hypotension", "Diaphoresis", "Salivation / lacrimation", "Tachycardia", "Pulmonary edema"]
+  },
+  {
+    "id": "allergenic",
+    "label": "Allergenic / Anaphylactic",
+    "shortLabel": "Allergen",
+    "colorToken": "myo",
+    "description": "Induces IgE-mediated hypersensitivity reactions ranging from large local swelling to systemic anaphylaxis (notably Hymenoptera venoms).",
+    "clinicalHallmarks": ["Urticaria", "Angioedema", "Bronchospasm", "Anaphylactic shock"]
   }
 ]

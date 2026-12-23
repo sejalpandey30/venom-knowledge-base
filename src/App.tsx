@@ -1,14 +1,20 @@
+import { lazy, Suspense } from 'react';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { AtlasProviders } from '@/providers';
 import { Layout } from '@/components/Layout';
-import { OverviewPage } from '@/pages/OverviewPage';
-import { ExplorerPage } from '@/pages/ExplorerPage';
-import { SpeciesDetailPage } from '@/pages/SpeciesDetailPage';
-import { ComparePage } from '@/pages/ComparePage';
-import { ToxinsPage } from '@/pages/ToxinsPage';
-import { AntivenomsPage } from '@/pages/AntivenomsPage';
-import { SourcesPage } from '@/pages/SourcesPage';
-import { ContributePage } from '@/pages/ContributePage';
+
+const OverviewPage = lazy(() => import('@/pages/OverviewPage').then((m) => ({ default: m.OverviewPage })));
+const ExplorerPage = lazy(() => import('@/pages/ExplorerPage').then((m) => ({ default: m.ExplorerPage })));
+const SpeciesDetailPage = lazy(() => import('@/pages/SpeciesDetailPage').then((m) => ({ default: m.SpeciesDetailPage })));
+const ComparePage = lazy(() => import('@/pages/ComparePage').then((m) => ({ default: m.ComparePage })));
+const ToxinsPage = lazy(() => import('@/pages/ToxinsPage').then((m) => ({ default: m.ToxinsPage })));
+const AntivenomsPage = lazy(() => import('@/pages/AntivenomsPage').then((m) => ({ default: m.AntivenomsPage })));
+const SourcesPage = lazy(() => import('@/pages/SourcesPage').then((m) => ({ default: m.SourcesPage })));
+const ContributePage = lazy(() => import('@/pages/ContributePage').then((m) => ({ default: m.ContributePage })));
+
+function PageLoader() {
+  return <div className="atlas-empty">Loading view…</div>;
+}
 
 export default function App() {
   return (
@@ -16,14 +22,14 @@ export default function App() {
       <HashRouter>
         <Routes>
           <Route element={<Layout />}>
-            <Route index element={<OverviewPage />} />
-            <Route path="explorer" element={<ExplorerPage />} />
-            <Route path="species/:slug" element={<SpeciesDetailPage />} />
-            <Route path="compare" element={<ComparePage />} />
-            <Route path="toxins" element={<ToxinsPage />} />
-            <Route path="antivenoms" element={<AntivenomsPage />} />
-            <Route path="sources" element={<SourcesPage />} />
-            <Route path="contribute" element={<ContributePage />} />
+            <Route index element={<Suspense fallback={<PageLoader />}><OverviewPage /></Suspense>} />
+            <Route path="explorer" element={<Suspense fallback={<PageLoader />}><ExplorerPage /></Suspense>} />
+            <Route path="species/:slug" element={<Suspense fallback={<PageLoader />}><SpeciesDetailPage /></Suspense>} />
+            <Route path="compare" element={<Suspense fallback={<PageLoader />}><ComparePage /></Suspense>} />
+            <Route path="toxins" element={<Suspense fallback={<PageLoader />}><ToxinsPage /></Suspense>} />
+            <Route path="antivenoms" element={<Suspense fallback={<PageLoader />}><AntivenomsPage /></Suspense>} />
+            <Route path="sources" element={<Suspense fallback={<PageLoader />}><SourcesPage /></Suspense>} />
+            <Route path="contribute" element={<Suspense fallback={<PageLoader />}><ContributePage /></Suspense>} />
           </Route>
         </Routes>
       </HashRouter>

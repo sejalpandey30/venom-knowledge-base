@@ -1,0 +1,150 @@
+{
+  "id": "n_atra",
+  "slug": "n-atra",
+  "scientificName": "Naja atra",
+  "commonNames": [
+    "Chinese cobra",
+    "Taiwan cobra"
+  ],
+  "venomGroup": "snake",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Elapidae",
+    "genus": "Naja",
+    "species": "atra",
+    "subspecies": [],
+    "whoCategory": "1",
+    "ncbiTaxId": 8656
+  },
+  "regions": [
+    "China",
+    "South China",
+    "Taiwan",
+    "Vietnam",
+    "East Asia"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "postsynaptic_neurotoxic",
+    "cytotoxic",
+    "cardiotoxic"
+  ],
+  "toxinFamilyIds": [
+    "3FTx",
+    "PLA2",
+    "SVMP",
+    "CRISP",
+    "LAAO"
+  ],
+  "summary": "Major medically important cobra of southern China, Taiwan, and northern Vietnam; venom is rich in cytotoxic and neurotoxic three-finger toxins causing severe local necrosis plus systemic paralysis.",
+  "distribution": {
+    "text": "Southern China, Taiwan, Hong Kong, Hainan, northern Vietnam, and Laos.",
+    "refIds": [
+      "pmid_26196238"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Taiwan / Mainland China",
+      "finding": "Heavily dominated by 3FTx (cytotoxins/cardiotoxins and α-neurotoxins) alongside PLA2, with substantial regional divergence between mainland China and Taiwan lineages.",
+      "refIds": [
+        "pmid_26196238",
+        "pmid_40864080"
+      ]
+    },
+    {
+      "population": "Functional venom activity",
+      "finding": "High local dermonecrotic and cytotoxic potency driven by membrane-disrupting 3FTx cytotoxins acting synergistically with PLA2.",
+      "refIds": [
+        "pmid_38925341"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Severe progressive local swelling, blistering, and tissue necrosis frequently requiring surgical debridement, accompanied by variable neurotoxic signs.",
+    "symptoms": [
+      "Rapid local pain, swelling, and necrosis",
+      "Blistering and secondary wound infection",
+      "Ptosis and ophthalmoplegia in severe bites",
+      "Potential respiratory depression"
+    ],
+    "onset": "Minutes to 4 hours",
+    "refIds": [
+      "pmid_38925341"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "taiwan_neuro_biv"
+    ],
+    "hasEffectiveAntivenom": "yes",
+    "notes": [
+      {
+        "text": "Taiwan Neuro Bivalent Antivenom targets Naja atra and Bungarus multicinctus; mainland China produces monovalent N. atra antivenom, though cytotoxin-driven necrosis remains difficult to prevent fully.",
+        "antivenomIds": [
+          "taiwan_neuro_biv"
+        ],
+        "refIds": [
+          "pmid_38925341",
+          "pmid_26196238"
+        ],
+        "evidenceType": "efficacy"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Cobrotoxin (short α-neurotoxin)",
+    "Cardiotoxin/cytotoxin CTX (3FTx)",
+    "Acidic PLA2"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_40864080"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_38925341"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_26196238"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (61 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8656%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8656",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8656"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Proteroglyph (fixed front fangs)",
+    "activity": "Crepuscular / diurnal",
+    "maxLength": "1.2–2.0 m",
+    "habitat": "Rice paddies, forest edges, grasslands, village margins",
+    "iucnStatus": "Vulnerable"
+  },
+  "iucnStatus": "Vulnerable",
+  "mapCoords": [
+    118.0,
+    24.5
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 61,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8656%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

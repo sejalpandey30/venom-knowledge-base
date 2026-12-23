@@ -1,0 +1,132 @@
+{
+  "id": "a_australis",
+  "slug": "a-australis",
+  "scientificName": "Androctonus australis",
+  "commonNames": [
+    "Fat-tailed scorpion",
+    "Yellow fat-tailed scorpion"
+  ],
+  "venomGroup": "scorpion",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Arthropoda",
+    "class": "Arachnida",
+    "order": "Scorpiones",
+    "family": "Buthidae",
+    "genus": "Androctonus",
+    "species": "australis",
+    "subspecies": [],
+    "ncbiTaxId": 6858,
+    "whoCategory": "not_applicable"
+  },
+  "regions": [
+    "North Africa",
+    "Middle East"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "autonomic",
+    "cardiotoxic"
+  ],
+  "toxinFamilyIds": [
+    "NaTx",
+    "PLA2",
+    "HYAL",
+    "Kunitz"
+  ],
+  "summary": "One of the most lethal scorpions globally and a major public-health cause of severe scorpionism across North Africa and the Middle East. Venom is rich in voltage-gated Na⁺ channel α-neurotoxins (such as AahII).",
+  "distribution": {
+    "text": "Arid and semi-arid deserts of North Africa (Algeria, Tunisia, Libya, Egypt, Morocco) extending into the Middle East.",
+    "refIds": [
+      "megaly_2025_jgeb"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Comparative Androctonus proteomics (2025)",
+      "finding": "HPLC-MS profiling identified hundreds of low-MW peptide components (500–10,000 Da) dominated by Na⁺/K⁺ channel neurotoxins alongside enzymatic PLA2, hyaluronidase, and protease activities.",
+      "refIds": [
+        "megaly_2025_jgeb"
+      ]
+    },
+    {
+      "population": "Genus-wide venomics (A. amoreuxi & A. bicolor)",
+      "finding": "Integrated transcriptomic/proteomic studies across related Androctonus species reinforce deep diversification of α- and β-scorpion toxins targeting voltage-gated ion channels.",
+      "refIds": [
+        "pmid_38142817",
+        "pmid_26254009"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Severe stings—especially dangerous in children—induce intense local pain followed rapidly by catecholamine storm, hypersalivation, arrhythmias, acute pulmonary edema, and cardiogenic shock.",
+    "symptoms": [
+      "Intense burning local pain and paresthesia",
+      "Cholinergic/adrenergic autonomic storm (sweating, hypersalivation, vomiting)",
+      "Hypertension followed by hypotension and arrhythmia",
+      "Acute pulmonary edema and respiratory distress",
+      "Hyperthermia, agitation, or seizures in severe pediatric cases"
+    ],
+    "onset": "Rapid (minutes to 2 hours)",
+    "refIds": [
+      "megaly_2025_jgeb"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "androctonus_av"
+    ],
+    "hasEffectiveAntivenom": "partial",
+    "notes": [
+      {
+        "text": "Polyvalent North African scorpion antivenoms neutralize A. australis venom when administered promptly alongside intensive supportive care (e.g., prazosin/ventilatory support).",
+        "antivenomIds": [
+          "androctonus_av"
+        ],
+        "refIds": [
+          "megaly_2025_jgeb"
+        ],
+        "evidenceType": "efficacy"
+      }
+    ]
+  },
+  "notableToxins": [
+    "AahII (potent α-scorpion Na⁺ channel toxin)",
+    "KTx (K⁺ channel blockers)"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "megaly_2025_jgeb"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_38142817"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_26254009"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (28 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6858%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 6858",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=6858"
+    }
+  ],
+  "lastUpdated": "2026-12-21",
+  "uniprotData": {
+    "reviewedVenomProteins": 28,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6858%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  }
+}

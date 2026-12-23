@@ -18,8 +18,8 @@
     "regionsServed": ["Sub-Saharan Africa", "South Africa"],
     "valence": "polyvalent",
     "antibodyFormat": "F(ab')2",
-    "immunizingSpeciesIds": ["d_polylepis", "b_arietans"],
-    "notes": "Covers major African elapids (mambas, cobras) and vipers (Bitis spp.). High efficacy against Dendroaspis polylepis and Bitis arietans."
+    "immunizingSpeciesIds": ["d_polylepis", "d_angusticeps", "b_arietans", "b_gabonica"],
+    "notes": "Covers major African elapids (mambas, cobras) and vipers (Bitis spp., including B. arietans and B. gabonica). High efficacy against Dendroaspis polylepis and Bitis arietans."
   },
   {
     "id": "echitab_plus_icp",
@@ -40,8 +40,8 @@
     "regionsServed": ["North America"],
     "valence": "polyvalent",
     "antibodyFormat": "Fab",
-    "immunizingSpeciesIds": ["c_atrox"],
-    "notes": "Ovine Fab raised against Crotalus scutulatus, Agkistrodon piscivorus, C. adamanteus, and C. atrox."
+    "immunizingSpeciesIds": ["c_atrox", "a_piscivorus", "c_adamanteus"],
+    "notes": "Ovine Fab raised against Crotalus scutulatus, Agkistrodon piscivorus, C. adamanteus, and C. atrox. Widely used across North American crotalid envenoming including Agkistrodon contortrix."
   },
   {
     "id": "anavip",
@@ -150,7 +150,7 @@
     "regionsServed": ["Taiwan"],
     "valence": "bivalent",
     "antibodyFormat": "F(ab')2",
-    "immunizingSpeciesIds": ["b_multicinctus"],
+    "immunizingSpeciesIds": ["b_multicinctus", "n_atra"],
     "notes": "Bivalent neurotoxic antivenom targeting Bungarus multicinctus and Naja atra in Taiwan."
   },
   {
@@ -185,5 +185,159 @@
     "antibodyFormat": "F(ab')2",
     "immunizingSpeciesIds": ["h_schistosus"],
     "notes": "Definitive treatment for sea snake envenoming; produced from Hydrophis schistosus venom from Penang, Malaysia."
+  },
+  {
+    "id": "saimr_boomslang",
+    "name": "SAIMR Boomslang Antivenom",
+    "manufacturer": "South African Vaccine Producers (SAVP)",
+    "country": "South Africa",
+    "regionsServed": ["Sub-Saharan Africa", "South Africa"],
+    "valence": "monovalent",
+    "antibodyFormat": "F(ab')2",
+    "immunizingSpeciesIds": ["d_typus"],
+    "notes": "Only specific antivenom for boomslang (Dispholidus typus) envenoming; essential for reversing severe delayed consumptive coagulopathy."
+  },
+  {
+    "id": "csl_tiger",
+    "name": "Seqirus / bioCSL Tiger Snake Antivenom",
+    "manufacturer": "Seqirus (formerly bioCSL)",
+    "country": "Australia",
+    "regionsServed": ["Australia"],
+    "valence": "monovalent",
+    "antibodyFormat": "F(ab')2",
+    "immunizingSpeciesIds": ["n_scutatus"],
+    "notes": "Standard treatment for Notechis scutatus and related rough-scaled/copperhead snake envenoming in Australia."
+  },
+  {
+    "id": "csl_funnel_web",
+    "name": "Seqirus / bioCSL Funnel-Web Spider Antivenom",
+    "manufacturer": "Seqirus (formerly bioCSL)",
+    "country": "Australia",
+    "regionsServed": ["Australia"],
+    "valence": "monovalent",
+    "antibodyFormat": "IgG",
+    "immunizingSpeciesIds": ["a_robustus"],
+    "notes": "Rabbit-derived IgG introduced in 1981; eliminated mortality from confirmed Sydney funnel-web spider (Atrax robustus) envenoming."
+  },
+  {
+    "id": "latrodectus_av",
+    "name": "Antivenin (Latrodectus mactans) Equine",
+    "manufacturer": "Merck / Instituto Bioclon (regional)",
+    "country": "United States / Mexico",
+    "regionsServed": ["North America"],
+    "valence": "monovalent",
+    "antibodyFormat": "IgG",
+    "immunizingSpeciesIds": ["l_mactans"],
+    "notes": "Neutralizes α-latrotoxin in severe systemic latrodectism unresponsive to analgesia and supportive care."
+  },
+  {
+    "id": "androctonus_av",
+    "name": "Anti-Scorpion Venom Serum (Androctonus)",
+    "manufacturer": "Institut Pasteur d'Algérie / regional institutes",
+    "country": "Algeria / Tunisia / North Africa",
+    "regionsServed": ["North Africa", "Middle East"],
+    "valence": "polyvalent",
+    "antibodyFormat": "F(ab')2",
+    "immunizingSpeciesIds": ["a_australis"],
+    "notes": "Used for severe scorpionism caused by Androctonus australis and related Buthidae across North Africa and the Middle East."
+  },
+  {
+    "id": "csl_box_jellyfish",
+    "name": "Seqirus / bioCSL Box Jellyfish Antivenom",
+    "manufacturer": "Seqirus (formerly bioCSL)",
+    "country": "Australia",
+    "regionsServed": ["Australia", "Indo-Pacific"],
+    "valence": "monovalent",
+    "antibodyFormat": "F(ab')2",
+    "immunizingSpeciesIds": ["c_fleckeri"],
+    "notes": "Ovine-derived antivenom raised against Chironex fleckeri tentacle venom; adjunct to immediate vinegar dousing and cardiopulmonary resuscitation."
+  },
+  {
+    "id": "csl_redback",
+    "name": "Seqirus / bioCSL Redback Spider Antivenom",
+    "manufacturer": "Seqirus (formerly bioCSL)",
+    "country": "Australia",
+    "regionsServed": ["Australia"],
+    "valence": "monovalent",
+    "antibodyFormat": "F(ab')2",
+    "immunizingSpeciesIds": ["l_hasselti"],
+    "notes": "Equine F(ab')2 targeting α-latrotoxin from Australian redback spiders (Latrodectus hasselti)."
+  },
+  {
+    "id": "butantan_antiarachnid",
+    "name": "Butantan Antiarachnid Serum (Soro Antiaracnídico)",
+    "manufacturer": "Instituto Butantan",
+    "country": "Brazil",
+    "regionsServed": ["Brazil", "South America"],
+    "valence": "polyvalent",
+    "antibodyFormat": "F(ab')2",
+    "immunizingSpeciesIds": ["p_nigriventer", "t_serrulatus"],
+    "notes": "Polyvalent equine F(ab')2 covering Phoneutria nigriventer, Loxosceles spp., and Tityus spp. in Brazil."
+  },
+  {
+    "id": "butantan_antiscorpion",
+    "name": "Butantan Antiscorpion Serum (Soro Antiescorpiônico)",
+    "manufacturer": "Instituto Butantan",
+    "country": "Brazil",
+    "regionsServed": ["Brazil", "South America"],
+    "valence": "monovalent",
+    "antibodyFormat": "F(ab')2",
+    "immunizingSpeciesIds": ["t_serrulatus"],
+    "notes": "Equine F(ab')2 targeting Tityus serrulatus envenoming; indicated for moderate-to-severe systemic scorpionism."
+  },
+  {
+    "id": "anascorp",
+    "name": "Anascorp (Centruroides (Scorpion) Immune F(ab')2)",
+    "manufacturer": "Instituto Bioclon / Rare Disease Therapeutics",
+    "country": "Mexico / United States",
+    "regionsServed": ["North America", "United States", "Mexico"],
+    "valence": "polyvalent",
+    "antibodyFormat": "F(ab')2",
+    "immunizingSpeciesIds": ["c_sculpturatus"],
+    "notes": "Equine F(ab')2 raised against Mexican Centruroides spp., FDA-approved for severe Centruroides sculpturatus (Arizona bark scorpion) envenoming."
+  },
+  {
+    "id": "echitab_g",
+    "name": "EchiTAbG Monovalent Antivenom",
+    "manufacturer": "MicroPharm",
+    "country": "United Kingdom / Nigeria",
+    "regionsServed": ["West Africa", "Nigeria"],
+    "valence": "monovalent",
+    "antibodyFormat": "IgG",
+    "immunizingSpeciesIds": ["e_ocellatus"],
+    "notes": "Ovine IgG specifically raised against Nigerian Echis ocellatus venom; clinical standard where saw-scaled viper envenoming predominates."
+  },
+  {
+    "id": "taiwan_hemorrhagic_biv",
+    "name": "Taiwan Hemorrhagic / Deinagkistrodon acutus Antivenom",
+    "manufacturer": "Taiwan CDC / Chinese manufacturers",
+    "country": "Taiwan / China",
+    "regionsServed": ["Taiwan", "China", "East Asia"],
+    "valence": "monovalent",
+    "antibodyFormat": "F(ab')2",
+    "immunizingSpeciesIds": ["d_acutus"],
+    "notes": "Specific F(ab')2 antivenom for hundred-pace viper (Deinagkistrodon acutus) envenoming; reduces coagulopathy and tissue destruction."
+  },
+  {
+    "id": "csl_stonefish",
+    "name": "Seqirus / bioCSL Stonefish Antivenom",
+    "manufacturer": "Seqirus (formerly bioCSL)",
+    "country": "Australia",
+    "regionsServed": ["Australia", "Indo-Pacific"],
+    "valence": "monovalent",
+    "antibodyFormat": "F(ab')2",
+    "immunizingSpeciesIds": ["s_verrucosa"],
+    "notes": "Equine F(ab')2 raised against Synanceia spp. venom (including S. verrucosa); adjunct to hot-water immersion for severe systemic or refractory stonefish envenoming."
+  },
+  {
+    "id": "butantan_antiloxosceles",
+    "name": "Soro Antiloxoscélico / Loxosceles Antivenom",
+    "manufacturer": "Instituto Butantan / CPPI",
+    "country": "Brazil / South America",
+    "regionsServed": ["Brazil", "South America"],
+    "valence": "polyvalent",
+    "antibodyFormat": "F(ab')2",
+    "immunizingSpeciesIds": [],
+    "notes": "Regional South American antivenoms exist for Loxosceles spp. (e.g., L. intermedia/laeta/gaucho); no FDA-approved antivenom is available for North American Loxosceles reclusa."
   }
 ]

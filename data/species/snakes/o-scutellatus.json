@@ -2,7 +2,9 @@
   "id": "o_scutellatus",
   "slug": "o-scutellatus",
   "scientificName": "Oxyuranus scutellatus",
-  "commonNames": ["Coastal taipan"],
+  "commonNames": [
+    "Coastal taipan"
+  ],
   "venomGroup": "snake",
   "taxonomy": {
     "kingdom": "Animalia",
@@ -16,56 +18,185 @@
     "ncbiTaxId": 8667,
     "whoCategory": "1"
   },
-  "regions": ["Australia", "Papua New Guinea"],
-  "primaryVenomTypes": ["neurotoxic", "presynaptic_neurotoxic", "procoagulant", "myotoxic"],
-  "toxinFamilyIds": ["PLA2", "3FTx", "FXa_FVa"],
+  "regions": [
+    "Australia",
+    "Papua New Guinea"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "presynaptic_neurotoxic",
+    "procoagulant",
+    "myotoxic"
+  ],
+  "toxinFamilyIds": [
+    "PLA2",
+    "3FTx",
+    "FXa_FVa"
+  ],
   "summary": "A medically important Australo-Papuan elapid whose bites cause potentially fatal neurotoxicity and venom-induced consumption coagulopathy.",
   "distribution": {
     "text": "North-east coast of Australia (studied from Gladstone, Atherton Tableland, Cooktown, Saibai Island) and Papua New Guinea.",
-    "refIds": ["pmc7472000", "pmid_25157124"]
+    "refIds": [
+      "pmc7472000",
+      "pmid_25157124"
+    ]
   },
   "composition": [
     {
       "population": "Versus inland taipan",
       "finding": "PLA2 is higher in the coastal taipan (66% vs 47%) while 3FTx is lower (9% vs 33%).",
-      "refIds": ["pmc12567702"]
+      "refIds": [
+        "pmc12567702"
+      ]
     },
     {
       "population": "13 snakes, 4 localities",
       "finding": "Intra-specific variation was smaller than variation to other Australian elapids; three snakes almost lacked post-synaptic neurotoxins.",
-      "refIds": ["pmc7472000"]
+      "refIds": [
+        "pmc7472000"
+      ]
     }
   ],
   "quantified": [
-    { "toxinFamilyId": "PLA2", "population": "Australia (vs inland taipan)", "percentage": 66, "basis": "proteome", "refId": "pmc12567702" },
-    { "toxinFamilyId": "3FTx", "population": "Australia (vs inland taipan)", "percentage": 9, "basis": "proteome", "refId": "pmc12567702" }
+    {
+      "toxinFamilyId": "PLA2",
+      "population": "Australia (vs inland taipan)",
+      "percentage": 66,
+      "basis": "proteome",
+      "refId": "pmc12567702"
+    },
+    {
+      "toxinFamilyId": "3FTx",
+      "population": "Australia (vs inland taipan)",
+      "percentage": 9,
+      "basis": "proteome",
+      "refId": "pmc12567702"
+    }
   ],
   "antivenom": {
-    "coveredByIds": ["csl_taipan"],
+    "coveredByIds": [
+      "csl_taipan"
+    ],
     "hasEffectiveAntivenom": "yes",
     "notes": [
       {
         "text": "bioCSL (Australia) and ICP (Costa Rica) taipan antivenoms both recognized all venom proteins from PNG O. scutellatus, with partial recognition of some components.",
-        "antivenomIds": ["csl_taipan"],
-        "refIds": ["pmid_25157124"],
+        "antivenomIds": [
+          "csl_taipan"
+        ],
+        "refIds": [
+          "pmid_25157124"
+        ],
         "evidenceType": "efficacy"
       },
       {
         "text": "For Australian venom, CSL antivenom showed stronger immunoreactivity.",
-        "antivenomIds": ["csl_taipan"],
-        "refIds": ["pmid_25157124"],
+        "antivenomIds": [
+          "csl_taipan"
+        ],
+        "refIds": [
+          "pmid_25157124"
+        ],
         "evidenceType": "efficacy"
       }
     ]
   },
-  "notableToxins": ["Taipoxin (presynaptic PLA2 complex)", "Oscutarin (prothrombin activator)"],
+  "notableToxins": [
+    "Taipoxin (presynaptic PLA2 complex)",
+    "Oscutarin (prothrombin activator)"
+  ],
   "paperRefs": [
-    { "label": "S1", "refId": "pmc12567702" },
-    { "label": "S2", "refId": "pmc7472000" },
-    { "label": "S3", "refId": "pmid_25157124" }
+    {
+      "label": "S1",
+      "refId": "pmc12567702"
+    },
+    {
+      "label": "S2",
+      "refId": "pmc7472000"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_25157124"
+    },
+    {
+      "label": "S4",
+      "refId": "pmid_23402839"
+    },
+    {
+      "label": "S5",
+      "refId": "source_pdf_o_scutellatus"
+    }
   ],
   "externalLinks": [
-    { "label": "NCBI Taxonomy 8667", "source": "NCBI Taxonomy", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8667" }
+    {
+      "label": "UniProt Tox-Prot (16 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8667%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8667",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8667"
+    }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-22",
+  "clinical": {
+    "summary": "High-mortality Australo-Papuan elapid envenoming combining severe presynaptic neurotoxicity, rapid venom-induced consumption coagulopathy (VICC), and myotoxicity.",
+    "symptoms": [
+      "Venom-induced consumption coagulopathy and systemic bleeding",
+      "Ptosis, ophthalmoplegia, and prolonged flaccid paralysis",
+      "Myotoxicity / rhabdomyolysis and secondary acute kidney injury",
+      "Headache, nausea, vomiting, and early collapse"
+    ],
+    "onset": "Rapid (30 minutes to 3 hours)",
+    "refIds": [
+      "pmc7472000",
+      "pmc12567702"
+    ],
+    "needsDetail": false
+  },
+  "uniprotData": {
+    "reviewedVenomProteins": 16,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8667%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "iucnStatus": "Least Concern",
+  "fieldGuide": {
+    "iucnStatus": "Least Concern",
+    "authority": "(Peters, 1867)",
+    "fangType": "Proteroglyph (unusually long fixed front fangs)",
+    "habitat": "Coastal heath, sugarcane fields, woodlands, wet forests",
+    "activity": "Diurnal",
+    "maxLength": "Averages about 2.0 m; the longest reported specimens reach 2.9 m."
+  },
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Coastal_taipan",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    145.0,
+    -17.0
+  ],
+  "toxicology": {
+    "venomYield": "120 mg avg per milking (max recorded 400 mg)",
+    "estimatedHumanLethalDose": "~3 mg (estimated)",
+    "ld50": [
+      {
+        "value": "0.106–0.12 mg/kg",
+        "route": "SC",
+        "model": "Mouse",
+        "note": "Australian Venom & Toxin DB / Engelmann & Obst 1981",
+        "refIds": []
+      },
+      {
+        "value": "0.002 mg/kg (2 μg/kg)",
+        "route": "Unspecified",
+        "model": "Mouse",
+        "note": "Purified taipoxin subunit",
+        "refIds": []
+      }
+    ]
+  },
+  "sourcePdf": {
+    "label": "Coastal taipan profile source",
+    "url": "/sources/Coastal_taipan.pdf"
+  }
 }

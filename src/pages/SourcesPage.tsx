@@ -48,6 +48,25 @@ export function SourcesPage() {
     return map;
   }, []);
 
+  const typeOptions = useMemo(() => {
+    const labels: Record<string, string> = {
+      journal_article: 'Journal article',
+      review: 'Review',
+      database: 'Database',
+      encyclopedia: 'Encyclopedia',
+      news: 'News / secondary',
+    };
+    const order = Object.keys(labels);
+    const present = new Set(Object.values(DATASET.references).map((r) => r.type));
+    return Array.from(present)
+      .sort((a, b) => {
+        const ai = order.indexOf(a);
+        const bi = order.indexOf(b);
+        return (ai === -1 ? order.length : ai) - (bi === -1 ? order.length : bi) || a.localeCompare(b);
+      })
+      .map((type) => ({ value: type, label: labels[type] ?? type.replace('_', ' ') }));
+  }, []);
+
   return (
     <div>
       <PageIntro
@@ -92,12 +111,7 @@ export function SourcesPage() {
             hasClear
             value={typeFilter || null}
             onChange={(value) => setTypeFilter(value ?? '')}
-            options={[
-              { value: 'journal_article', label: 'Journal article' },
-              { value: 'review', label: 'Review' },
-              { value: 'database', label: 'Database' },
-              { value: 'news', label: 'News / secondary' },
-            ]}
+            options={typeOptions}
           />
         </div>
 

@@ -23,8 +23,10 @@ import {
   getAntivenomMap,
   getRefLabelMap,
   getToxinMap,
+  getVenomGroupMap,
   getVenomTypeMap,
   safeHostname,
+  type BadgeTone,
 } from '@/lib/dataset';
 import { speciesToBibTeX, speciesToMarkdown, triggerDownload } from '@/lib/export';
 import { HighlightText } from '@/components/HighlightText';
@@ -33,6 +35,7 @@ import { AppLink } from '@/components/AppLink';
 import {
   AntivenomBadge,
   FamilyBadge,
+  ToneBadge,
   VenomTypeBadge,
   VerificationMark,
 } from '@/components/badges';
@@ -53,6 +56,19 @@ const CHART_TOOLTIP_STYLE = {
   fontSize: 12,
 };
 
+const THERAPEUTIC_STATUS: Record<string, { label: string; tone: BadgeTone }> = {
+  approved: { label: 'approved', tone: 'success' },
+  clinical_trial: { label: 'clinical trial', tone: 'info' },
+  preclinical: { label: 'preclinical', tone: 'neutral' },
+  research_tool: { label: 'research tool', tone: 'neutral' },
+};
+
+function iucnTone(status: string): BadgeTone {
+  if (status === 'Vulnerable') return 'warning';
+  if (status === 'Endangered' || status === 'Critically Endangered') return 'error';
+  return 'neutral';
+}
+
 export function SpeciesProfileView({
   species: s,
   highlightTerms = [],
@@ -67,6 +83,7 @@ export function SpeciesProfileView({
   const toxinMap = useMemo(() => getToxinMap(), []);
   const venomTypeMap = useMemo(() => getVenomTypeMap(), []);
   const antivenomMap = useMemo(() => getAntivenomMap(), []);
+  const venomGroupMap = useMemo(() => getVenomGroupMap(), []);
 
   const jumpToRef = (refId: string) => {
     const label = refLabelMap.get(refId) ?? refId;
@@ -126,11 +143,26 @@ export function SpeciesProfileView({
         : `${q.minPct ?? '?'}–${q.maxPct ?? '?'}%`,
   }));
 
+  const iucn = s.iucnStatus ?? s.fieldGuide?.iucnStatus;
+  const hasToxicology = Boolean(
+    s.toxicology &&
+      (s.toxicology.ld50.length > 0 ||
+        s.toxicology.venomYield ||
+        s.toxicology.estimatedHumanLethalDose ||
+        s.toxicology.untreatedMortality)
+  );
+  const therapeutics = s.therapeutics ?? [];
+
   const sections: Array<[string, string]> = [
     ['sec-dist', 'Distribution'],
+    ...(s.fieldGuide ? ([['sec-field', 'Natural History']] as Array<[string, string]>) : []),
     ['sec-comp', 'Composition'],
+    ...(hasToxicology ? ([['sec-tox', 'Toxicology']] as Array<[string, string]>) : []),
     ...(s.genome ? ([['sec-gen', 'Genome']] as Array<[string, string]>) : []),
     ...(s.clinical ? ([['sec-clin', 'Clinical']] as Array<[string, string]>) : []),
+    ...(therapeutics.length > 0
+      ? ([['sec-rx', 'Therapeutics']] as Array<[string, string]>)
+      : []),
     ['sec-av', 'Antivenom'],
     ['sec-refs', `References (${s.paperRefs.length})`],
   ];
@@ -174,15 +206,22 @@ export function SpeciesProfileView({
         <div className="atlas-stack-tight">
           <div className="atlas-row">
             <FamilyBadge family={s.taxonomy.family} />
+            <span className="atlas-plain-tag atlas-capitalize">
+              {venomGroupMap.get(s.venomGroup)?.label ?? s.venomGroup.replace('_', ' ')}
+            </span>
             {s.taxonomy.whoCategory !== 'not_applicable' && (
               <Badge variant="neutral" label={`WHO Cat ${s.taxonomy.whoCategory}`} />
             )}
+            {iucn && <ToneBadge label={`IUCN: ${iucn}`} tone={iucnTone(iucn)} />}
             <AntivenomBadge status={s.antivenom.hasEffectiveAntivenom} />
+            {s.uniprotData && s.uniprotData.reviewedVenomProteins > 0 && (
+              <Badge
+                variant="info"
+                label={`UniProt: ${s.uniprotData.reviewedVenomProteins} reviewed`}
+              />
+            )}
           </div>
-          <Heading
-            level={isPageTitle ? 1 : 2}
-            className="atlas-profile-name"
-          >
+          <Heading level={isPageTitle ? 1 : 2} className="atlas-profile-name">
             {s.scientificName}
           </Heading>
           <Text color="secondary" as="p" className="atlas-profile-sub">
@@ -220,6 +259,16 @@ export function SpeciesProfileView({
             size="sm"
             onClick={handleCopyMd}
             icon={<Icon icon={copied ? 'check' : 'copy'} size="sm" />}
+          />
+          <Button
+            label="JSON"
+            variant="secondary"
+            size="sm"
+            tooltip="Download structured JSON record"
+            onClick={() =>
+              triggerDownload(`${s.slug}.json`, JSON.stringify(s, null, 2), 'application/json')
+            }
+            icon={<Icon icon={Download} size="sm" />}
           />
           <Button
             label="BibTeX"
@@ -314,6 +363,73 @@ export function SpeciesProfileView({
           />
         </div>
       </section>
+
+      {/* Natural history */}
+      {s.fieldGuide && (
+        <section className="atlas-entry" id="sec-field">
+          {renderEntryTitle(
+            'sec-field-title',
+            'Natural History & Identification',
+            s.fieldGuide.iucnStatus ? (
+              <ToneBadge
+                label={`IUCN: ${s.fieldGuide.iucnStatus}`}
+                tone={iucnTone(s.fieldGuide.iucnStatus)}
+              />
+            ) : undefined
+          )}
+          {(s.fieldGuide.authority ||
+            s.fieldGuide.fangType ||
+            s.fieldGuide.activity ||
+            s.fieldGuide.maxLength) && (
+            <div className="atlas-metric-grid">
+              {s.fieldGuide.authority && (
+                <div className="atlas-ledger-cell">
+                  <span className="atlas-ledger-label">Authority</span>
+                  <span className="atlas-field-value">{s.fieldGuide.authority}</span>
+                </div>
+              )}
+              {s.fieldGuide.fangType && (
+                <div className="atlas-ledger-cell">
+                  <span className="atlas-ledger-label">Fang type</span>
+                  <span className="atlas-field-value">{s.fieldGuide.fangType}</span>
+                </div>
+              )}
+              {s.fieldGuide.activity && (
+                <div className="atlas-ledger-cell">
+                  <span className="atlas-ledger-label">Activity</span>
+                  <span className="atlas-field-value">{s.fieldGuide.activity}</span>
+                </div>
+              )}
+              {s.fieldGuide.maxLength && (
+                <div className="atlas-ledger-cell">
+                  <span className="atlas-ledger-label">Approx. max length</span>
+                  <span className="atlas-field-value">{s.fieldGuide.maxLength}</span>
+                </div>
+              )}
+            </div>
+          )}
+          {s.fieldGuide.habitat && (
+            <p className="atlas-prose">
+              <strong>Habitat:</strong> {s.fieldGuide.habitat}
+            </p>
+          )}
+          {(s.fieldGuide.lookAlikes ?? []).length > 0 && (
+            <div className="atlas-row">
+              <span className="atlas-entry-label atlas-entry-note">Common look-alikes</span>
+              {s.fieldGuide.lookAlikes.map((lookAlike) => (
+                <span key={lookAlike} className="atlas-plain-tag">
+                  {lookAlike}
+                </span>
+              ))}
+            </div>
+          )}
+          {s.fieldGuide.medicalTier && (
+            <p className="atlas-prose">
+              <strong>Medical tier:</strong> {s.fieldGuide.medicalTier}
+            </p>
+          )}
+        </section>
+      )}
 
       {/* Composition */}
       <section className="atlas-entry" id="sec-comp">
@@ -413,6 +529,69 @@ export function SpeciesProfileView({
         )}
       </section>
 
+      {/* Toxicology & lethality */}
+      {hasToxicology && s.toxicology && (
+        <section className="atlas-entry" id="sec-tox">
+          {renderEntryTitle('sec-tox-title', 'Toxicology & Lethality Metrics')}
+          {(s.toxicology.venomYield ||
+            s.toxicology.estimatedHumanLethalDose ||
+            s.toxicology.untreatedMortality) && (
+            <div className="atlas-metric-grid">
+              {s.toxicology.venomYield && (
+                <div className="atlas-ledger-cell">
+                  <span className="atlas-ledger-label">Venom yield</span>
+                  <span className="atlas-field-value">{s.toxicology.venomYield}</span>
+                </div>
+              )}
+              {s.toxicology.estimatedHumanLethalDose && (
+                <div className="atlas-ledger-cell">
+                  <span className="atlas-ledger-label">Est. human lethal dose</span>
+                  <span className="atlas-field-value">
+                    {s.toxicology.estimatedHumanLethalDose}
+                  </span>
+                </div>
+              )}
+              {s.toxicology.untreatedMortality && (
+                <div className="atlas-ledger-cell">
+                  <span className="atlas-ledger-label">Untreated mortality</span>
+                  <span className="atlas-field-value">{s.toxicology.untreatedMortality}</span>
+                </div>
+              )}
+            </div>
+          )}
+          {s.toxicology.ld50.length > 0 && (
+            <div className="atlas-table-scroll">
+              <Table density="compact" dividers="rows">
+                <TableHeader>
+                  <TableRow isHeaderRow>
+                    <TableHeaderCell>Reported LD50</TableHeaderCell>
+                    <TableHeaderCell>Route</TableHeaderCell>
+                    <TableHeaderCell>Model / Note</TableHeaderCell>
+                    <TableHeaderCell>Source</TableHeaderCell>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {s.toxicology.ld50.map((entry, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="atlas-cell-strong">{entry.value}</TableCell>
+                      <TableCell>{entry.route ?? '—'}</TableCell>
+                      <TableCell>
+                        {[entry.model, entry.note].filter(Boolean).join(' · ') || '—'}
+                      </TableCell>
+                      <TableCell>{renderCites(entry.refIds)}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          )}
+          <p className="atlas-prose atlas-entry-note">
+            LD50 and lethal dose figures vary widely across populations, venom preparation methods,
+            routes, and assay models; treat as comparative reference ranges only.
+          </p>
+        </section>
+      )}
+
       {/* Genome */}
       {s.genome && (
         <section className="atlas-entry" id="sec-gen">
@@ -438,12 +617,25 @@ export function SpeciesProfileView({
           {renderEntryTitle(
             'sec-clin-title',
             'Clinical Picture',
-            s.clinical.needsDetail ? <Badge variant="warning" label="Needs expansion" /> : undefined
+            s.clinical.onset || s.clinical.needsDetail ? (
+              <span className="atlas-row">
+                {s.clinical.onset && (
+                  <Badge variant="info" label={`Onset: ${s.clinical.onset}`} />
+                )}
+                {s.clinical.needsDetail && <Badge variant="warning" label="Needs expansion" />}
+              </span>
+            ) : undefined
           )}
           <p className="atlas-prose">
             <HighlightText text={s.clinical.summary} terms={highlightTerms} />
             {renderCites(s.clinical.refIds)}
           </p>
+          {s.clinical.bedsideFindings && (
+            <p className="atlas-note">
+              <span className="atlas-note-tag">Lab / bedside findings</span>
+              {s.clinical.bedsideFindings}
+            </p>
+          )}
           {s.clinical.symptoms.length > 0 && (
             <ul className="atlas-prose atlas-bullets">
               {s.clinical.symptoms.map((sym) => (
@@ -451,6 +643,39 @@ export function SpeciesProfileView({
               ))}
             </ul>
           )}
+        </section>
+      )}
+
+      {/* Therapeutics & drug discovery */}
+      {therapeutics.length > 0 && (
+        <section className="atlas-entry" id="sec-rx">
+          {renderEntryTitle(
+            'sec-rx-title',
+            'Venom-Derived Therapeutics & Research Probes'
+          )}
+          <div className="lab-grid-2">
+            {therapeutics.map((tx) => {
+              const status = THERAPEUTIC_STATUS[tx.status] ?? {
+                label: tx.status.replace('_', ' '),
+                tone: 'neutral' as BadgeTone,
+              };
+              return (
+                <div key={tx.name} className="atlas-note">
+                  <div className="atlas-row-between">
+                    <strong>{tx.name}</strong>
+                    <ToneBadge label={status.label} tone={status.tone} />
+                  </div>
+                  <p className="atlas-ref-meta">
+                    Derived from <strong>{tx.sourceToxin}</strong>
+                  </p>
+                  <p className="atlas-therapeutic-text">
+                    {tx.indication}
+                    {renderCites(tx.refIds)}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
         </section>
       )}
 
@@ -543,10 +768,38 @@ export function SpeciesProfileView({
         </ol>
       </section>
 
-      <p className="atlas-disclaimer">
-        Verify details against the original linked papers before citing or relying on them. For
-        research and education only — not medical advice.
-      </p>
+      <div className="atlas-disclaimer">
+        <p>
+          Verify details against the original linked papers before citing or relying on them. For
+          research and education only — not medical advice.
+        </p>
+        {(s.sourceAttribution || s.sourcePdf || s.wikipediaUrl) && (
+          <p className="atlas-disclaimer-attr">
+            {s.sourceAttribution && <span>{s.sourceAttribution} </span>}
+            {s.sourcePdf && (
+              <a
+                href={s.sourcePdf.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="atlas-link"
+              >
+                {s.sourcePdf.label} (PDF)
+              </a>
+            )}
+            {s.sourcePdf && s.wikipediaUrl && ' · '}
+            {s.wikipediaUrl && (
+              <a
+                href={s.wikipediaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="atlas-link"
+              >
+                Wikipedia article (CC BY-SA 4.0)
+              </a>
+            )}
+          </p>
+        )}
+      </div>
     </article>
   );
 }

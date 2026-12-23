@@ -1,0 +1,130 @@
+{
+  "id": "c_magus",
+  "slug": "c-magus",
+  "scientificName": "Conus magus",
+  "commonNames": [
+    "Magician's cone",
+    "Magical cone snail"
+  ],
+  "venomGroup": "cone_snail",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Mollusca",
+    "class": "Gastropoda",
+    "order": "Neogastropoda",
+    "family": "Conidae",
+    "genus": "Conus",
+    "species": "magus",
+    "subspecies": [],
+    "whoCategory": "not_applicable",
+    "ncbiTaxId": 6492
+  },
+  "regions": [
+    "Indo-Pacific",
+    "Philippines",
+    "Indonesia",
+    "Australia",
+    "Southeast Asia"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "postsynaptic_neurotoxic"
+  ],
+  "toxinFamilyIds": [
+    "Conotoxin"
+  ],
+  "summary": "Fish-hunting marine cone snail famed for producing ω-conotoxin MVIIA — synthesized as ziconotide (Prialt), the first FDA-approved marine venom-derived drug for severe refractory chronic pain.",
+  "distribution": {
+    "text": "Tropical Indo-Pacific reef flats and sandy intertidal zones from the Philippines and Indonesia to northern Australia.",
+    "refIds": [
+      "pmid_31561576"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Venom duct peptides",
+      "finding": "Produces selective disulfide-rich ω-conotoxin MVIIA (potent N-type CaV2.2 blocker), α-conotoxins, and rapid-immobilizing fish-hunting conopeptides.",
+      "refIds": [
+        "pmid_31561576"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Potentially painful harpoon sting with numbness and neuromuscular weakness; lower human lethality than Conus geographus but medically notable.",
+    "symptoms": [
+      "Local sting pain and paresthesia",
+      "Numbness spreading proximally",
+      "Possible weakness or diplopia in severe stings"
+    ],
+    "onset": "Minutes to 1 hour",
+    "refIds": [
+      "pmid_31561576"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [],
+    "hasEffectiveAntivenom": "no",
+    "notes": [
+      {
+        "text": "No cone snail antivenom exists; supportive airway/cardiorespiratory care is primary.",
+        "refIds": [
+          "pmid_31561576"
+        ],
+        "evidenceType": "gap"
+      }
+    ]
+  },
+  "notableToxins": [
+    "ω-Conotoxin MVIIA (ziconotide)",
+    "α-Conotoxins"
+  ],
+  "therapeutics": [
+    {
+      "name": "Ziconotide (Prialt)",
+      "sourceToxin": "ω-Conotoxin MVIIA (25-aa peptide)",
+      "status": "approved",
+      "indication": "Intrathecal non-opioid analgesic for severe chronic refractory pain (FDA/EMA approved; selective CaV2.2 blocker)",
+      "refIds": [
+        "pmid_31561576"
+      ]
+    }
+  ],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_31561576"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (21 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6492%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 6492",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=6492"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Hollow harpoon-like radular tooth",
+    "activity": "Nocturnal",
+    "maxLength": "4–9 cm shell",
+    "habitat": "Sandy coral reef flats and tide pools",
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "mapCoords": [
+    123.0,
+    11.0
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 21,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6492%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}
