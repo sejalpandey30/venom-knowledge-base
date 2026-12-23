@@ -1,18 +1,27 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { Download, Search, SlidersHorizontal, X } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { Download, Search } from 'lucide-react';
+import { Button } from '@astryxdesign/core/Button';
+import { Code } from '@astryxdesign/core/Code';
+import { Heading } from '@astryxdesign/core/Heading';
+import { Icon } from '@astryxdesign/core/Icon';
+import { Kbd } from '@astryxdesign/core/Kbd';
+import { Selector } from '@astryxdesign/core/Selector';
+import { Text } from '@astryxdesign/core/Text';
+import { TextInput } from '@astryxdesign/core/TextInput';
+import { ToggleButton } from '@astryxdesign/core/ToggleButton';
 import {
   DATASET,
-  getFamilyClass,
   getToxinMap,
   getVenomGroupMap,
-  getVenomTypeClass,
   getVenomTypeMap,
 } from '@/lib/dataset';
 import { speciesListToCsv, triggerDownload } from '@/lib/export';
 import { expandQueryTerms, scoreSpecies } from '@/lib/search';
 import { HighlightText } from '@/components/HighlightText';
 import { SpeciesProfileView } from '@/components/SpeciesProfileView';
+import { AppLink } from '@/components/AppLink';
+import { FamilyBadge, VenomTypeBadge } from '@/components/badges';
 
 export function ExplorerPage() {
   const [params, setParams] = useSearchParams();
@@ -111,124 +120,130 @@ export function ExplorerPage() {
   const hasActiveFilters = Boolean(q || group || family || region || toxin || venomType || avStatus);
 
   return (
-    <div className="space-y-4">
-      {/* Search & Multi-Facet Filter Bar */}
-      <section className="kb-card p-4 space-y-3">
-        <div className="relative">
-          <Search
-            size={17}
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-            style={{ color: 'var(--mute)' }}
-          />
-          <input
+    <div>
+      <h1 className="atlas-sr-only">Species Explorer</h1>
+
+      {/* Search & multi-facet filter bar */}
+      <section className="atlas-filters" aria-label="Search and filters">
+        <div className="atlas-search-row">
+          <TextInput
             ref={inputRef}
-            type="search"
+            label="Search species knowledge base"
+            isLabelHidden
+            type="text"
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={setQ}
             placeholder="Search species, toxin family (PLA2, 3FTx, SVMP), region, antivenom, or paper…"
-            aria-label="Search species knowledge base"
-            className="kb-input w-full py-2.5 pl-10 pr-12 text-sm sm:text-base"
+            startIcon={Search}
+            hasClear
           />
-          <kbd
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-mono px-1.5 py-0.5 rounded border hidden sm:inline"
-            style={{ borderColor: 'var(--line)', color: 'var(--mute)' }}
-          >
-            /
-          </kbd>
+          <span className="atlas-kbd-hint">
+            <Kbd keys="/" /> to search <Kbd keys="escape" /> to clear
+          </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 text-xs font-medium mr-1" style={{ color: 'var(--mute)' }}>
-            <SlidersHorizontal size={13} /> Filters:
-          </span>
+        <div className="atlas-filter-row">
+          <span className="atlas-eyebrow">Filters</span>
 
           {options.groups.length > 1 && (
-            <select value={group} onChange={(e) => setGroup(e.target.value)} className="kb-input text-xs py-1.5 px-2.5" aria-label="Taxon group">
-              <option value="">All taxon groups</option>
-              {options.groups.map((g) => (
-                <option key={g} value={g}>{g}</option>
-              ))}
-            </select>
+            <Selector
+              label="Taxon group"
+              isLabelHidden
+              size="sm"
+              placeholder="All taxon groups"
+              hasClear
+              value={group || null}
+              onChange={(value) => setGroup(value ?? '')}
+              options={options.groups.map((g) => ({
+                value: g,
+                label: venomGroupMap.get(g)?.pluralLabel ?? g,
+              }))}
+            />
           )}
 
-          <select value={family} onChange={(e) => setFamily(e.target.value)} className="kb-input text-xs py-1.5 px-2.5" aria-label="Taxonomic family">
-            <option value="">All families</option>
-            {options.families.map((f) => (
-              <option key={f} value={f}>{f}</option>
-            ))}
-          </select>
+          <Selector
+            label="Taxonomic family"
+            isLabelHidden
+            size="sm"
+            placeholder="All families"
+            hasClear
+            value={family || null}
+            onChange={(value) => setFamily(value ?? '')}
+            options={options.families.map((f) => ({ value: f, label: f }))}
+          />
 
-          <select value={region} onChange={(e) => setRegion(e.target.value)} className="kb-input text-xs py-1.5 px-2.5" aria-label="Region">
-            <option value="">All regions</option>
-            {options.regions.map((r) => (
-              <option key={r} value={r}>{r}</option>
-            ))}
-          </select>
+          <Selector
+            label="Region"
+            isLabelHidden
+            size="sm"
+            placeholder="All regions"
+            hasClear
+            hasSearch
+            searchPlaceholder="Search regions…"
+            value={region || null}
+            onChange={(value) => setRegion(value ?? '')}
+            options={options.regions.map((r) => ({ value: r, label: r }))}
+          />
 
-          <select value={venomType} onChange={(e) => setVenomType(e.target.value)} className="kb-input text-xs py-1.5 px-2.5" aria-label="Venom type">
-            <option value="">All venom types</option>
-            {options.venomTypes.map((vt) => (
-              <option key={vt} value={vt}>{venomTypeMap.get(vt)?.label ?? vt}</option>
-            ))}
-          </select>
+          <Selector
+            label="Venom type"
+            isLabelHidden
+            size="sm"
+            placeholder="All venom types"
+            hasClear
+            value={venomType || null}
+            onChange={(value) => setVenomType(value ?? '')}
+            options={options.venomTypes.map((vt) => ({
+              value: vt,
+              label: venomTypeMap.get(vt)?.label ?? vt,
+            }))}
+          />
 
-          <select value={avStatus} onChange={(e) => setAvStatus(e.target.value)} className="kb-input text-xs py-1.5 px-2.5" aria-label="Antivenom efficacy">
-            <option value="">Any antivenom status</option>
-            <option value="yes">Effective antivenom</option>
-            <option value="partial">Partial / regional gaps</option>
-            <option value="no">No effective antivenom</option>
-          </select>
+          <Selector
+            label="Antivenom efficacy"
+            isLabelHidden
+            size="sm"
+            placeholder="Any antivenom status"
+            hasClear
+            value={avStatus || null}
+            onChange={(value) => setAvStatus(value ?? '')}
+            options={[
+              { value: 'yes', label: 'Effective antivenom' },
+              { value: 'partial', label: 'Partial / regional gaps' },
+              { value: 'no', label: 'No effective antivenom' },
+            ]}
+          />
 
-          <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="kb-input text-xs py-1.5 px-2.5" aria-label="Sort order">
-            <option value="rel">Sort: Best match</option>
-            <option value="az">Sort: A to Z</option>
-            <option value="papers">Sort: Most papers</option>
-            <option value="score">Sort: Completeness</option>
-          </select>
+          <Selector
+            label="Sort order"
+            isLabelHidden
+            size="sm"
+            value={sort}
+            onChange={(value) => setSort(value as typeof sort)}
+            options={[
+              { value: 'rel', label: 'Sort: Best match' },
+              { value: 'az', label: 'Sort: A to Z' },
+              { value: 'papers', label: 'Sort: Most papers' },
+              { value: 'score', label: 'Sort: Completeness' },
+            ]}
+          />
 
           {hasActiveFilters && (
-            <button type="button" onClick={clearFilters} className="kb-btn py-1 px-2 text-xs">
-              <X size={12} /> Clear
-            </button>
+            <Button
+              label="Clear"
+              variant="secondary"
+              size="sm"
+              icon={<Icon icon="close" size="sm" />}
+              onClick={clearFilters}
+            />
           )}
-        </div>
 
-        {/* Taxon Group Quick Pills */}
-        <div className="flex flex-wrap gap-1.5 pb-1 border-b" style={{ borderColor: 'var(--line)' }}>
-          <button
-            type="button"
-            onClick={() => setGroup('')}
-            className="text-xs px-2.5 py-1 rounded-full border cursor-pointer transition-colors font-medium"
-            style={
-              !group
-                ? { background: 'var(--acc)', borderColor: 'var(--acc)', color: 'var(--acc-ink)' }
-                : { background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--ink)' }
-            }
-          >
-            All taxa ({DATASET.species.length})
-          </button>
-          {options.groups.map((g) => {
-            const active = group === g;
-            const meta = venomGroupMap.get(g);
-            const cnt = DATASET.species.filter((s) => s.venomGroup === g).length;
-            return (
-              <button
-                key={g}
-                type="button"
-                onClick={() => setGroup(active ? '' : g)}
-                className="text-xs px-2.5 py-1 rounded-full border cursor-pointer transition-colors font-medium"
-                style={
-                  active
-                    ? { background: 'var(--acc)', borderColor: 'var(--acc)', color: 'var(--acc-ink)' }
-                    : { background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--ink)' }
-                }
-              >
-                {meta?.pluralLabel ?? g} ({cnt})
-              </button>
-            );
-          })}
-          <button
-            type="button"
+          <Button
+            label={`Export CSV (${results.length})`}
+            variant="secondary"
+            size="sm"
+            tooltip="Download filtered species as CSV"
+            icon={<Icon icon={Download} size="sm" />}
             onClick={() =>
               triggerDownload(
                 'venom-species-export.csv',
@@ -236,113 +251,125 @@ export function ExplorerPage() {
                 'text/csv;charset=utf-8'
               )
             }
-            className="kb-btn py-1 px-2.5 text-xs ml-auto"
-            title="Download filtered species as CSV"
-          >
-            <Download size={12} /> Export CSV ({results.length})
-          </button>
+          />
         </div>
 
+        {/* Taxon group quick picks */}
+        {options.groups.length > 1 && (
+          <div className="atlas-chip-grid" role="group" aria-label="Filter by taxon group">
+            <ToggleButton
+              label={`All taxa (${DATASET.species.length})`}
+              size="sm"
+              isPressed={group === ''}
+              onPressedChange={() => setGroup('')}
+            />
+            {options.groups.map((g) => {
+              const active = group === g;
+              const count = DATASET.species.filter((s) => s.venomGroup === g).length;
+              return (
+                <ToggleButton
+                  key={g}
+                  label={`${venomGroupMap.get(g)?.pluralLabel ?? g} (${count})`}
+                  size="sm"
+                  isPressed={active}
+                  onPressedChange={() => setGroup(active ? '' : g)}
+                />
+              );
+            })}
+          </div>
+        )}
+
         {/* Toxin chips */}
-        <div className="flex flex-wrap gap-1.5 pt-0.5">
+        <div className="atlas-chip-grid" role="group" aria-label="Filter by toxin family">
           {options.toxins.map((t) => {
             const active = toxin === t;
             const meta = toxinMap.get(t);
             return (
-              <button
+              <ToggleButton
                 key={t}
-                type="button"
-                onClick={() => setToxin(active ? '' : t)}
-                className="text-xs px-2.5 py-1 rounded-full border cursor-pointer transition-colors"
-                title={meta?.name ?? t}
-                style={
-                  active
-                    ? { background: 'var(--acc)', borderColor: 'var(--acc)', color: 'var(--acc-ink)' }
-                    : { background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--ink)' }
-                }
-              >
-                {meta?.shortName ?? t}
-              </button>
+                label={meta?.shortName ?? t}
+                size="sm"
+                isPressed={active}
+                tooltip={meta?.name ?? t}
+                onPressedChange={() => setToxin(active ? '' : t)}
+              />
             );
           })}
         </div>
       </section>
 
-      {/* Split Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Species List */}
+      {/* Split layout: result list + profile */}
+      <div className="atlas-split">
         <section
-          className={`lg:col-span-4 space-y-2 ${selected ? 'hidden lg:block' : 'block'}`}
+          className={`atlas-list-pane ${selected ? 'atlas-pane-hidden-mobile' : ''}`}
           aria-label="Species results"
         >
-          <div className="flex items-center justify-between text-xs px-1" style={{ color: 'var(--mute)' }}>
-            <span>{results.length} of {DATASET.species.length} species</span>
-            <Link to="/compare" className="no-underline hover:underline">Compare species →</Link>
+          <div className="atlas-result-meta">
+            <span>
+              {results.length} of {DATASET.species.length} species
+            </span>
+            <AppLink to="/compare">Compare species →</AppLink>
           </div>
 
-          <div className="space-y-2 max-h-[calc(100vh-220px)] overflow-y-auto pr-1">
-            {results.length === 0 ? (
-              <div className="kb-card p-8 text-center text-sm" style={{ color: 'var(--mute)' }}>
-                No species match your filters. Try searching a toxin family (<code>PLA2</code>, <code>3FTx</code>, <code>SVMP</code>), region, or clearing filters.
-              </div>
-            ) : (
-              results.map(({ species: s, snippet }) => {
+          {results.length === 0 ? (
+            <div className="atlas-empty">
+              <Text as="p" color="secondary">
+                No species match your filters. Try searching a toxin family (<Code>PLA2</Code>,{' '}
+                <Code>3FTx</Code>, <Code>SVMP</Code>), region, or clearing filters.
+              </Text>
+            </div>
+          ) : (
+            <div className="atlas-result-list">
+              {results.map(({ species: s, snippet }) => {
                 const isSel = selected?.id === s.id;
                 return (
                   <button
                     key={s.id}
                     type="button"
+                    className="atlas-result"
+                    aria-pressed={isSel}
                     onClick={() => selectSpecies(s.slug)}
-                    className="w-full text-left kb-card p-3.5 cursor-pointer transition-colors"
-                    style={
-                      isSel
-                        ? { borderColor: 'var(--acc)', boxShadow: 'inset 3px 0 0 var(--acc)' }
-                        : undefined
-                    }
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <div className="font-semibold text-sm italic">
+                    <span className="atlas-row-between">
+                      <span>
+                        <span className="atlas-result-name">
                           <HighlightText text={s.scientificName} terms={terms} />
-                        </div>
-                        <div className="text-xs" style={{ color: 'var(--mute)' }}>
+                        </span>
+                        <span className="atlas-result-sub">
                           <HighlightText text={s.commonNames[0]} terms={terms} />
-                        </div>
-                      </div>
-                      <span className="text-[11px] font-medium shrink-0" style={{ color: 'var(--mute)' }}>
-                        {s.completeness.score}%
+                        </span>
                       </span>
-                    </div>
+                      <span className="atlas-result-score">{s.completeness.score}%</span>
+                    </span>
 
-                    <div className="flex flex-wrap gap-1 mt-2 items-center">
-                      <span className={getFamilyClass(s.taxonomy.family)}>{s.taxonomy.family}</span>
+                    <span className="atlas-result-tags">
+                      <FamilyBadge family={s.taxonomy.family} />
                       {s.primaryVenomTypes.slice(0, 2).map((vt) => {
                         const meta = venomTypeMap.get(vt);
                         return (
-                          <span key={vt} className={getVenomTypeClass(meta?.colorToken ?? '')}>
-                            {meta?.shortLabel ?? vt}
-                          </span>
+                          <VenomTypeBadge
+                            key={vt}
+                            colorToken={meta?.colorToken ?? ''}
+                            label={meta?.shortLabel ?? vt}
+                          />
                         );
                       })}
-                      <span className="text-[11px] ml-auto" style={{ color: 'var(--mute)' }}>
-                        {s.paperRefs.length} refs
-                      </span>
-                    </div>
+                      <span className="atlas-result-refs">{s.paperRefs.length} refs</span>
+                    </span>
 
                     {snippet && (
-                      <div className="text-[11.5px] mt-2 line-clamp-2" style={{ color: 'var(--mute)' }}>
+                      <span className="atlas-result-snippet">
                         <HighlightText text={snippet} terms={terms} />
-                      </div>
+                      </span>
                     )}
                   </button>
                 );
-              })
-            )}
-          </div>
+              })}
+            </div>
+          )}
         </section>
 
-        {/* Detail Pane */}
-        <article className={`lg:col-span-8 ${selected ? 'block' : 'hidden lg:block'}`}>
+        <article className={`atlas-detail-pane ${selected ? '' : 'atlas-pane-hidden-mobile'}`}>
           {selected ? (
             <SpeciesProfileView
               species={selected}
@@ -351,13 +378,13 @@ export function ExplorerPage() {
               showOpenFullLink
             />
           ) : (
-            <div className="kb-card p-12 text-center" style={{ color: 'var(--mute)' }}>
-              <div className="text-base font-semibold mb-1" style={{ color: 'var(--ink)' }}>
-                Select a species to explore its profile
-              </div>
-              <p className="text-sm max-w-md mx-auto m-0">
-                Search by scientific or common name, toxin family (<code>3FTx</code>, <code>PLA2</code>, <code>SVMP</code>), venom type, region, or paper title. Every claim links directly to its verified source.
-              </p>
+            <div className="atlas-empty">
+              <Heading level={2}>Select a species to explore its profile</Heading>
+              <Text color="secondary" as="p">
+                Search by scientific or common name, toxin family (<Code>3FTx</Code>,{' '}
+                <Code>PLA2</Code>, <Code>SVMP</Code>), venom type, region, or paper title. Every
+                claim links directly to its verified source.
+              </Text>
             </div>
           )}
         </article>

@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { HashRouter, Route, Routes } from 'react-router-dom';
+import { AtlasProviders } from '@/providers';
 import { Layout } from '@/components/Layout';
 
 const OverviewPage = lazy(() => import('@/pages/OverviewPage').then((m) => ({ default: m.OverviewPage })));
@@ -12,28 +13,26 @@ const SourcesPage = lazy(() => import('@/pages/SourcesPage').then((m) => ({ defa
 const ContributePage = lazy(() => import('@/pages/ContributePage').then((m) => ({ default: m.ContributePage })));
 
 function PageLoader() {
-  return (
-    <div className="kb-card p-10 text-center text-sm" style={{ color: 'var(--mute)' }}>
-      Loading view…
-    </div>
-  );
+  return <div className="atlas-empty">Loading view…</div>;
 }
 
 export default function App() {
   return (
-    <HashRouter>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<Suspense fallback={<PageLoader />}><OverviewPage /></Suspense>} />
-          <Route path="explorer" element={<Suspense fallback={<PageLoader />}><ExplorerPage /></Suspense>} />
-          <Route path="species/:slug" element={<Suspense fallback={<PageLoader />}><SpeciesDetailPage /></Suspense>} />
-          <Route path="compare" element={<Suspense fallback={<PageLoader />}><ComparePage /></Suspense>} />
-          <Route path="toxins" element={<Suspense fallback={<PageLoader />}><ToxinsPage /></Suspense>} />
-          <Route path="antivenoms" element={<Suspense fallback={<PageLoader />}><AntivenomsPage /></Suspense>} />
-          <Route path="sources" element={<Suspense fallback={<PageLoader />}><SourcesPage /></Suspense>} />
-          <Route path="contribute" element={<Suspense fallback={<PageLoader />}><ContributePage /></Suspense>} />
-        </Route>
-      </Routes>
-    </HashRouter>
+    <AtlasProviders>
+      <HashRouter>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<Suspense fallback={<PageLoader />}><OverviewPage /></Suspense>} />
+            <Route path="explorer" element={<Suspense fallback={<PageLoader />}><ExplorerPage /></Suspense>} />
+            <Route path="species/:slug" element={<Suspense fallback={<PageLoader />}><SpeciesDetailPage /></Suspense>} />
+            <Route path="compare" element={<Suspense fallback={<PageLoader />}><ComparePage /></Suspense>} />
+            <Route path="toxins" element={<Suspense fallback={<PageLoader />}><ToxinsPage /></Suspense>} />
+            <Route path="antivenoms" element={<Suspense fallback={<PageLoader />}><AntivenomsPage /></Suspense>} />
+            <Route path="sources" element={<Suspense fallback={<PageLoader />}><SourcesPage /></Suspense>} />
+            <Route path="contribute" element={<Suspense fallback={<PageLoader />}><ContributePage /></Suspense>} />
+          </Route>
+        </Routes>
+      </HashRouter>
+    </AtlasProviders>
   );
 }

@@ -1,54 +1,80 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import type { ReactNode } from 'react';
+import { Download, GitCompare, Maximize2 } from 'lucide-react';
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Badge } from '@astryxdesign/core/Badge';
+import { Button } from '@astryxdesign/core/Button';
+import { Heading } from '@astryxdesign/core/Heading';
+import { Icon } from '@astryxdesign/core/Icon';
+import { ProgressBar } from '@astryxdesign/core/ProgressBar';
 import {
-  ArrowLeft,
-  Check,
-  Copy,
-  Download,
-  ExternalLink,
-  GitCompare,
-  Maximize2,
-} from 'lucide-react';
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  Tooltip,
-  ResponsiveContainer,
-  Cell,
-} from 'recharts';
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableHeaderCell,
+  TableRow,
+} from '@astryxdesign/core/Table';
+import { Text } from '@astryxdesign/core/Text';
 import type { CompiledSpecies } from '@/schemas';
 import {
   DATASET,
   formatCitation,
   getAntivenomMap,
-  getFamilyClass,
   getRefLabelMap,
   getToxinMap,
-  getVenomTypeClass,
+  getVenomGroupMap,
   getVenomTypeMap,
-  getVerificationBadgeMeta,
   safeHostname,
+  type BadgeTone,
 } from '@/lib/dataset';
 import { speciesToBibTeX, speciesToMarkdown, triggerDownload } from '@/lib/export';
 import { HighlightText } from '@/components/HighlightText';
 import { WorldMap } from '@/components/WorldMap';
+import { AppLink } from '@/components/AppLink';
+import {
+  AntivenomBadge,
+  FamilyBadge,
+  ToneBadge,
+  VenomTypeBadge,
+  VerificationMark,
+} from '@/components/badges';
 
 interface SpeciesProfileViewProps {
   species: CompiledSpecies;
   highlightTerms?: string[];
   onBack?: () => void;
   showOpenFullLink?: boolean;
+  isPageTitle?: boolean;
 }
 
-const CHART_COLORS = ['#0f6e56', '#2b5cb0', '#9a4a12', '#6b3ea8', '#0d6e78', '#b85c24'];
+const CHART_TOOLTIP_STYLE = {
+  background: 'var(--color-background-popover)',
+  borderColor: 'var(--color-border)',
+  borderRadius: 4,
+  color: 'var(--color-text-primary)',
+  fontSize: 12,
+};
+
+const THERAPEUTIC_STATUS: Record<string, { label: string; tone: BadgeTone }> = {
+  approved: { label: 'approved', tone: 'success' },
+  clinical_trial: { label: 'clinical trial', tone: 'info' },
+  preclinical: { label: 'preclinical', tone: 'neutral' },
+  research_tool: { label: 'research tool', tone: 'neutral' },
+};
+
+function iucnTone(status: string): BadgeTone {
+  if (status === 'Vulnerable') return 'warning';
+  if (status === 'Endangered' || status === 'Critically Endangered') return 'error';
+  return 'neutral';
+}
 
 export function SpeciesProfileView({
   species: s,
   highlightTerms = [],
   onBack,
   showOpenFullLink = false,
+  isPageTitle = false,
 }: SpeciesProfileViewProps) {
   const [copied, setCopied] = useState(false);
   const [flashRefId, setFlashRefId] = useState<string | null>(null);
@@ -57,6 +83,7 @@ export function SpeciesProfileView({
   const toxinMap = useMemo(() => getToxinMap(), []);
   const venomTypeMap = useMemo(() => getVenomTypeMap(), []);
   const antivenomMap = useMemo(() => getAntivenomMap(), []);
+  const venomGroupMap = useMemo(() => getVenomGroupMap(), []);
 
   const jumpToRef = (refId: string) => {
     const label = refLabelMap.get(refId) ?? refId;
@@ -71,7 +98,7 @@ export function SpeciesProfileView({
   const renderCites = (refIds: string[]) => {
     if (!refIds.length) return null;
     return (
-      <span className="inline-flex flex-wrap gap-1 ml-1 align-middle">
+      <span className="atlas-cites">
         {refIds.map((id) => {
           const label = refLabelMap.get(id) ?? id;
           return (
@@ -80,8 +107,7 @@ export function SpeciesProfileView({
               type="button"
               onClick={() => jumpToRef(id)}
               title={`Jump to reference ${label}`}
-              className="text-[11px] font-semibold px-1.5 py-0 rounded border cursor-pointer transition-colors"
-              style={{ borderColor: 'var(--acc)', color: 'var(--acc)', background: 'transparent' }}
+              className="atlas-cite"
             >
               {label}
             </button>
@@ -109,216 +135,226 @@ export function SpeciesProfileView({
       q.percentage !== undefined
         ? q.percentage
         : q.minPct !== undefined && q.maxPct !== undefined
-        ? (q.minPct + q.maxPct) / 2
-        : 0,
+          ? (q.minPct + q.maxPct) / 2
+          : 0,
     display:
       q.percentage !== undefined
         ? `${q.percentage}%`
         : `${q.minPct ?? '?'}–${q.maxPct ?? '?'}%`,
   }));
 
-  const avStatusBadge = (() => {
-    switch (s.antivenom.hasEffectiveAntivenom) {
-      case 'yes':
-        return { label: 'Effective AV available', cls: 'kb-tag' };
-      case 'partial':
-        return { label: 'Partial / regional gaps', cls: 'kb-tag kb-tag-warn' };
-      case 'no':
-        return { label: 'No effective AV', cls: 'kb-tag kb-tag-danger' };
-      default:
-        return { label: 'AV status unknown', cls: 'kb-tag kb-tag-plain' };
-    }
-  })();
+  const iucn = s.iucnStatus ?? s.fieldGuide?.iucnStatus;
+  const hasToxicology = Boolean(
+    s.toxicology &&
+      (s.toxicology.ld50.length > 0 ||
+        s.toxicology.venomYield ||
+        s.toxicology.estimatedHumanLethalDose ||
+        s.toxicology.untreatedMortality)
+  );
+  const therapeutics = s.therapeutics ?? [];
 
-  const sections = [
+  const sections: Array<[string, string]> = [
     ['sec-dist', 'Distribution'],
+    ...(s.fieldGuide ? ([['sec-field', 'Natural History']] as Array<[string, string]>) : []),
     ['sec-comp', 'Composition'],
-    ...(s.toxicology && (s.toxicology.ld50.length > 0 || s.toxicology.venomYield || s.toxicology.estimatedHumanLethalDose || s.toxicology.untreatedMortality)
-      ? [['sec-tox', 'Toxicology']]
+    ...(hasToxicology ? ([['sec-tox', 'Toxicology']] as Array<[string, string]>) : []),
+    ...(s.genome ? ([['sec-gen', 'Genome']] as Array<[string, string]>) : []),
+    ...(s.clinical ? ([['sec-clin', 'Clinical']] as Array<[string, string]>) : []),
+    ...(therapeutics.length > 0
+      ? ([['sec-rx', 'Therapeutics']] as Array<[string, string]>)
       : []),
-    ...(s.genome ? [['sec-gen', 'Genome']] : []),
-    ...(s.clinical ? [['sec-clin', 'Clinical']] : []),
-    ...((s.therapeutics ?? []).length > 0 ? [['sec-rx', 'Therapeutics']] : []),
     ['sec-av', 'Antivenom'],
     ['sec-refs', `References (${s.paperRefs.length})`],
   ];
 
+  const completenessFields: Array<[string, boolean]> = [
+    ['Taxonomy', s.completeness.taxonomy],
+    ['Distribution', s.completeness.distribution],
+    ['Composition', s.completeness.composition],
+    ['Quantified %', s.completeness.quantifiedProteome],
+    ['Clinical', s.completeness.clinical],
+    ['Genome', s.completeness.genome],
+    ['Antivenom', s.completeness.antivenom],
+    ['Refs ≥75%', s.completeness.verifiedRefs],
+  ];
+
+  const renderEntryTitle = (id: string, title: ReactNode, note?: ReactNode) => (
+    <div className="atlas-entry-title">
+      <Heading level={3} id={id} className="atlas-entry-label">
+        {title}
+      </Heading>
+      {note}
+    </div>
+  );
+
   return (
-    <div className="kb-card p-5 sm:p-7 space-y-6">
+    <article className="atlas-profile">
       {onBack && (
-        <button type="button" onClick={onBack} className="kb-btn lg:hidden">
-          <ArrowLeft size={14} /> All species
-        </button>
+        <div className="atlas-only-mobile">
+          <Button
+            label="All species"
+            variant="secondary"
+            size="sm"
+            icon={<Icon icon="chevronLeft" size="sm" />}
+            onClick={onBack}
+          />
+        </div>
       )}
 
-      {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap items-center gap-2 mb-1">
-            <span className="kb-tag kb-tag-plain capitalize">{s.venomGroup.replace('_', ' ')}</span>
-            <span className={getFamilyClass(s.taxonomy.family)}>{s.taxonomy.family}</span>
+      {/* Monograph entry header */}
+      <header className="atlas-profile-head">
+        <div className="atlas-stack-tight">
+          <div className="atlas-row">
+            <FamilyBadge family={s.taxonomy.family} />
+            <span className="atlas-plain-tag atlas-capitalize">
+              {venomGroupMap.get(s.venomGroup)?.label ?? s.venomGroup.replace('_', ' ')}
+            </span>
             {s.taxonomy.whoCategory !== 'not_applicable' && (
-              <span className="kb-tag kb-tag-plain">WHO Cat {s.taxonomy.whoCategory}</span>
+              <Badge variant="neutral" label={`WHO Cat ${s.taxonomy.whoCategory}`} />
             )}
-            {(s.iucnStatus ?? s.fieldGuide?.iucnStatus) && (
-              <span
-                className={
-                  (s.iucnStatus ?? s.fieldGuide?.iucnStatus) === 'Vulnerable'
-                    ? 'kb-tag kb-tag-warn'
-                    : (s.iucnStatus ?? s.fieldGuide?.iucnStatus) === 'Endangered' ||
-                      (s.iucnStatus ?? s.fieldGuide?.iucnStatus) === 'Critically Endangered'
-                    ? 'kb-tag kb-tag-danger'
-                    : 'kb-tag kb-tag-plain'
-                }
-              >
-                IUCN: {s.iucnStatus ?? s.fieldGuide?.iucnStatus}
-              </span>
-            )}
-            <span className={avStatusBadge.cls}>{avStatusBadge.label}</span>
+            {iucn && <ToneBadge label={`IUCN: ${iucn}`} tone={iucnTone(iucn)} />}
+            <AntivenomBadge status={s.antivenom.hasEffectiveAntivenom} />
             {s.uniprotData && s.uniprotData.reviewedVenomProteins > 0 && (
-              <span className="kb-tag kb-tag-info">
-                UniProt: {s.uniprotData.reviewedVenomProteins} reviewed
-              </span>
+              <Badge
+                variant="info"
+                label={`UniProt: ${s.uniprotData.reviewedVenomProteins} reviewed`}
+              />
             )}
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold italic tracking-tight m-0">
+          <Heading level={isPageTitle ? 1 : 2} className="atlas-profile-name">
             {s.scientificName}
-          </h2>
-          <div className="text-sm mt-0.5" style={{ color: 'var(--mute)' }}>
+          </Heading>
+          <Text color="secondary" as="p" className="atlas-profile-sub">
             {s.commonNames.join(' · ')}
             {s.taxonomy.ncbiTaxId && (
-              <span className="ml-2 text-xs">· NCBI TaxID {s.taxonomy.ncbiTaxId}</span>
+              <>
+                {' '}
+                <span className="atlas-mono">· NCBI TaxID {s.taxonomy.ncbiTaxId}</span>
+              </>
             )}
-          </div>
+          </Text>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="atlas-profile-actions">
           {showOpenFullLink && (
-            <Link to={`/species/${s.slug}`} className="kb-btn no-underline" title="Open full page view">
-              <Maximize2 size={13} /> Full page
-            </Link>
+            <Button
+              label="Full page"
+              variant="secondary"
+              size="sm"
+              tooltip="Open full page view"
+              href={`#/species/${s.slug}`}
+              icon={<Icon icon={Maximize2} size="sm" />}
+            />
           )}
-          <Link to={`/compare?ids=${s.slug}`} className="kb-btn no-underline">
-            <GitCompare size={13} /> Compare
-          </Link>
-          <button type="button" onClick={handleCopyMd} className="kb-btn">
-            {copied ? <Check size={13} /> : <Copy size={13} />}
-            {copied ? 'Copied MD' : 'Copy MD'}
-          </button>
-          <button
-            type="button"
-            onClick={() => triggerDownload(`${s.slug}.json`, JSON.stringify(s, null, 2), 'application/json')}
-            className="kb-btn"
-            title="Download structured JSON record"
-          >
-            <Download size={13} /> JSON
-          </button>
-          <button
-            type="button"
+          <Button
+            label="Compare"
+            variant="secondary"
+            size="sm"
+            href={`#/compare?ids=${s.slug}`}
+            icon={<Icon icon={GitCompare} size="sm" />}
+          />
+          <Button
+            label={copied ? 'Copied MD' : 'Copy MD'}
+            variant="secondary"
+            size="sm"
+            onClick={handleCopyMd}
+            icon={<Icon icon={copied ? 'check' : 'copy'} size="sm" />}
+          />
+          <Button
+            label="JSON"
+            variant="secondary"
+            size="sm"
+            tooltip="Download structured JSON record"
+            onClick={() =>
+              triggerDownload(`${s.slug}.json`, JSON.stringify(s, null, 2), 'application/json')
+            }
+            icon={<Icon icon={Download} size="sm" />}
+          />
+          <Button
+            label="BibTeX"
+            variant="secondary"
+            size="sm"
+            tooltip="Export BibTeX citations"
             onClick={() => triggerDownload(`${s.slug}.bib`, speciesToBibTeX(s, DATASET.references))}
-            className="kb-btn"
-            title="Export BibTeX citations"
-          >
-            <Download size={13} /> BibTeX
-          </button>
+            icon={<Icon icon={Download} size="sm" />}
+          />
         </div>
-      </div>
+      </header>
 
-      {/* Tags */}
-      <div className="flex flex-wrap gap-1.5">
+      {/* Classification tags */}
+      <div className="atlas-row">
         {s.primaryVenomTypes.map((vt) => {
           const meta = venomTypeMap.get(vt);
           return (
-            <span key={vt} className={getVenomTypeClass(meta?.colorToken ?? '')}>
-              {meta?.label ?? vt}
-            </span>
+            <VenomTypeBadge
+              key={vt}
+              colorToken={meta?.colorToken ?? ''}
+              label={meta?.label ?? vt}
+            />
           );
         })}
         {s.toxinFamilyIds.map((id) => (
-          <Link key={id} to={`/toxins#${id}`} className="kb-tag no-underline hover:opacity-80">
+          <AppLink key={id} to={`/toxins#${id}`} className="atlas-tag-link">
             {toxinMap.get(id)?.shortName ?? id}
-          </Link>
+          </AppLink>
         ))}
         {s.regions.map((r) => (
-          <span key={r} className="kb-tag kb-tag-plain">{r}</span>
+          <span key={r} className="atlas-plain-tag">
+            {r}
+          </span>
         ))}
       </div>
 
-      {/* Summary Lead */}
-      <div
-        className="rounded-lg p-4 text-sm leading-relaxed"
-        style={{ background: 'var(--acc2)', borderLeft: '3px solid var(--acc)' }}
-      >
+      {/* Summary lead */}
+      <blockquote className="atlas-profile-lead">
         <HighlightText text={s.summary} terms={highlightTerms} />
-      </div>
+      </blockquote>
 
-      {/* Completeness Bar */}
-      <div className="rounded-lg border p-3.5" style={{ borderColor: 'var(--line)' }}>
-        <div className="flex items-center justify-between text-xs mb-2">
-          <span className="font-semibold">Profile Completeness</span>
-          <span style={{ color: 'var(--acc)' }}>
-            <strong>{s.completeness.score}%</strong> · {s.verifiedRefCount}/{s.totalRefCount} verified refs
+      {/* Completeness */}
+      <div className="atlas-completeness">
+        <div className="atlas-completeness-head">
+          <span>Profile Completeness</span>
+          <span className="atlas-completeness-meta">
+            <strong>{s.completeness.score}%</strong> · {s.verifiedRefCount}/{s.totalRefCount}{' '}
+            verified refs
           </span>
         </div>
-        <div className="h-2 rounded-full overflow-hidden mb-2.5" style={{ background: 'var(--surface-alt)' }}>
-          <div
-            className="h-full rounded-full"
-            style={{ width: `${s.completeness.score}%`, background: 'var(--acc)' }}
-          />
-        </div>
-        <div className="flex flex-wrap gap-1.5 text-[11px]">
-          {(
-            [
-              ['Taxonomy', s.completeness.taxonomy],
-              ['Distribution', s.completeness.distribution],
-              ['Composition', s.completeness.composition],
-              ['Quantified %', s.completeness.quantifiedProteome],
-              ['Clinical', s.completeness.clinical],
-              ['Genome', s.completeness.genome],
-              ['Antivenom', s.completeness.antivenom],
-              ['Refs ≥75%', s.completeness.verifiedRefs],
-            ] as Array<[string, boolean]>
-          ).map(([label, ok]) => (
-            <span
+        <ProgressBar label="Profile completeness" value={s.completeness.score} isLabelHidden />
+        <div className="atlas-completeness-chips">
+          {completenessFields.map(([label, ok]) => (
+            <Badge
               key={label}
-              className="px-2 py-0.5 rounded-full border"
-              style={{
-                borderColor: ok ? 'var(--acc)' : 'var(--line)',
-                color: ok ? 'var(--acc)' : 'var(--mute)',
-                background: ok ? 'var(--acc2)' : 'transparent',
-              }}
-            >
-              {ok ? '✓' : '○'} {label}
-            </span>
+              variant={ok ? 'green' : 'neutral'}
+              label={`${ok ? '✓' : '○'} ${label}`}
+            />
           ))}
         </div>
       </div>
 
-      {/* Section TOC */}
-      <div className="flex flex-wrap gap-1.5 border-b pb-3" style={{ borderColor: 'var(--line)' }}>
+      {/* Section jump list */}
+      <nav className="atlas-toc" aria-label="Profile sections">
         {sections.map(([id, label]) => (
           <button
             key={id}
             type="button"
-            onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-            className="text-xs font-medium px-2.5 py-1 rounded-md border-0 cursor-pointer transition-colors"
-            style={{ background: 'var(--surface-alt)', color: 'var(--acc)' }}
+            className="atlas-toc-btn"
+            onClick={() =>
+              document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }
           >
             {label}
           </button>
         ))}
-      </div>
+      </nav>
 
       {/* Distribution */}
-      <section id="sec-dist" className="space-y-3">
-        <h3 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--mute)' }}>
-          Distribution
-        </h3>
-        <p className="text-sm m-0">
+      <section className="atlas-entry" id="sec-dist">
+        {renderEntryTitle('sec-dist-title', 'Distribution')}
+        <p className="atlas-prose">
           <HighlightText text={s.distribution.text} terms={highlightTerms} />
           {renderCites(s.distribution.refIds)}
         </p>
-        <div className="rounded-lg border p-3" style={{ borderColor: 'var(--line)' }}>
+        <div className="atlas-table-card atlas-map-frame">
           <WorldMap
             species={DATASET.species}
             regions={DATASET.regions}
@@ -328,115 +364,153 @@ export function SpeciesProfileView({
         </div>
       </section>
 
-      {/* Field Guide & Natural History (when populated) */}
+      {/* Natural history */}
       {s.fieldGuide && (
-        <section className="rounded-lg border p-4 space-y-2.5" style={{ borderColor: 'var(--line)', background: 'var(--surface-alt)' }}>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--mute)' }}>
-              Natural History &amp; Identification
-            </h3>
-            {s.fieldGuide.iucnStatus && (
-              <span className="kb-tag kb-tag-plain">IUCN: {s.fieldGuide.iucnStatus}</span>
-            )}
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            {s.fieldGuide.authority && (
-              <div>
-                <div className="font-semibold" style={{ color: 'var(--mute)' }}>Authority</div>
-                <div>{s.fieldGuide.authority}</div>
-              </div>
-            )}
-            {s.fieldGuide.fangType && (
-              <div>
-                <div className="font-semibold" style={{ color: 'var(--mute)' }}>Fang Type</div>
-                <div>{s.fieldGuide.fangType}</div>
-              </div>
-            )}
-            {s.fieldGuide.activity && (
-              <div>
-                <div className="font-semibold" style={{ color: 'var(--mute)' }}>Activity</div>
-                <div>{s.fieldGuide.activity}</div>
-              </div>
-            )}
-            {s.fieldGuide.maxLength && (
-              <div>
-                <div className="font-semibold" style={{ color: 'var(--mute)' }}>Approx. Max Length</div>
-                <div>{s.fieldGuide.maxLength}</div>
-              </div>
-            )}
-          </div>
-          {s.fieldGuide.habitat && (
-            <div className="text-xs">
-              <strong style={{ color: 'var(--mute)' }}>Habitat:</strong> {s.fieldGuide.habitat}
+        <section className="atlas-entry" id="sec-field">
+          {renderEntryTitle(
+            'sec-field-title',
+            'Natural History & Identification',
+            s.fieldGuide.iucnStatus ? (
+              <ToneBadge
+                label={`IUCN: ${s.fieldGuide.iucnStatus}`}
+                tone={iucnTone(s.fieldGuide.iucnStatus)}
+              />
+            ) : undefined
+          )}
+          {(s.fieldGuide.authority ||
+            s.fieldGuide.fangType ||
+            s.fieldGuide.activity ||
+            s.fieldGuide.maxLength) && (
+            <div className="atlas-metric-grid">
+              {s.fieldGuide.authority && (
+                <div className="atlas-ledger-cell">
+                  <span className="atlas-ledger-label">Authority</span>
+                  <span className="atlas-field-value">{s.fieldGuide.authority}</span>
+                </div>
+              )}
+              {s.fieldGuide.fangType && (
+                <div className="atlas-ledger-cell">
+                  <span className="atlas-ledger-label">Fang type</span>
+                  <span className="atlas-field-value">{s.fieldGuide.fangType}</span>
+                </div>
+              )}
+              {s.fieldGuide.activity && (
+                <div className="atlas-ledger-cell">
+                  <span className="atlas-ledger-label">Activity</span>
+                  <span className="atlas-field-value">{s.fieldGuide.activity}</span>
+                </div>
+              )}
+              {s.fieldGuide.maxLength && (
+                <div className="atlas-ledger-cell">
+                  <span className="atlas-ledger-label">Approx. max length</span>
+                  <span className="atlas-field-value">{s.fieldGuide.maxLength}</span>
+                </div>
+              )}
             </div>
           )}
+          {s.fieldGuide.habitat && (
+            <p className="atlas-prose">
+              <strong>Habitat:</strong> {s.fieldGuide.habitat}
+            </p>
+          )}
           {(s.fieldGuide.lookAlikes ?? []).length > 0 && (
-            <div className="text-xs">
-              <strong style={{ color: 'var(--mute)' }}>Common look-alikes:</strong> {s.fieldGuide.lookAlikes.join(', ')}
+            <div className="atlas-row">
+              <span className="atlas-entry-label atlas-entry-note">Common look-alikes</span>
+              {s.fieldGuide.lookAlikes.map((lookAlike) => (
+                <span key={lookAlike} className="atlas-plain-tag">
+                  {lookAlike}
+                </span>
+              ))}
             </div>
           )}
           {s.fieldGuide.medicalTier && (
-            <div className="text-xs">
-              <strong style={{ color: 'var(--mute)' }}>Medical tier:</strong> {s.fieldGuide.medicalTier}
-            </div>
+            <p className="atlas-prose">
+              <strong>Medical tier:</strong> {s.fieldGuide.medicalTier}
+            </p>
           )}
         </section>
       )}
 
       {/* Composition */}
-      <section id="sec-comp" className="space-y-3">
-        <h3 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--mute)' }}>
-          Venom Composition
-        </h3>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm border-collapse">
-            <thead>
-              <tr style={{ borderBottom: '1px solid var(--line)', color: 'var(--mute)' }}>
-                <th className="text-left py-2 pr-3 font-semibold text-xs">Population / Scope</th>
-                <th className="text-left py-2 pr-3 font-semibold text-xs">Finding</th>
-                <th className="text-left py-2 font-semibold text-xs whitespace-nowrap">Source</th>
-              </tr>
-            </thead>
-            <tbody>
+      <section className="atlas-entry" id="sec-comp">
+        {renderEntryTitle('sec-comp-title', 'Venom Composition')}
+        <div className="atlas-table-scroll">
+          <Table density="compact" dividers="rows">
+            <TableHeader>
+              <TableRow isHeaderRow>
+                <TableHeaderCell>Population / Scope</TableHeaderCell>
+                <TableHeaderCell>Finding</TableHeaderCell>
+                <TableHeaderCell>Source</TableHeaderCell>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {s.composition.map((c, idx) => (
-                <tr key={idx} style={{ borderBottom: '1px solid var(--line)' }}>
-                  <td className="py-2.5 pr-3 font-semibold align-top whitespace-nowrap text-xs sm:text-sm">
-                    {c.population}
-                  </td>
-                  <td className="py-2.5 pr-3 align-top">
+                <TableRow key={idx}>
+                  <TableCell className="atlas-cell-strong">{c.population}</TableCell>
+                  <TableCell>
                     <HighlightText text={c.finding} terms={highlightTerms} />
-                  </td>
-                  <td className="py-2.5 align-top whitespace-nowrap">{renderCites(c.refIds)}</td>
-                </tr>
+                  </TableCell>
+                  <TableCell>{renderCites(c.refIds)}</TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </div>
 
         {quantifiedChartData.length > 0 && (
-          <div className="rounded-lg border p-4" style={{ borderColor: 'var(--line)' }}>
-            <div className="text-xs font-semibold mb-2">
+          <div className="atlas-table-card atlas-chart-frame">
+            <Heading level={4} className="atlas-entry-label">
               Quantified Toxin Abundance (reported values from cited studies)
-            </div>
-            <div className="h-48 w-full">
+            </Heading>
+            <div
+              className="atlas-chart"
+              style={{ height: Math.max(120, quantifiedChartData.length * 46 + 56) }}
+            >
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={quantifiedChartData} layout="vertical" margin={{ left: 12, right: 24, top: 4, bottom: 4 }}>
-                  <XAxis type="number" domain={[0, 100]} unit="%" tick={{ fontSize: 11, fill: 'var(--mute)' }} />
-                  <YAxis type="category" dataKey="label" width={110} tick={{ fontSize: 11, fill: 'var(--ink)' }} />
-                  <Tooltip
-                    formatter={(val: number) => [`${val}%`, 'Reported share']}
-                    contentStyle={{
-                      background: 'var(--surface)',
-                      borderColor: 'var(--line)',
-                      borderRadius: 8,
-                      fontSize: 12,
-                    }}
+                <BarChart
+                  data={quantifiedChartData}
+                  layout="vertical"
+                  margin={{ top: 8, right: 24, bottom: 4, left: 8 }}
+                >
+                  <CartesianGrid horizontal={false} stroke="var(--color-border)" strokeDasharray="2 4" />
+                  <XAxis
+                    type="number"
+                    domain={[0, 100]}
+                    unit="%"
+                    tick={{ fontSize: 11, fill: 'var(--color-text-secondary)' }}
+                    axisLine={false}
+                    tickLine={false}
                   />
-                  <Bar dataKey="value" radius={[0, 5, 5, 0]}>
-                    {quantifiedChartData.map((_, i) => (
-                      <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
-                    ))}
-                  </Bar>
+                  <YAxis
+                    type="category"
+                    dataKey="label"
+                    width={112}
+                    tick={{
+                      fontSize: 11,
+                      fill: 'var(--color-text-primary)',
+                      fontFamily: 'var(--font-family-code)',
+                    }}
+                    axisLine={{ stroke: 'var(--color-border)' }}
+                    tickLine={false}
+                  />
+                  <Tooltip
+                    formatter={(val: number, _name, item) => [
+                      `${val}%`,
+                      (item?.payload as { display?: string } | undefined)?.display
+                        ? `Reported share (${(item?.payload as { display?: string }).display})`
+                        : 'Reported share',
+                    ]}
+                    labelFormatter={(label, payload) => {
+                      const population = (
+                        payload?.[0]?.payload as { population?: string } | undefined
+                      )?.population;
+                      return population ? `${label} · ${population}` : String(label);
+                    }}
+                    contentStyle={CHART_TOOLTIP_STYLE}
+                    itemStyle={{ color: 'var(--color-text-primary)' }}
+                    labelStyle={{ color: 'var(--color-text-secondary)' }}
+                  />
+                  <Bar dataKey="value" fill="var(--color-accent)" radius={[0, 3, 3, 0]} maxBarSize={18} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -444,83 +518,93 @@ export function SpeciesProfileView({
         )}
 
         {s.notableToxins.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="font-semibold" style={{ color: 'var(--mute)' }}>Notable toxins:</span>
+          <div className="atlas-row">
+            <span className="atlas-entry-label atlas-entry-note">Notable toxins:</span>
             {s.notableToxins.map((nt) => (
-              <span key={nt} className="kb-tag kb-tag-plain">{nt}</span>
+              <span key={nt} className="atlas-plain-tag">
+                {nt}
+              </span>
             ))}
           </div>
         )}
       </section>
 
-      {/* Toxicology & Lethality */}
-      {s.toxicology && (s.toxicology.ld50.length > 0 || s.toxicology.venomYield || s.toxicology.estimatedHumanLethalDose || s.toxicology.untreatedMortality) && (
-        <section id="sec-tox" className="rounded-lg border p-4 space-y-3" style={{ borderColor: 'var(--line)', background: 'var(--surface-alt)' }}>
-          <h3 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--mute)' }}>
-            Toxicology &amp; Lethality Metrics
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            {s.toxicology.venomYield && (
-              <div className="rounded-md border p-2.5" style={{ borderColor: 'var(--line)', background: 'var(--surface)' }}>
-                <div className="font-semibold mb-0.5" style={{ color: 'var(--mute)' }}>Venom Yield</div>
-                <div>{s.toxicology.venomYield}</div>
-              </div>
-            )}
-            {s.toxicology.estimatedHumanLethalDose && (
-              <div className="rounded-md border p-2.5" style={{ borderColor: 'var(--line)', background: 'var(--surface)' }}>
-                <div className="font-semibold mb-0.5" style={{ color: 'var(--mute)' }}>Est. Human Lethal Dose</div>
-                <div>{s.toxicology.estimatedHumanLethalDose}</div>
-              </div>
-            )}
-            {s.toxicology.untreatedMortality && (
-              <div className="rounded-md border p-2.5" style={{ borderColor: 'var(--line)', background: 'var(--surface)' }}>
-                <div className="font-semibold mb-0.5" style={{ color: 'var(--mute)' }}>Untreated Mortality</div>
-                <div>{s.toxicology.untreatedMortality}</div>
-              </div>
-            )}
-          </div>
-          {s.toxicology.ld50.length > 0 && (
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs border-collapse">
-                <thead>
-                  <tr style={{ borderBottom: '1px solid var(--line)', color: 'var(--mute)' }}>
-                    <th className="text-left py-1.5 pr-3 font-semibold">Reported LD50</th>
-                    <th className="text-left py-1.5 pr-3 font-semibold">Route</th>
-                    <th className="text-left py-1.5 pr-3 font-semibold">Model / Note</th>
-                    <th className="text-left py-1.5 font-semibold">Source</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {s.toxicology.ld50.map((entry, idx) => (
-                    <tr key={idx} style={{ borderBottom: '1px solid var(--line)' }}>
-                      <td className="py-1.5 pr-3 font-semibold">{entry.value}</td>
-                      <td className="py-1.5 pr-3">{entry.route ?? '—'}</td>
-                      <td className="py-1.5 pr-3">
-                        {[entry.model, entry.note].filter(Boolean).join(' · ') || '—'}
-                      </td>
-                      <td className="py-1.5 whitespace-nowrap">{renderCites(entry.refIds)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+      {/* Toxicology & lethality */}
+      {hasToxicology && s.toxicology && (
+        <section className="atlas-entry" id="sec-tox">
+          {renderEntryTitle('sec-tox-title', 'Toxicology & Lethality Metrics')}
+          {(s.toxicology.venomYield ||
+            s.toxicology.estimatedHumanLethalDose ||
+            s.toxicology.untreatedMortality) && (
+            <div className="atlas-metric-grid">
+              {s.toxicology.venomYield && (
+                <div className="atlas-ledger-cell">
+                  <span className="atlas-ledger-label">Venom yield</span>
+                  <span className="atlas-field-value">{s.toxicology.venomYield}</span>
+                </div>
+              )}
+              {s.toxicology.estimatedHumanLethalDose && (
+                <div className="atlas-ledger-cell">
+                  <span className="atlas-ledger-label">Est. human lethal dose</span>
+                  <span className="atlas-field-value">
+                    {s.toxicology.estimatedHumanLethalDose}
+                  </span>
+                </div>
+              )}
+              {s.toxicology.untreatedMortality && (
+                <div className="atlas-ledger-cell">
+                  <span className="atlas-ledger-label">Untreated mortality</span>
+                  <span className="atlas-field-value">{s.toxicology.untreatedMortality}</span>
+                </div>
+              )}
             </div>
           )}
-          <div className="text-[11px]" style={{ color: 'var(--mute)' }}>
-            LD50 and lethal dose figures vary widely across populations, venom preparation methods, routes, and assay models; treat as comparative reference ranges only.
-          </div>
+          {s.toxicology.ld50.length > 0 && (
+            <div className="atlas-table-scroll">
+              <Table density="compact" dividers="rows">
+                <TableHeader>
+                  <TableRow isHeaderRow>
+                    <TableHeaderCell>Reported LD50</TableHeaderCell>
+                    <TableHeaderCell>Route</TableHeaderCell>
+                    <TableHeaderCell>Model / Note</TableHeaderCell>
+                    <TableHeaderCell>Source</TableHeaderCell>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {s.toxicology.ld50.map((entry, idx) => (
+                    <TableRow key={idx}>
+                      <TableCell className="atlas-cell-strong">{entry.value}</TableCell>
+                      <TableCell>{entry.route ?? '—'}</TableCell>
+                      <TableCell>
+                        {[entry.model, entry.note].filter(Boolean).join(' · ') || '—'}
+                      </TableCell>
+                      <TableCell>{renderCites(entry.refIds)}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          )}
+          <p className="atlas-prose atlas-entry-note">
+            LD50 and lethal dose figures vary widely across populations, venom preparation methods,
+            routes, and assay models; treat as comparative reference ranges only.
+          </p>
         </section>
       )}
 
-      {/* Genome (accurate per-claim citations — fixes prototype S3 bug!) */}
+      {/* Genome */}
       {s.genome && (
-        <section id="sec-gen" className="space-y-2">
-          <h3 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--mute)' }}>
-            Genome &amp; Gene Families
-            {s.genome.assemblyStatus && (
-              <span className="ml-2 font-normal normal-case">({s.genome.assemblyStatus}-level)</span>
-            )}
-          </h3>
-          <p className="text-sm m-0">
+        <section className="atlas-entry" id="sec-gen">
+          {renderEntryTitle(
+            'sec-gen-title',
+            'Genome & Gene Families',
+            s.genome.assemblyStatus ? (
+              <span className="atlas-entry-label atlas-entry-note">
+                ({s.genome.assemblyStatus}-level)
+              </span>
+            ) : undefined
+          )}
+          <p className="atlas-prose">
             <HighlightText text={s.genome.text} terms={highlightTerms} />
             {renderCites(s.genome.refIds)}
           </p>
@@ -529,32 +613,31 @@ export function SpeciesProfileView({
 
       {/* Clinical */}
       {s.clinical && (
-        <section id="sec-clin" className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--mute)' }}>
-              Clinical Picture
-            </h3>
-            {s.clinical.onset && (
-              <span className="kb-tag kb-tag-info">Onset: {s.clinical.onset}</span>
-            )}
-            {s.clinical.needsDetail && (
-              <span className="kb-tag kb-tag-warn">Needs expansion</span>
-            )}
-          </div>
-          <p className="text-sm m-0">
+        <section className="atlas-entry" id="sec-clin">
+          {renderEntryTitle(
+            'sec-clin-title',
+            'Clinical Picture',
+            s.clinical.onset || s.clinical.needsDetail ? (
+              <span className="atlas-row">
+                {s.clinical.onset && (
+                  <Badge variant="info" label={`Onset: ${s.clinical.onset}`} />
+                )}
+                {s.clinical.needsDetail && <Badge variant="warning" label="Needs expansion" />}
+              </span>
+            ) : undefined
+          )}
+          <p className="atlas-prose">
             <HighlightText text={s.clinical.summary} terms={highlightTerms} />
             {renderCites(s.clinical.refIds)}
           </p>
           {s.clinical.bedsideFindings && (
-            <div
-              className="rounded-lg border px-3 py-2 text-xs"
-              style={{ borderColor: 'var(--line)', background: 'var(--surface-alt)' }}
-            >
-              <strong>Typical lab / bedside findings:</strong> {s.clinical.bedsideFindings}
-            </div>
+            <p className="atlas-note">
+              <span className="atlas-note-tag">Lab / bedside findings</span>
+              {s.clinical.bedsideFindings}
+            </p>
           )}
           {s.clinical.symptoms.length > 0 && (
-            <ul className="list-disc pl-5 text-sm space-y-1 m-0">
+            <ul className="atlas-prose atlas-bullets">
               {s.clinical.symptoms.map((sym) => (
                 <li key={sym}>{sym}</li>
               ))}
@@ -563,138 +646,116 @@ export function SpeciesProfileView({
         </section>
       )}
 
-      {/* Therapeutics & Drug Discovery */}
-      {(s.therapeutics ?? []).length > 0 && (
-        <section id="sec-rx" className="space-y-2.5">
-          <h3 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--mute)' }}>
-            Venom-Derived Therapeutics &amp; Research Probes
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {s.therapeutics.map((tx) => (
-              <div
-                key={tx.name}
-                className="rounded-lg border p-3.5 space-y-1"
-                style={{ borderColor: 'var(--line)', background: 'var(--surface-alt)' }}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-semibold text-sm">{tx.name}</span>
-                  <span
-                    className={
-                      tx.status === 'approved'
-                        ? 'kb-tag'
-                        : tx.status === 'clinical_trial'
-                        ? 'kb-tag kb-tag-info'
-                        : 'kb-tag kb-tag-plain'
-                    }
-                  >
-                    {tx.status.replace('_', ' ')}
-                  </span>
+      {/* Therapeutics & drug discovery */}
+      {therapeutics.length > 0 && (
+        <section className="atlas-entry" id="sec-rx">
+          {renderEntryTitle(
+            'sec-rx-title',
+            'Venom-Derived Therapeutics & Research Probes'
+          )}
+          <div className="lab-grid-2">
+            {therapeutics.map((tx) => {
+              const status = THERAPEUTIC_STATUS[tx.status] ?? {
+                label: tx.status.replace('_', ' '),
+                tone: 'neutral' as BadgeTone,
+              };
+              return (
+                <div key={tx.name} className="atlas-note">
+                  <div className="atlas-row-between">
+                    <strong>{tx.name}</strong>
+                    <ToneBadge label={status.label} tone={status.tone} />
+                  </div>
+                  <p className="atlas-ref-meta">
+                    Derived from <strong>{tx.sourceToxin}</strong>
+                  </p>
+                  <p className="atlas-therapeutic-text">
+                    {tx.indication}
+                    {renderCites(tx.refIds)}
+                  </p>
                 </div>
-                <div className="text-xs" style={{ color: 'var(--mute)' }}>
-                  Derived from: <strong>{tx.sourceToxin}</strong>
-                </div>
-                <div className="text-xs">
-                  {tx.indication}
-                  {renderCites(tx.refIds)}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       )}
 
       {/* Antivenom */}
-      <section id="sec-av" className="space-y-3">
-        <h3 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--mute)' }}>
-          Antivenom Coverage &amp; Gaps
-        </h3>
+      <section className="atlas-entry" id="sec-av">
+        {renderEntryTitle('sec-av-title', 'Antivenom Coverage & Gaps')}
         {s.antivenom.coveredByIds.length > 0 && (
-          <div className="flex flex-wrap gap-1.5">
+          <div className="atlas-row">
             {s.antivenom.coveredByIds.map((id) => (
-              <Link key={id} to="/antivenoms" className="kb-tag kb-tag-info no-underline">
+              <AppLink key={id} to="/antivenoms" className="atlas-tag-link">
                 {antivenomMap.get(id)?.name ?? id}
-              </Link>
+              </AppLink>
             ))}
           </div>
         )}
-        <ul className="space-y-2 pl-0 list-none m-0">
+        <div className="atlas-stack-tight">
           {s.antivenom.notes.map((n, idx) => (
-            <li
+            <p
               key={idx}
-              className="text-sm rounded-lg border px-3.5 py-2.5"
-              style={{
-                borderColor: n.evidenceType === 'gap' ? 'var(--warn)' : 'var(--line)',
-                background: n.evidenceType === 'gap' ? 'var(--warn-bg)' : 'transparent',
-              }}
+              className="atlas-note"
+              data-tone={n.evidenceType === 'gap' ? 'gap' : undefined}
             >
-              <span className="capitalize text-[10.5px] font-bold uppercase tracking-wide mr-2" style={{ color: n.evidenceType === 'gap' ? 'var(--warn)' : 'var(--mute)' }}>
-                {n.evidenceType.replace('_', ' ')}
-              </span>
+              <span className="atlas-note-tag">{n.evidenceType.replace('_', ' ')}</span>
               <HighlightText text={n.text} terms={highlightTerms} />
               {renderCites(n.refIds)}
-            </li>
+            </p>
           ))}
-        </ul>
+        </div>
       </section>
 
-      {/* External Databases */}
+      {/* External databases */}
       {s.externalLinks.length > 0 && (
-        <section className="space-y-2">
-          <h3 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--mute)' }}>
-            External Databases
-          </h3>
-          <div className="flex flex-wrap gap-2">
+        <section className="atlas-entry">
+          {renderEntryTitle('sec-links-title', 'External Databases')}
+          <div className="atlas-row">
             {s.externalLinks.map((link) => (
-              <a
+              <Button
                 key={link.url}
+                label={link.label}
+                variant="secondary"
+                size="sm"
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="kb-btn text-xs no-underline"
-              >
-                {link.label} <ExternalLink size={12} />
-              </a>
+                endContent={<Icon icon="externalLink" size="sm" />}
+              />
             ))}
           </div>
         </section>
       )}
 
       {/* References */}
-      <section id="sec-refs" className="space-y-2">
-        <h3 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--mute)' }}>
-          Cited References ({s.paperRefs.length})
-        </h3>
-        <ol className="list-none p-0 m-0 divide-y" style={{ borderColor: 'var(--line)' }}>
+      <section className="atlas-entry" id="sec-refs">
+        {renderEntryTitle('sec-refs-title', `Cited References (${s.paperRefs.length})`)}
+        <ol className="atlas-ref-list">
           {s.paperRefs.map(({ label, refId }) => {
             const ref = DATASET.references[refId];
             if (!ref) return null;
-            const badge = getVerificationBadgeMeta(ref.verification.status);
-            const isFlashing = flashRefId === label;
             return (
               <li
                 key={label}
                 id={`ref-${s.id}-${label}`}
-                className="py-3 px-2 rounded-md flex gap-3 transition-colors"
-                style={isFlashing ? { background: 'var(--acc2)' } : undefined}
+                className="atlas-ref"
+                data-flash={flashRefId === label}
               >
-                <span className="font-bold text-xs w-7 shrink-0 pt-0.5" style={{ color: 'var(--acc)' }}>
-                  {label}
-                </span>
-                <div className="text-xs sm:text-sm min-w-0 flex-1 space-y-1">
+                <span className="atlas-ref-label">{label}</span>
+                <div className="atlas-ref-body">
                   <a
                     href={ref.canonicalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium no-underline hover:underline"
-                    style={{ color: 'var(--ink)' }}
+                    className="atlas-ref-citation"
                   >
                     {formatCitation(ref)}
                   </a>
-                  <div className="flex flex-wrap items-center gap-2 text-[11px]" style={{ color: 'var(--mute)' }}>
-                    <span className={badge.className}>{badge.label}</span>
+                  <div className="atlas-ref-meta">
+                    <VerificationMark status={ref.verification.status} />
                     <span>{safeHostname(ref.canonicalUrl)}</span>
                     {ref.type !== 'journal_article' && (
-                      <span className="kb-tag kb-tag-plain capitalize">{ref.type}</span>
+                      <span className="atlas-plain-tag">{ref.type.replace('_', ' ')}</span>
                     )}
                     {ref.verification.lastVerified && (
                       <span>Checked {ref.verification.lastVerified}</span>
@@ -707,41 +768,38 @@ export function SpeciesProfileView({
         </ol>
       </section>
 
-      <div
-        className="rounded-lg p-3 text-xs space-y-1.5"
-        style={{ background: 'var(--warn-bg)', color: 'var(--warn)' }}
-      >
-        <div>
-          Verify details against the original linked papers before citing or relying on them. For research and education only — not medical advice.
-        </div>
-        {(s.sourceAttribution || s.wikipediaUrl) && (
-          <div className="pt-1 border-t" style={{ borderColor: 'rgba(154, 74, 18, 0.25)', color: 'var(--ink)' }}>
+      <div className="atlas-disclaimer">
+        <p>
+          Verify details against the original linked papers before citing or relying on them. For
+          research and education only — not medical advice.
+        </p>
+        {(s.sourceAttribution || s.sourcePdf || s.wikipediaUrl) && (
+          <p className="atlas-disclaimer-attr">
             {s.sourceAttribution && <span>{s.sourceAttribution} </span>}
             {s.sourcePdf && (
               <a
                 href={s.sourcePdf.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline font-medium mr-3"
-                style={{ color: 'var(--acc)' }}
+                className="atlas-link"
               >
                 {s.sourcePdf.label} (PDF)
               </a>
             )}
+            {s.sourcePdf && s.wikipediaUrl && ' · '}
             {s.wikipediaUrl && (
               <a
                 href={s.wikipediaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline font-medium"
-                style={{ color: 'var(--acc)' }}
+                className="atlas-link"
               >
                 Wikipedia article (CC BY-SA 4.0)
               </a>
             )}
-          </div>
+          </p>
         )}
       </div>
-    </div>
+    </article>
   );
 }

@@ -1,7 +1,14 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ExternalLink, Search } from 'lucide-react';
-import { DATASET, formatCitation, getVerificationBadgeMeta, safeHostname } from '@/lib/dataset';
+import { Search } from 'lucide-react';
+import { Button } from '@astryxdesign/core/Button';
+import { Icon } from '@astryxdesign/core/Icon';
+import { Selector } from '@astryxdesign/core/Selector';
+import { TextInput } from '@astryxdesign/core/TextInput';
+import { ToggleButton } from '@astryxdesign/core/ToggleButton';
+import { DATASET, formatCitation, safeHostname } from '@/lib/dataset';
+import { PageIntro } from '@/components/atlas';
+import { AppLink } from '@/components/AppLink';
+import { VerificationMark } from '@/components/badges';
 
 export function SourcesPage() {
   const [q, setQ] = useState('');
@@ -41,96 +48,118 @@ export function SourcesPage() {
     return map;
   }, []);
 
+  const typeOptions = useMemo(() => {
+    const labels: Record<string, string> = {
+      journal_article: 'Journal article',
+      review: 'Review',
+      database: 'Database',
+      encyclopedia: 'Encyclopedia',
+      news: 'News / secondary',
+    };
+    const order = Object.keys(labels);
+    const present = new Set(Object.values(DATASET.references).map((r) => r.type));
+    return Array.from(present)
+      .sort((a, b) => {
+        const ai = order.indexOf(a);
+        const bi = order.indexOf(b);
+        return (ai === -1 ? order.length : ai) - (bi === -1 ? order.length : bi) || a.localeCompare(b);
+      })
+      .map((type) => ({ value: type, label: labels[type] ?? type.replace('_', ' ') }));
+  }, []);
+
   return (
-    <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-bold m-0">Verified Reference Library</h1>
-        <p className="text-sm m-0 mt-1" style={{ color: 'var(--mute)' }}>
-          Centralized deduplicated bibliography audited against PubMed E-utilities, Europe PMC, and Crossref.
-        </p>
-      </div>
+    <div>
+      <PageIntro
+        eyebrow="06 · Sources"
+        title="Verified Reference Library"
+        description="Centralized deduplicated bibliography audited against PubMed E-utilities, Europe PMC, and Crossref."
+      />
 
-      {/* Status chips */}
-      <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => setStatusFilter('')}
-          className={statusFilter === '' ? 'kb-btn kb-btn-primary text-xs' : 'kb-btn text-xs'}
-        >
-          All ({DATASET.stats.referenceCount})
-        </button>
-        {Object.entries(statusCounts).map(([st, cnt]) => (
-          <button
-            key={st}
-            type="button"
-            onClick={() => setStatusFilter(statusFilter === st ? '' : st)}
-            className={statusFilter === st ? 'kb-btn kb-btn-primary text-xs capitalize' : 'kb-btn text-xs capitalize'}
-          >
-            {st.replace('_', ' ')} ({cnt})
-          </button>
-        ))}
-      </div>
+      <section className="atlas-filters" aria-label="Filter references">
+        <div className="atlas-chip-grid" role="group" aria-label="Verification status">
+          <ToggleButton
+            label={`All (${DATASET.stats.referenceCount})`}
+            size="sm"
+            isPressed={statusFilter === ''}
+            onPressedChange={() => setStatusFilter('')}
+          />
+          {Object.entries(statusCounts).map(([st, cnt]) => (
+            <ToggleButton
+              key={st}
+              label={`${st.replace('_', ' ').replace(/^./, (c) => c.toUpperCase())} (${cnt})`}
+              size="sm"
+              isPressed={statusFilter === st}
+              onPressedChange={(pressed) => setStatusFilter(pressed ? st : '')}
+            />
+          ))}
+        </div>
 
-      <div className="kb-card p-3.5 flex flex-wrap gap-3 items-center">
-        <div className="relative flex-1 min-w-[220px]">
-          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: 'var(--mute)' }} />
-          <input
-            type="search"
+        <div className="atlas-search-row">
+          <TextInput
+            label="Filter references"
+            isLabelHidden
             value={q}
-            onChange={(e) => setQ(e.target.value)}
+            onChange={setQ}
             placeholder="Filter by title, author, journal, year, PMID, PMCID, or DOI…"
-            className="kb-input w-full py-2 pl-9 pr-3 text-sm"
+            startIcon={Search}
+            hasClear
+          />
+          <Selector
+            label="Source type"
+            isLabelHidden
+            placeholder="All source types"
+            hasClear
+            value={typeFilter || null}
+            onChange={(value) => setTypeFilter(value ?? '')}
+            options={typeOptions}
           />
         </div>
-        <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className="kb-input text-xs py-2 px-2.5">
-          <option value="">All source types</option>
-          <option value="journal_article">Journal article</option>
-          <option value="review">Review</option>
-          <option value="database">Database</option>
-          <option value="news">News / secondary</option>
-          <option value="encyclopedia">Encyclopedia</option>
-        </select>
-        <span className="text-xs" style={{ color: 'var(--mute)' }}>
+
+        <span className="atlas-eyebrow">
           Showing {rows.length} of {DATASET.stats.referenceCount}
         </span>
-      </div>
+      </section>
 
-      <div className="kb-card divide-y" style={{ borderColor: 'var(--line)' }}>
-        {rows.map(({ ref, citedBy }) => {
-          const badge = getVerificationBadgeMeta(ref.verification.status);
-          return (
-            <div key={ref.id} className="p-4 space-y-1.5">
-              <div className="flex flex-wrap items-start justify-between gap-2">
+      {rows.length === 0 ? (
+        <div className="atlas-empty">
+          No references match the current search or filters. Clear the search field or choose a
+          different verification status.
+        </div>
+      ) : (
+        <div className="atlas-source-list">
+          {rows.map(({ ref, citedBy }) => (
+            <article key={ref.id} className="atlas-source-row">
+              <div className="atlas-row-between">
                 <a
                   href={ref.canonicalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-medium no-underline hover:underline flex-1 min-w-[260px]"
-                  style={{ color: 'var(--ink)' }}
+                  className="atlas-source-title"
                 >
                   {formatCitation(ref)}
                 </a>
-                <a
+                <Button
+                  label="Open"
+                  variant="secondary"
+                  size="sm"
                   href={ref.canonicalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="kb-btn text-xs py-1 px-2 no-underline shrink-0"
-                >
-                  Open <ExternalLink size={11} />
-                </a>
+                  endContent={<Icon icon="externalLink" size="sm" />}
+                />
               </div>
-              <div className="flex flex-wrap items-center gap-2 text-xs" style={{ color: 'var(--mute)' }}>
-                <span className={badge.className}>{badge.label}</span>
-                <span className="kb-tag kb-tag-plain capitalize">{ref.type.replace('_', ' ')}</span>
+              <div className="atlas-source-meta">
+                <VerificationMark status={ref.verification.status} />
+                <span className="atlas-plain-tag atlas-capitalize">
+                  {ref.type.replace('_', ' ')}
+                </span>
                 <span>{safeHostname(ref.canonicalUrl)}</span>
                 {citedBy.length > 0 && (
-                  <span>
+                  <span className="atlas-source-cited">
                     · Cited by:{' '}
                     {citedBy.map((c, i) => (
                       <span key={c.slug}>
-                        <Link to={`/species/${c.slug}`} className="italic no-underline hover:underline">
-                          {c.name}
-                        </Link>
+                        <AppLink to={`/species/${c.slug}`}>{c.name}</AppLink>
                         {i < citedBy.length - 1 ? ', ' : ''}
                       </span>
                     ))}
@@ -138,14 +167,12 @@ export function SourcesPage() {
                 )}
               </div>
               {ref.verification.notes && (
-                <div className="text-[11px]" style={{ color: 'var(--mute)' }}>
-                  Audit note: {ref.verification.notes}
-                </div>
+                <span className="atlas-source-note">Audit note: {ref.verification.notes}</span>
               )}
-            </div>
-          );
-        })}
-      </div>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

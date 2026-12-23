@@ -1,8 +1,17 @@
 import { useMemo, useState } from 'react';
-import { Check, Copy, Download, Terminal } from 'lucide-react';
+import { Download } from 'lucide-react';
+import { Badge } from '@astryxdesign/core/Badge';
+import { Button } from '@astryxdesign/core/Button';
+import { Card } from '@astryxdesign/core/Card';
+import { Code } from '@astryxdesign/core/Code';
+import { Icon } from '@astryxdesign/core/Icon';
+import { Selector } from '@astryxdesign/core/Selector';
+import { TextArea } from '@astryxdesign/core/TextArea';
+import { TextInput } from '@astryxdesign/core/TextInput';
 import { DATASET } from '@/lib/dataset';
 import { SpeciesRecordSchema } from '@/schemas';
 import { triggerDownload } from '@/lib/export';
+import { PageIntro } from '@/components/atlas';
 
 export function ContributePage() {
   const [scientificName, setScientificName] = useState('');
@@ -91,144 +100,178 @@ export function ContributePage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold m-0">Add a New Species (Extensible Studio)</h1>
-        <p className="text-sm m-0 mt-1" style={{ color: 'var(--mute)' }}>
-          Build a schema-validated JSON record for any venomous taxon (snakes, spiders, scorpions, cone snails, jellyfish, cephalopods, lizards, amphibians, or insects). Drop the file into the suggested repository folder and run <code>npm run validate &amp;&amp; npm run build</code>.
-        </p>
-      </div>
+    <div>
+      <PageIntro
+        eyebrow="07 · Add Species"
+        title="Add a New Species (Extensible Studio)"
+        description={
+          <>
+            Build a schema-validated JSON record for any venomous taxon (snakes, spiders, scorpions,
+            cone snails, jellyfish, cephalopods, lizards, amphibians, or insects). Drop the file
+            into the suggested repository folder and run{' '}
+            <Code size="inherit" style={{ whiteSpace: 'nowrap' }}>{'npm run validate && npm run build'}</Code>
+            .
+          </>
+        }
+      />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-        {/* Form */}
-        <form className="kb-card p-5 space-y-3.5" onSubmit={(e) => e.preventDefault()}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label className="block text-xs font-semibold">
-              Scientific name
-              <input value={scientificName} onChange={(e) => setScientificName(e.target.value)} placeholder="e.g. Atrax robustus" className="kb-input w-full mt-1 px-3 py-2 text-sm font-normal" />
-            </label>
-            <label className="block text-xs font-semibold">
-              Common name
-              <input value={commonName} onChange={(e) => setCommonName(e.target.value)} placeholder="e.g. Sydney funnel-web spider" className="kb-input w-full mt-1 px-3 py-2 text-sm font-normal" />
-            </label>
+      <div className="atlas-studio">
+        {/* Record builder */}
+        <form className="atlas-stack" onSubmit={(e) => e.preventDefault()}>
+          <div className="atlas-field-grid">
+            <TextInput
+              label="Scientific name"
+              value={scientificName}
+              onChange={setScientificName}
+              placeholder="e.g. Atrax robustus"
+            />
+            <TextInput
+              label="Common name"
+              value={commonName}
+              onChange={setCommonName}
+              placeholder="e.g. Sydney funnel-web spider"
+            />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label className="block text-xs font-semibold">
-              Venom taxon group
-              <select value={venomGroup} onChange={(e) => setVenomGroup(e.target.value)} className="kb-input w-full mt-1 px-3 py-2 text-sm font-normal">
-                {DATASET.venomGroups.map((g) => (
-                  <option key={g.id} value={g.id}>{g.label}</option>
-                ))}
-              </select>
-            </label>
-            <label className="block text-xs font-semibold">
-              Taxonomic family
-              <input value={family} onChange={(e) => setFamily(e.target.value)} placeholder="e.g. Atracidae" className="kb-input w-full mt-1 px-3 py-2 text-sm font-normal" />
-            </label>
+          <div className="atlas-field-grid">
+            <Selector
+              label="Venom taxon group"
+              value={venomGroup}
+              onChange={setVenomGroup}
+              options={DATASET.venomGroups.map((g) => ({ value: g.id, label: g.label }))}
+            />
+            <TextInput
+              label="Taxonomic family"
+              value={family}
+              onChange={setFamily}
+              placeholder="e.g. Atracidae"
+            />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label className="block text-xs font-semibold">
-              Regions (comma-separated)
-              <input value={regions} onChange={(e) => setRegions(e.target.value)} placeholder="e.g. Australia" className="kb-input w-full mt-1 px-3 py-2 text-sm font-normal" />
-            </label>
-            <label className="block text-xs font-semibold">
-              Antivenom status
-              <select value={avStatus} onChange={(e) => setAvStatus(e.target.value as typeof avStatus)} className="kb-input w-full mt-1 px-3 py-2 text-sm font-normal">
-                <option value="yes">Effective AV available</option>
-                <option value="partial">Partial / regional gaps</option>
-                <option value="no">No effective AV</option>
-                <option value="unknown">Unknown / not documented</option>
-              </select>
-            </label>
+          <div className="atlas-field-grid">
+            <TextInput
+              label="Regions (comma-separated)"
+              value={regions}
+              onChange={setRegions}
+              placeholder="e.g. Australia"
+            />
+            <Selector
+              label="Antivenom status"
+              value={avStatus}
+              onChange={(value) => setAvStatus(value as typeof avStatus)}
+              options={[
+                { value: 'yes', label: 'Effective AV available' },
+                { value: 'partial', label: 'Partial / regional gaps' },
+                { value: 'no', label: 'No effective AV' },
+                { value: 'unknown', label: 'Unknown / not documented' },
+              ]}
+            />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label className="block text-xs font-semibold">
-              Venom types (IDs, comma-separated)
-              <input value={venomTypes} onChange={(e) => setVenomTypes(e.target.value)} placeholder="neurotoxic, cytotoxic" className="kb-input w-full mt-1 px-3 py-2 text-sm font-normal" />
-            </label>
-            <label className="block text-xs font-semibold">
-              Toxin families (IDs, comma-separated)
-              <input value={toxins} onChange={(e) => setToxins(e.target.value)} placeholder="ICK, PLA2, Conotoxin" className="kb-input w-full mt-1 px-3 py-2 text-sm font-normal" />
-            </label>
+          <div className="atlas-field-grid">
+            <TextInput
+              label="Venom types (IDs, comma-separated)"
+              value={venomTypes}
+              onChange={setVenomTypes}
+              placeholder="neurotoxic, cytotoxic"
+            />
+            <TextInput
+              label="Toxin families (IDs, comma-separated)"
+              value={toxins}
+              onChange={setToxins}
+              placeholder="ICK, PLA2, Conotoxin"
+            />
           </div>
 
-          <label className="block text-xs font-semibold">
-            Summary
-            <textarea value={summary} onChange={(e) => setSummary(e.target.value)} rows={2} placeholder="Medical importance and dominant venom effects..." className="kb-input w-full mt-1 px-3 py-2 text-sm font-normal" />
-          </label>
+          <TextArea
+            label="Summary"
+            value={summary}
+            onChange={setSummary}
+            rows={2}
+            placeholder="Medical importance and dominant venom effects..."
+          />
 
-          <label className="block text-xs font-semibold">
-            Distribution
-            <textarea value={distribution} onChange={(e) => setDistribution(e.target.value)} rows={2} placeholder="Geographic range and studied populations..." className="kb-input w-full mt-1 px-3 py-2 text-sm font-normal" />
-          </label>
+          <TextArea
+            label="Distribution"
+            value={distribution}
+            onChange={setDistribution}
+            rows={2}
+            placeholder="Geographic range and studied populations..."
+          />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label className="block text-xs font-semibold">
-              Composition population
-              <input value={compPop} onChange={(e) => setCompPop(e.target.value)} placeholder="e.g. Eastern Australia" className="kb-input w-full mt-1 px-3 py-2 text-sm font-normal" />
-            </label>
-            <label className="block text-xs font-semibold">
-              Reference ID (in references.json)
-              <input value={refId} onChange={(e) => setRefId(e.target.value)} placeholder="e.g. pmid_12345678" className="kb-input w-full mt-1 px-3 py-2 text-sm font-normal" />
-            </label>
+          <div className="atlas-field-grid">
+            <TextInput
+              label="Composition population"
+              value={compPop}
+              onChange={setCompPop}
+              placeholder="e.g. Eastern Australia"
+            />
+            <TextInput
+              label="Reference ID (in references.json)"
+              value={refId}
+              onChange={setRefId}
+              placeholder="e.g. pmid_12345678"
+            />
           </div>
 
-          <label className="block text-xs font-semibold">
-            Composition finding
-            <textarea value={compFinding} onChange={(e) => setCompFinding(e.target.value)} rows={2} placeholder="Key proteomic/transcriptomic finding..." className="kb-input w-full mt-1 px-3 py-2 text-sm font-normal" />
-          </label>
+          <TextArea
+            label="Composition finding"
+            value={compFinding}
+            onChange={setCompFinding}
+            rows={2}
+            placeholder="Key proteomic/transcriptomic finding..."
+          />
         </form>
 
-        {/* Live Output */}
-        <div className="space-y-4">
-          <div className="kb-card p-5 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-xs font-mono" style={{ color: 'var(--mute)' }}>
-                Target path: <strong style={{ color: 'var(--ink)' }}>{generated.filePath}</strong>
+        {/* Live output */}
+        <div className="atlas-studio-column">
+          <Card padding={4}>
+            <div className="atlas-stack">
+              <div className="atlas-output-head">
+                <span className="atlas-output-path">
+                  Target path: <strong>{generated.filePath}</strong>
+                </span>
+                <Badge
+                  variant={generated.validation.success ? 'green' : 'error'}
+                  label={generated.validation.success ? '✓ Zod Schema Valid' : '✗ Schema Error'}
+                />
               </div>
-              <span className={generated.validation.success ? 'kb-tag' : 'kb-tag kb-tag-danger'}>
-                {generated.validation.success ? '✓ Zod Schema Valid' : '✗ Schema Error'}
-              </span>
-            </div>
 
-            <div className="flex gap-2">
-              <button type="button" onClick={handleCopy} className="kb-btn kb-btn-primary text-xs">
-                {copied ? <Check size={13} /> : <Copy size={13} />}
-                {copied ? 'Copied JSON' : 'Copy JSON'}
-              </button>
-              <button
-                type="button"
-                onClick={() => triggerDownload(`${generated.slug}.json`, generated.json, 'application/json')}
-                className="kb-btn text-xs"
-              >
-                <Download size={13} /> Download .json
-              </button>
-            </div>
+              <div className="atlas-output-actions">
+                <Button
+                  label={copied ? 'Copied JSON' : 'Copy JSON'}
+                  variant="primary"
+                  size="sm"
+                  onClick={handleCopy}
+                  icon={<Icon icon={copied ? 'check' : 'copy'} size="sm" />}
+                />
+                <Button
+                  label="Download .json"
+                  variant="secondary"
+                  size="sm"
+                  icon={<Icon icon={Download} size="sm" />}
+                  onClick={() =>
+                    triggerDownload(`${generated.slug}.json`, generated.json, 'application/json')
+                  }
+                />
+              </div>
 
-            <pre
-              className="text-xs p-3.5 rounded-lg overflow-x-auto max-h-96 m-0 border"
-              style={{ background: 'var(--surface-alt)', borderColor: 'var(--line)' }}
-            >
-              {generated.json}
-            </pre>
-          </div>
-
-          <div className="kb-card p-4 space-y-2 text-xs">
-            <div className="font-bold flex items-center gap-1.5">
-              <Terminal size={14} style={{ color: 'var(--acc)' }} />
-              CLI Workflow for Adding Species
+              <pre className="atlas-pre atlas-pre-tall">{generated.json}</pre>
             </div>
-            <pre
-              className="p-3 rounded-lg overflow-x-auto m-0 border"
-              style={{ background: 'var(--surface-alt)', borderColor: 'var(--line)' }}
-            >{`npm run add:species   # Interactive JSON scaffold
+          </Card>
+
+          <Card padding={4}>
+            <div className="atlas-stack">
+              <div className="atlas-cli-title">
+                <Icon icon="wrench" size="sm" color="accent" />
+                CLI Workflow for Adding Species
+              </div>
+              <pre className="atlas-pre">{`npm run add:species   # Interactive JSON scaffold
 npm run verify:refs   # Verify new refs via PubMed/Europe PMC/Crossref
 npm run validate      # Zod + foreign-key + completeness check
 npm run build         # Rebuild dataset index & production app`}</pre>
-          </div>
+            </div>
+          </Card>
         </div>
       </div>
     </div>

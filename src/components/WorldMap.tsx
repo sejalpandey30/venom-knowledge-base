@@ -13,6 +13,13 @@ interface WorldMapProps {
   onSelectRegion?: (label: string) => void;
 }
 
+const DENSITY_LEGEND = [
+  { label: '1', color: 'var(--atlas-density-1)' },
+  { label: '2', color: 'var(--atlas-density-2)' },
+  { label: '3–4', color: 'var(--atlas-density-3)' },
+  { label: '5+', color: 'var(--atlas-density-4)' },
+];
+
 export function WorldMap({
   species,
   regions,
@@ -21,7 +28,7 @@ export function WorldMap({
   onSelectRegion,
 }: WorldMapProps) {
   const width = 860;
-  const height = compact ? 320 : 410;
+  const height = compact ? 320 : 400;
 
   const { countries, pathGen, countsByIso, regionMarkers } = useMemo(() => {
     const topo = worldData as unknown as Topology<{ countries: GeometryCollection }>;
@@ -32,15 +39,14 @@ export function WorldMap({
 
     const regionMap = new Map(regions.map((r) => [r.label.toLowerCase(), r]));
     const activeSpecies = highlightRegionLabels
-      ? species.filter((s) =>
-          s.regions.some((r) => highlightRegionLabels.includes(r))
-        )
+      ? species.filter((s) => s.regions.some((r) => highlightRegionLabels.includes(r)))
       : species;
 
     const isoCounts = new Map<string, number>();
     const markerCounts = new Map<string, { region: Region; count: number; names: string[] }>();
 
-    const relevantRegions = highlightRegionLabels ?? Array.from(new Set(activeSpecies.flatMap((s) => s.regions)));
+    const relevantRegions =
+      highlightRegionLabels ?? Array.from(new Set(activeSpecies.flatMap((s) => s.regions)));
 
     for (const label of relevantRegions) {
       const reg = regionMap.get(label.toLowerCase());
@@ -83,23 +89,21 @@ export function WorldMap({
   const getFill = (iso: string | number | undefined) => {
     const key = String(iso ?? '').padStart(3, '0');
     const count = countsByIso.get(key) ?? 0;
-    if (count === 0) return 'var(--surface-alt)';
-    if (highlightRegionLabels) return 'var(--acc)';
-    if (count >= 5) return '#0b5744';
-    if (count >= 3) return '#0f6e56';
-    if (count >= 2) return '#3ea081';
-    return '#88ceb7';
+    if (count === 0) return 'var(--color-background-muted)';
+    if (highlightRegionLabels) return 'var(--color-accent)';
+    if (count >= 5) return 'var(--atlas-density-4)';
+    if (count >= 3) return 'var(--atlas-density-3)';
+    if (count >= 2) return 'var(--atlas-density-2)';
+    return 'var(--atlas-density-1)';
   };
 
   return (
-    <div className="w-full overflow-hidden">
+    <div className="atlas-map">
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="w-full h-auto block"
         role="img"
         aria-label="Global distribution map of documented venomous species"
       >
-        <rect width={width} height={height} fill="transparent" />
         <g>
           {countries.map((f, idx) => {
             const iso = String(f.id ?? idx);
@@ -110,12 +114,14 @@ export function WorldMap({
                 key={iso}
                 d={d}
                 fill={getFill(f.id)}
-                stroke="var(--line)"
-                strokeWidth={0.5}
-                className="transition-colors duration-150"
+                stroke="var(--color-background-surface)"
+                strokeWidth={0.6}
+                strokeLinejoin="round"
               >
                 {count > 0 && (
-                  <title>{`${(f.properties as { name?: string })?.name ?? 'Region'}: ${highlightRegionLabels ? 'present' : `${count} documented species`}`}</title>
+                  <title>{`${(f.properties as { name?: string })?.name ?? 'Region'}: ${
+                    highlightRegionLabels ? 'present' : `${count} documented species`
+                  }`}</title>
                 )}
               </path>
             );
@@ -123,36 +129,57 @@ export function WorldMap({
         </g>
         {!highlightRegionLabels && (
           <g>
-            {regionMarkers.map((m) => (
-              <g
-                key={m.region.id}
-                transform={`translate(${m.x}, ${m.y})`}
-                className={onSelectRegion ? 'cursor-pointer' : undefined}
-                onClick={() => onSelectRegion?.(m.region.label)}
-              >
-                <circle
-                  r={Math.min(13, 4.5 + m.count * 1.1)}
-                  fill="var(--acc)"
-                  fillOpacity={0.28}
-                  stroke="var(--surface)"
-                  strokeWidth={1}
-                />
-                <circle r={3} fill="var(--acc)" />
-                <title>{`${m.region.label}: ${m.count} species (${m.names.slice(0, 4).join(', ')}${m.names.length > 4 ? '…' : ''})`}</title>
-              </g>
-            ))}
+            {regionMarkers.map((m) => {
+              const label = `${m.region.label}: ${m.count} species (${m.names
+                .slice(0, 4)
+                .join(', ')}${m.names.length > 4 ? '…' : ''})`;
+              return (
+                <g
+                  key={m.region.id}
+                  transform={`translate(${m.x}, ${m.y})`}
+                  className={onSelectRegion ? 'atlas-map-marker' : undefined}
+                  role={onSelectRegion ? 'button' : undefined}
+                  tabIndex={onSelectRegion ? 0 : undefined}
+                  aria-label={
+                    onSelectRegion
+                      ? `Filter Explorer by ${m.region.label}, ${m.count} species`
+                      : undefined
+                  }
+                  onClick={() => onSelectRegion?.(m.region.label)}
+                  onKeyDown={(event) => {
+                    if (!onSelectRegion) return;
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      onSelectRegion(m.region.label);
+                    }
+                  }}
+                >
+                  <circle
+                    r={Math.min(13, 4.5 + m.count * 1.1)}
+                    fill="var(--color-accent)"
+                    fillOpacity={0.22}
+                    stroke="var(--color-background-surface)"
+                    strokeWidth={1}
+                  />
+                  <circle r={3} fill="var(--color-accent)" />
+                  <title>{label}</title>
+                </g>
+              );
+            })}
           </g>
         )}
       </svg>
       {!highlightRegionLabels && (
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs mt-2" style={{ color: 'var(--mute)' }}>
+        <div className="atlas-map-foot">
           <span>Click any marker to filter the Explorer by that region.</span>
-          <div className="flex items-center gap-2">
+          <div className="atlas-map-legend" aria-label="Species density legend">
             <span>Species density:</span>
-            <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm inline-block" style={{ background: '#88ceb7' }} />1</span>
-            <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm inline-block" style={{ background: '#3ea081' }} />2</span>
-            <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm inline-block" style={{ background: '#0f6e56' }} />3–4</span>
-            <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-sm inline-block" style={{ background: '#0b5744' }} />5+</span>
+            {DENSITY_LEGEND.map((item) => (
+              <span key={item.label} className="atlas-map-legend-item">
+                <span className="atlas-map-swatch" style={{ background: item.color }} />
+                {item.label}
+              </span>
+            ))}
           </div>
         </div>
       )}

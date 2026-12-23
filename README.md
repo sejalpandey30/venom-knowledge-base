@@ -4,13 +4,13 @@ An extensible, reference-tracked multi-taxon dashboard showcasing medically impo
 
 ## Highlights
 
-- **60 medically important venomous species** across 10 taxonomic groups in a modular, Zod-validated JSON repository.
+- **60 medically important venomous species** across 10 taxonomic groups in a modular, Zod-validated JSON repository (snakes, spiders, scorpions, cone snails, jellyfish, cephalopods, venomous lizards, amphibians, hymenoptera, and venomous fish).
 - **211 deduplicated references** (**189 verified**, **22 secondary**) audited for source provenance and link status. See [docs/reference-audit.md](docs/reference-audit.md).
 - **Multi-taxon & multi-venom ready**: Folder layout, schemas, and toxin families support `snakes`, `spiders`, `scorpions`, `cone-snails`, `jellyfish`, `cephalopods`, `lizards`, `amphibians`, `hymenoptera`, and `fish`.
-- **Full dashboard suite**:
-  - **Overview**: KPIs, interactive `d3-geo` world map, toxin-family & antivenom charts, venom syndrome bars, curation priority queue, and taxa roadmap.
+- **Full dashboard suite** (redesigned as a lab-console interface on the Astryx design system):
+  - **Overview**: collection ledger, interactive `d3-geo` world map, toxin-family & antivenom charts, venom syndrome bars, therapeutics spotlight, UniProt venom-protein chart, curation priority queue, and clickable taxa roadmap.
   - **Explorer**: Fast weighted search with synonym expansion, safe text highlighting, multi-facet filters (group, family, region, venom type, antivenom status, toxin chips), keyboard shortcuts (`/`, `Esc`), and deep-linked profiles.
-  - **Species Detail**: Distribution map, composition table + quantified charts, accurate per-claim citations (fixing the prototype's hardcoded genome `S3` bug), external DB links, and **Markdown / BibTeX** export.
+  - **Species Detail**: Distribution map, natural-history field guide, composition table + quantified charts, toxicology & lethality metrics, clinical picture, venom-derived therapeutics, accurate per-claim citations (fixing the prototype's hardcoded genome `S3` bug), external DB links, and **Markdown / JSON / BibTeX** export.
   - **Compare**: Side-by-side matrix for 2–4 species.
   - **Toxins & Venom Types**: Mechanistic encyclopedia linked to expressing species.
   - **Antivenoms**: Product catalog + regional neutralization gap alerts.
@@ -59,9 +59,23 @@ docs/
   reference-audit.md       # Full citation audit report
   completeness-report.md   # Auto-generated species coverage matrix
   data-schema.md           # Contributor expansion guide
-src/                       # React 19 + TypeScript + Tailwind CSS v4 app
+src/                       # React 19 + TypeScript + Astryx design system app
+  theme.ts                 # Custom Astryx theme (built to theme.css + venom-atlas.js)
+  styles/index.css         # Product layout styles on Astryx tokens
 tests/                     # Vitest tests
 ```
+
+## Design System & Theme
+
+The interface is built on the [Astryx](https://github.com/facebook/astryx) design system (`@astryxdesign/core@0.7.0`) with a custom "Venom Lab Console" theme in `src/theme.ts`: an obsidian dark mode with acid-lime data accents and a clean daylight-lab light mode, Space Grotesk for headings, Inter for UI copy, and JetBrains Mono for identifiers, labels, and citations. The shell is a sticky console sidebar on desktop with a compact top bar and pill nav on mobile; content sits in rounded bento panels, and the overview opens with a fluorescent specimen scan generated for the theme.
+
+The theme is compiled ahead of time. After editing `src/theme.ts`, rebuild the committed artifacts:
+
+```bash
+npx --yes --legacy-peer-deps @astryxdesign/cli@0.7.0 theme build src/theme.ts --out src/theme.css
+```
+
+This regenerates `src/theme.css`, `src/venom-atlas.js`, and their declarations. Fonts are loaded in `index.html`.
 
 ## Medical Disclaimer
 

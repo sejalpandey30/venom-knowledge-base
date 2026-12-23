@@ -1,6 +1,18 @@
-import { Link } from 'react-router-dom';
-import { ShieldAlert, ShieldCheck } from 'lucide-react';
+import { Badge } from '@astryxdesign/core/Badge';
+import { Icon } from '@astryxdesign/core/Icon';
+import { Text } from '@astryxdesign/core/Text';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableHeaderCell,
+  TableRow,
+} from '@astryxdesign/core/Table';
 import { DATASET } from '@/lib/dataset';
+import { PageIntro, SectionHeading } from '@/components/atlas';
+import { AppLink } from '@/components/AppLink';
+import { AntivenomBadge } from '@/components/badges';
 
 export function AntivenomsPage() {
   const { antivenoms, species } = DATASET;
@@ -8,97 +20,107 @@ export function AntivenomsPage() {
   const gapSpecies = species.filter((s) => s.antivenom.hasEffectiveAntivenom !== 'yes');
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold m-0">Antivenoms &amp; Neutralization Gaps</h1>
-        <p className="text-sm m-0 mt-1" style={{ color: 'var(--mute)' }}>
-          Catalogue of {antivenoms.length} antivenom products referenced across our literature set, alongside species with documented regional efficacy gaps.
-        </p>
-      </div>
+    <div>
+      <PageIntro
+        eyebrow="05 · Antivenoms"
+        title="Antivenoms & Neutralization Gaps"
+        description={`Catalogue of ${antivenoms.length} antivenom products referenced across our literature set, alongside species with documented regional efficacy gaps.`}
+      />
 
-      {/* Gap Highlight */}
-      <section className="kb-card p-5 space-y-3" style={{ borderColor: 'var(--warn)' }}>
-        <div className="flex items-center gap-2 font-bold text-sm" style={{ color: 'var(--warn)' }}>
-          <ShieldAlert size={17} />
-          Species with No Effective or Partial/Region-Limited Antivenom ({gapSpecies.length})
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
-          {gapSpecies.map((s) => (
-            <Link
-              key={s.id}
-              to={`/species/${s.slug}`}
-              className="rounded-lg border p-3 no-underline hover:opacity-90 transition-opacity"
-              style={{
-                borderColor: s.antivenom.hasEffectiveAntivenom === 'no' ? 'var(--danger)' : 'var(--line)',
-                background: s.antivenom.hasEffectiveAntivenom === 'no' ? 'var(--danger-bg)' : 'var(--surface-alt)',
-                color: 'var(--ink)',
-              }}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold text-sm italic">{s.scientificName}</span>
-                <span className={s.antivenom.hasEffectiveAntivenom === 'no' ? 'kb-tag kb-tag-danger' : 'kb-tag kb-tag-warn'}>
-                  {s.antivenom.hasEffectiveAntivenom === 'no' ? 'None' : 'Partial'}
+      <div className="atlas-sections">
+        <section className="atlas-section">
+          <SectionHeading
+            index="01"
+            title={`Species with No Effective or Partial/Region-Limited Antivenom (${gapSpecies.length})`}
+          />
+          <div className="atlas-gap-grid">
+            {gapSpecies.map((s) => (
+              <AppLink
+                key={s.id}
+                to={`/species/${s.slug}`}
+                className="atlas-gap-card"
+                data-status={s.antivenom.hasEffectiveAntivenom}
+              >
+                <span className="atlas-row-between">
+                  <span className="atlas-gap-name">{s.scientificName}</span>
+                  <AntivenomBadge status={s.antivenom.hasEffectiveAntivenom} isShort />
                 </span>
-              </div>
-              <div className="text-xs mt-0.5" style={{ color: 'var(--mute)' }}>
-                {s.commonNames[0]} · {s.regions.join(', ')}
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Antivenom Table */}
-      <section className="kb-card overflow-x-auto">
-        <table className="w-full text-sm border-collapse min-w-[780px]">
-          <thead>
-            <tr style={{ borderBottom: '2px solid var(--line)', color: 'var(--mute)' }}>
-              <th className="text-left p-4 text-xs uppercase tracking-wide">Product &amp; Manufacturer</th>
-              <th className="text-left p-4 text-xs uppercase tracking-wide">Format</th>
-              <th className="text-left p-4 text-xs uppercase tracking-wide">Regions Served</th>
-              <th className="text-left p-4 text-xs uppercase tracking-wide">Immunizing Species (in KB)</th>
-              <th className="text-left p-4 text-xs uppercase tracking-wide">Notes</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y" style={{ borderColor: 'var(--line)' }}>
-            {antivenoms.map((av) => (
-              <tr key={av.id}>
-                <td className="p-4 align-top">
-                  <div className="font-semibold flex items-center gap-1.5">
-                    <ShieldCheck size={14} style={{ color: 'var(--acc)' }} />
-                    {av.name}
-                  </div>
-                  <div className="text-xs mt-0.5" style={{ color: 'var(--mute)' }}>
-                    {av.manufacturer} ({av.country})
-                  </div>
-                </td>
-                <td className="p-4 align-top whitespace-nowrap">
-                  <div className="flex flex-col gap-1 items-start">
-                    <span className="kb-tag capitalize">{av.valence}</span>
-                    <span className="kb-tag kb-tag-plain">{av.antibodyFormat}</span>
-                  </div>
-                </td>
-                <td className="p-4 align-top text-xs">{av.regionsServed.join(', ')}</td>
-                <td className="p-4 align-top text-xs space-y-1">
-                  {av.immunizingSpeciesIds.map((spId) => {
-                    const sp = speciesMap.get(spId);
-                    return sp ? (
-                      <Link key={spId} to={`/species/${sp.slug}`} className="block italic no-underline hover:underline">
-                        {sp.scientificName}
-                      </Link>
-                    ) : (
-                      <span key={spId} className="block">{spId}</span>
-                    );
-                  })}
-                </td>
-                <td className="p-4 align-top text-xs max-w-xs" style={{ color: 'var(--mute)' }}>
-                  {av.notes ?? '—'}
-                </td>
-              </tr>
+                <span className="atlas-gap-meta">
+                  {s.commonNames[0]} · {s.regions.join(', ')}
+                </span>
+              </AppLink>
             ))}
-          </tbody>
-        </table>
-      </section>
+          </div>
+        </section>
+
+        <section className="atlas-section">
+          <SectionHeading index="02" title="Antivenom Products" />
+          <div className="atlas-table-card">
+            <Table density="compact" dividers="rows">
+              <TableHeader>
+                <TableRow isHeaderRow>
+                  <TableHeaderCell>Product &amp; Manufacturer</TableHeaderCell>
+                  <TableHeaderCell>Format</TableHeaderCell>
+                  <TableHeaderCell>Regions Served</TableHeaderCell>
+                  <TableHeaderCell>Immunizing Species (in KB)</TableHeaderCell>
+                  <TableHeaderCell>Notes</TableHeaderCell>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {antivenoms.map((av) => (
+                  <TableRow key={av.id}>
+                    <TableCell>
+                      <span className="atlas-stack-tight">
+                        <span className="atlas-product">
+                          <Icon icon="success" size="sm" color="accent" />
+                          <span className="atlas-cell-strong">{av.name}</span>
+                        </span>
+                        <Text type="supporting" as="span">
+                          {av.manufacturer} ({av.country})
+                        </Text>
+                      </span>
+                    </TableCell>
+                    <TableCell>
+                      <span className="atlas-row">
+                        <Badge variant="neutral" label={av.valence} />
+                        <span className="atlas-plain-tag">{av.antibodyFormat}</span>
+                      </span>
+                    </TableCell>
+                    <TableCell>
+                      <Text type="supporting" as="span">
+                        {av.regionsServed.join(', ')}
+                      </Text>
+                    </TableCell>
+                    <TableCell>
+                      <span className="atlas-stack-tight">
+                        {av.immunizingSpeciesIds.map((spId) => {
+                          const sp = speciesMap.get(spId);
+                          return sp ? (
+                            <AppLink
+                              key={spId}
+                              to={`/species/${sp.slug}`}
+                              className="atlas-latin"
+                            >
+                              {sp.scientificName}
+                            </AppLink>
+                          ) : (
+                            <span key={spId}>{spId}</span>
+                          );
+                        })}
+                      </span>
+                    </TableCell>
+                    <TableCell>
+                      <Text type="supporting" as="span">
+                        {av.notes ?? '—'}
+                      </Text>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

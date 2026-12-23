@@ -1,5 +1,9 @@
-import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { useParams } from 'react-router-dom';
+import { Button } from '@astryxdesign/core/Button';
+import { Code } from '@astryxdesign/core/Code';
+import { Heading } from '@astryxdesign/core/Heading';
+import { Icon } from '@astryxdesign/core/Icon';
+import { Text } from '@astryxdesign/core/Text';
 import { getSpeciesBySlug } from '@/lib/dataset';
 import { SpeciesProfileView } from '@/components/SpeciesProfileView';
 
@@ -9,29 +13,36 @@ export function SpeciesDetailPage() {
 
   if (!species) {
     return (
-      <div className="kb-card p-10 text-center space-y-3">
-        <h1 className="text-xl font-bold m-0">Species not found</h1>
-        <p className="text-sm m-0" style={{ color: 'var(--mute)' }}>
-          No profile matches <code>{slug}</code>.
-        </p>
-        <Link to="/explorer" className="kb-btn kb-btn-primary no-underline">
-          <ArrowLeft size={14} /> Return to Explorer
-        </Link>
+      <div className="atlas-empty atlas-stack">
+        <Heading level={1}>Species not found</Heading>
+        <Text as="p" color="secondary">
+          No profile matches <Code>{slug}</Code>.
+        </Text>
+        <div>
+          <Button
+            label="Return to Explorer"
+            variant="primary"
+            href="#/explorer"
+            icon={<Icon icon="chevronLeft" size="sm" />}
+          />
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <Link to="/explorer" className="kb-btn no-underline">
-          <ArrowLeft size={14} /> Back to Explorer
-        </Link>
-        <span className="text-xs" style={{ color: 'var(--mute)' }}>
-          Last updated: {species.lastUpdated}
-        </span>
+    <div>
+      <div className="atlas-detail-bar">
+        <Button
+          label="Back to Explorer"
+          variant="secondary"
+          size="sm"
+          href="#/explorer"
+          icon={<Icon icon="chevronLeft" size="sm" />}
+        />
+        <span className="atlas-detail-date">Last updated: {species.lastUpdated}</span>
       </div>
-      <SpeciesProfileView species={species} />
+      <SpeciesProfileView species={species} isPageTitle />
     </div>
   );
 }

@@ -35,7 +35,12 @@ describe('OverviewPage render smoke test', () => {
         <OverviewPage />
       </MemoryRouter>
     );
-    expect(screen.getByText(/Venom & Antivenom Knowledge Dashboard/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: /Venom & Antivenom Knowledge Dashboard/i,
+      })
+    ).toBeInTheDocument();
     expect(screen.getByText(/Global Species Distribution/i)).toBeInTheDocument();
     expect(screen.getByText(/Reviewed Venom Proteins/i)).toBeInTheDocument();
   }, 20000);

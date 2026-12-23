@@ -1,14 +1,29 @@
 import { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { Plus, X } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { Plus } from 'lucide-react';
+import { Badge } from '@astryxdesign/core/Badge';
+import { Button } from '@astryxdesign/core/Button';
+import { Icon } from '@astryxdesign/core/Icon';
+import { IconButton } from '@astryxdesign/core/IconButton';
+import { Selector } from '@astryxdesign/core/Selector';
+import { Text } from '@astryxdesign/core/Text';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHeader,
+  TableHeaderCell,
+  TableRow,
+} from '@astryxdesign/core/Table';
 import {
   DATASET,
   getAntivenomMap,
-  getFamilyClass,
   getToxinMap,
-  getVenomTypeClass,
   getVenomTypeMap,
 } from '@/lib/dataset';
+import { PageIntro } from '@/components/atlas';
+import { AppLink } from '@/components/AppLink';
+import { AntivenomBadge, FamilyBadge, VenomTypeBadge } from '@/components/badges';
 
 export function ComparePage() {
   const [params, setParams] = useSearchParams();
@@ -53,184 +68,180 @@ export function ComparePage() {
   }, [compared]);
 
   return (
-    <div className="space-y-6">
-      <section className="kb-card p-5 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h1 className="text-2xl font-bold m-0">Side-by-Side Species Comparison</h1>
-            <p className="text-sm m-0 mt-1" style={{ color: 'var(--mute)' }}>
-              Compare up to 4 venomous species across toxin families, venom types, regions, completeness, and antivenom coverage.
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            <select
-              value={picker}
-              onChange={(e) => setPicker(e.target.value)}
-              className="kb-input text-xs py-1.5 px-2.5"
-              aria-label="Choose species to add"
-              disabled={selectedSlugs.length >= 4}
-            >
-              <option value="">Add species ({selectedSlugs.length}/4)…</option>
-              {DATASET.species
+    <div>
+      <PageIntro
+        eyebrow="03 · Compare"
+        title="Side-by-Side Species Comparison"
+        description="Compare up to 4 venomous species across toxin families, venom types, regions, completeness, and antivenom coverage."
+        actions={
+          <>
+            <Selector
+              label="Choose species to add"
+              isLabelHidden
+              size="sm"
+              placeholder={`Add species (${selectedSlugs.length}/4)…`}
+              hasClear
+              hasSearch
+              searchPlaceholder="Search species…"
+              isDisabled={selectedSlugs.length >= 4}
+              disabledMessage="Remove a species to add another — the comparison holds up to four."
+              value={picker || null}
+              onChange={(value) => setPicker(value ?? '')}
+              options={DATASET.species
                 .filter((s) => !selectedSlugs.includes(s.slug))
-                .map((s) => (
-                  <option key={s.slug} value={s.slug}>
-                    {s.scientificName} ({s.commonNames[0]})
-                  </option>
-                ))}
-            </select>
-            <button
-              type="button"
+                .map((s) => ({
+                  value: s.slug,
+                  label: `${s.scientificName} (${s.commonNames[0]})`,
+                }))}
+            />
+            <Button
+              label="Add"
+              variant="primary"
+              size="sm"
+              icon={<Icon icon={Plus} size="sm" />}
+              isDisabled={!picker || selectedSlugs.length >= 4}
               onClick={addSpecies}
-              disabled={!picker || selectedSlugs.length >= 4}
-              className="kb-btn kb-btn-primary text-xs disabled:opacity-50"
-            >
-              <Plus size={13} /> Add
-            </button>
-          </div>
-        </div>
+            />
+          </>
+        }
+      />
 
-        <div className="flex flex-wrap gap-2">
+      {compared.length > 0 && (
+        <div className="atlas-row atlas-compare-chips">
           {compared.map((s) => (
-            <span
-              key={s.slug}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium"
-              style={{ background: 'var(--acc2)', color: 'var(--acc)' }}
-            >
-              <i>{s.scientificName}</i>
-              <button
-                type="button"
+            <span key={s.slug} className="atlas-selected-chip">
+              <em className="atlas-latin">{s.scientificName}</em>
+              <IconButton
+                label={`Remove ${s.scientificName}`}
+                icon={<Icon icon="close" size="xsm" />}
+                variant="ghost"
+                size="sm"
                 onClick={() => updateSlugs(selectedSlugs.filter((x) => x !== s.slug))}
-                className="border-0 bg-transparent p-0 cursor-pointer inline-flex"
-                style={{ color: 'var(--acc)' }}
-                aria-label={`Remove ${s.scientificName}`}
-              >
-                <X size={13} />
-              </button>
+              />
             </span>
           ))}
         </div>
-      </section>
+      )}
 
       {compared.length === 0 ? (
-        <div className="kb-card p-10 text-center text-sm" style={{ color: 'var(--mute)' }}>
-          Select at least one species above to begin comparing profiles.
+        <div className="atlas-empty">
+          <Text as="p" color="secondary">
+            Select at least one species above to begin comparing profiles.
+          </Text>
         </div>
       ) : (
-        <section className="kb-card overflow-x-auto">
-          <table className="w-full text-sm border-collapse min-w-[680px]">
-            <thead>
-              <tr style={{ borderBottom: '2px solid var(--line)' }}>
-                <th className="text-left p-4 w-44 text-xs uppercase tracking-wide" style={{ color: 'var(--mute)' }}>
-                  Attribute
-                </th>
+        <div className="atlas-table-card atlas-compare-table">
+          <Table density="compact" dividers="rows">
+            <TableHeader>
+              <TableRow isHeaderRow>
+                <TableHeaderCell>Attribute</TableHeaderCell>
                 {compared.map((s) => (
-                  <th key={s.id} className="text-left p-4 align-top">
-                    <Link
-                      to={`/species/${s.slug}`}
-                      className="text-base font-bold italic no-underline hover:underline block"
-                      style={{ color: 'var(--ink)' }}
-                    >
-                      {s.scientificName}
-                    </Link>
-                    <span className="text-xs font-normal" style={{ color: 'var(--mute)' }}>
-                      {s.commonNames[0]}
+                  <TableHeaderCell key={s.id}>
+                    <span className="atlas-stack-tight">
+                      <AppLink
+                        to={`/species/${s.slug}`}
+                        className="atlas-compare-head-name"
+                      >
+                        {s.scientificName}
+                      </AppLink>
+                      <span className="atlas-result-sub">{s.commonNames[0]}</span>
                     </span>
-                  </th>
+                  </TableHeaderCell>
                 ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y" style={{ borderColor: 'var(--line)' }}>
-              <tr>
-                <td className="p-4 text-xs font-semibold" style={{ color: 'var(--mute)' }}>Family &amp; WHO Cat</td>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow>
+                <TableCell className="atlas-cell-strong">Family &amp; WHO Cat</TableCell>
                 {compared.map((s) => (
-                  <td key={s.id} className="p-4">
-                    <div className="flex flex-wrap gap-1">
-                      <span className={getFamilyClass(s.taxonomy.family)}>{s.taxonomy.family}</span>
-                      <span className="kb-tag kb-tag-plain">Cat {s.taxonomy.whoCategory}</span>
-                    </div>
-                  </td>
+                  <TableCell key={s.id}>
+                    <span className="atlas-row">
+                      <FamilyBadge family={s.taxonomy.family} />
+                      <Badge variant="neutral" label={`Cat ${s.taxonomy.whoCategory}`} />
+                    </span>
+                  </TableCell>
                 ))}
-              </tr>
-              <tr>
-                <td className="p-4 text-xs font-semibold" style={{ color: 'var(--mute)' }}>Venom Types</td>
+              </TableRow>
+              <TableRow>
+                <TableCell className="atlas-cell-strong">Venom Types</TableCell>
                 {compared.map((s) => (
-                  <td key={s.id} className="p-4">
-                    <div className="flex flex-wrap gap-1">
+                  <TableCell key={s.id}>
+                    <span className="atlas-row">
                       {s.primaryVenomTypes.map((vt) => (
-                        <span key={vt} className={getVenomTypeClass(venomTypeMap.get(vt)?.colorToken ?? '')}>
-                          {venomTypeMap.get(vt)?.shortLabel ?? vt}
-                        </span>
+                        <VenomTypeBadge
+                          key={vt}
+                          colorToken={venomTypeMap.get(vt)?.colorToken ?? ''}
+                          label={venomTypeMap.get(vt)?.shortLabel ?? vt}
+                        />
                       ))}
-                    </div>
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="p-4 text-xs font-semibold" style={{ color: 'var(--mute)' }}>Regions</td>
-                {compared.map((s) => (
-                  <td key={s.id} className="p-4 text-xs">{s.regions.join(', ')}</td>
-                ))}
-              </tr>
-              <tr>
-                <td className="p-4 text-xs font-semibold" style={{ color: 'var(--mute)' }}>Antivenom Status</td>
-                {compared.map((s) => (
-                  <td key={s.id} className="p-4 text-xs space-y-1">
-                    <span
-                      className={
-                        s.antivenom.hasEffectiveAntivenom === 'yes'
-                          ? 'kb-tag'
-                          : s.antivenom.hasEffectiveAntivenom === 'no'
-                          ? 'kb-tag kb-tag-danger'
-                          : 'kb-tag kb-tag-warn'
-                      }
-                    >
-                      {s.antivenom.hasEffectiveAntivenom === 'yes'
-                        ? 'Effective'
-                        : s.antivenom.hasEffectiveAntivenom === 'no'
-                        ? 'No effective AV'
-                        : 'Partial / gaps'}
                     </span>
-                    <div style={{ color: 'var(--mute)' }}>
-                      {s.antivenom.coveredByIds.length
-                        ? s.antivenom.coveredByIds.map((id) => antivenomMap.get(id)?.name ?? id).join('; ')
-                        : 'None listed'}
-                    </div>
-                  </td>
+                  </TableCell>
                 ))}
-              </tr>
-              <tr>
-                <td className="p-4 text-xs font-semibold" style={{ color: 'var(--mute)' }}>Completeness / Refs</td>
+              </TableRow>
+              <TableRow>
+                <TableCell className="atlas-cell-strong">Regions</TableCell>
                 {compared.map((s) => (
-                  <td key={s.id} className="p-4 text-xs">
-                    <strong>{s.completeness.score}%</strong> · {s.verifiedRefCount}/{s.totalRefCount} verified
-                  </td>
+                  <TableCell key={s.id}>
+                    <Text type="supporting" as="span">
+                      {s.regions.join(', ')}
+                    </Text>
+                  </TableCell>
                 ))}
-              </tr>
-              <tr>
-                <td className="p-4 text-xs font-semibold" style={{ color: 'var(--mute)' }}>Genome</td>
+              </TableRow>
+              <TableRow>
+                <TableCell className="atlas-cell-strong">Antivenom Status</TableCell>
                 {compared.map((s) => (
-                  <td key={s.id} className="p-4 text-xs">
-                    {s.genome ? `${s.genome.assemblyStatus ?? 'Available'}` : 'Not yet documented'}
-                  </td>
+                  <TableCell key={s.id}>
+                    <span className="atlas-stack-tight">
+                      <AntivenomBadge status={s.antivenom.hasEffectiveAntivenom} />
+                      <Text type="supporting" as="span">
+                        {s.antivenom.coveredByIds.length
+                          ? s.antivenom.coveredByIds
+                              .map((id) => antivenomMap.get(id)?.name ?? id)
+                              .join('; ')
+                          : 'None listed'}
+                      </Text>
+                    </span>
+                  </TableCell>
                 ))}
-              </tr>
+              </TableRow>
+              <TableRow>
+                <TableCell className="atlas-cell-strong">Completeness / Refs</TableCell>
+                {compared.map((s) => (
+                  <TableCell key={s.id}>
+                    <span className="atlas-mono">
+                      {s.completeness.score}% · {s.verifiedRefCount}/{s.totalRefCount} verified
+                    </span>
+                  </TableCell>
+                ))}
+              </TableRow>
+              <TableRow>
+                <TableCell className="atlas-cell-strong">Genome</TableCell>
+                {compared.map((s) => (
+                  <TableCell key={s.id}>
+                    <Text type="supporting" as="span">
+                      {s.genome ? `${s.genome.assemblyStatus ?? 'Available'}` : 'Not yet documented'}
+                    </Text>
+                  </TableCell>
+                ))}
+              </TableRow>
+
               {/* Toxin presence matrix */}
-              <tr style={{ background: 'var(--surface-alt)' }}>
-                <td colSpan={compared.length + 1} className="px-4 py-2 text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--mute)' }}>
-                  Toxin Family Matrix
-                </td>
-              </tr>
+              <TableRow className="atlas-compare-group">
+                <TableCell colSpan={compared.length + 1}>Toxin Family Matrix</TableCell>
+              </TableRow>
               {allToxins.map((tfId) => {
                 const tf = toxinMap.get(tfId);
                 return (
-                  <tr key={tfId}>
-                    <td className="p-3.5 text-xs font-semibold">
-                      {tf?.shortName ?? tfId}
-                      <span className="block font-normal text-[11px]" style={{ color: 'var(--mute)' }}>
-                        {tf?.name}
+                  <TableRow key={tfId}>
+                    <TableCell>
+                      <span className="atlas-stack-tight">
+                        <span className="atlas-cell-strong">{tf?.shortName ?? tfId}</span>
+                        <Text type="supporting" as="span">
+                          {tf?.name}
+                        </Text>
                       </span>
-                    </td>
+                    </TableCell>
                     {compared.map((s) => {
                       const has = s.toxinFamilyIds.includes(tfId);
                       const quant = s.quantified.find((q) => q.toxinFamilyId === tfId);
@@ -240,23 +251,26 @@ export function ComparePage() {
                           : `${quant.minPct ?? '?'}–${quant.maxPct ?? '?'}%`
                         : null;
                       return (
-                        <td key={s.id} className="p-3.5 text-xs">
+                        <TableCell key={s.id}>
                           {has ? (
-                            <span className="kb-tag">
-                              ✓ Present{qText ? ` (${qText})` : ''}
-                            </span>
+                            <Badge
+                              variant="green"
+                              label={`✓ Present${qText ? ` (${qText})` : ''}`}
+                            />
                           ) : (
-                            <span style={{ color: 'var(--mute)' }}>—</span>
+                            <Text type="supporting" as="span" color="disabled">
+                              —
+                            </Text>
                           )}
-                        </td>
+                        </TableCell>
                       );
                     })}
-                  </tr>
+                  </TableRow>
                 );
               })}
-            </tbody>
-          </table>
-        </section>
+            </TableBody>
+          </Table>
+        </div>
       )}
     </div>
   );
