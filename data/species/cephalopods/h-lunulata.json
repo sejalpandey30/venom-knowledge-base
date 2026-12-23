@@ -1,0 +1,133 @@
+{
+  "id": "h_lunulata",
+  "slug": "h-lunulata",
+  "scientificName": "Hapalochlaena lunulata",
+  "commonNames": [
+    "Greater blue-ringed octopus"
+  ],
+  "venomGroup": "cephalopod",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Mollusca",
+    "class": "Cephalopoda",
+    "order": "Octopoda",
+    "family": "Octopodidae",
+    "genus": "Hapalochlaena",
+    "species": "lunulata",
+    "subspecies": [],
+    "ncbiTaxId": 109464,
+    "whoCategory": "not_applicable"
+  },
+  "regions": [
+    "Indo-Pacific",
+    "Australia",
+    "Japan",
+    "Indonesia"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic"
+  ],
+  "toxinFamilyIds": [
+    "TTX"
+  ],
+  "summary": "A small warning-colored marine octopus whose posterior salivary glands and tissues harbor lethal concentrations of tetrodotoxin (TTX), blocking voltage-gated Na⁺ channels to cause rapid flaccid paralysis with no antivenom.",
+  "distribution": {
+    "text": "Shallow coral reefs, tide pools, and rocky habitats across the western Pacific and Indo-Pacific, from Japan and Indonesia to northern Australia.",
+    "refIds": [
+      "pmid_31035711"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Okinawa, Japan (TTX analogs)",
+      "finding": "LC-MS/MS quantified potent paralytic activity dominated by tetrodotoxin (TTX) with minor analogs (4-epiTTX and 4,9-anhydroTTX), concentrated most strongly in the posterior salivary glands.",
+      "refIds": [
+        "pmid_31035711"
+      ]
+    },
+    {
+      "population": "Anatomical compartmentalization & ontogeny",
+      "finding": "TTX is distributed across posterior salivary glands, mantle, arms, and ink for both predation and defense, and females invest maternal TTX directly into developing eggs.",
+      "refIds": [
+        "pmid_19481562",
+        "pmid_21165679"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Bite is often tiny and painless; victims remain fully conscious while developing rapid ascending/descending flaccid paralysis and apnea. Prolonged artificial ventilation enables full recovery as TTX clears.",
+    "symptoms": [
+      "Tiny, often painless beak bite",
+      "Perioral paresthesia and numbness within minutes",
+      "Slurred speech, dysphagia, and diplopia",
+      "Rapid progressive flaccid paralysis with preserved consciousness",
+      "Respiratory arrest (hypoxia)"
+    ],
+    "onset": "Rapid (5–30 minutes)",
+    "refIds": [
+      "pmid_31035711"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [],
+    "hasEffectiveAntivenom": "no",
+    "notes": [
+      {
+        "text": "No antivenom exists for tetrodotoxin (TTX) envenoming; immediate airway protection and mechanical ventilation are definitive life-saving care.",
+        "refIds": [
+          "pmid_31035711"
+        ],
+        "evidenceType": "gap"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Tetrodotoxin (TTX)",
+    "4-epiTTX & 4,9-anhydroTTX"
+  ],
+  "therapeutics": [
+    {
+      "name": "Tetrodotoxin (TTX)",
+      "sourceToxin": "TTX",
+      "status": "clinical_trial",
+      "indication": "Investigated for refractory neuropathic pain and chemotherapy-induced neuropathy (and widely used Na⁺ channel research tool)",
+      "refIds": [
+        "pmid_31035711"
+      ]
+    }
+  ],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_31035711"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_19481562"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_21165679"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (0 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A109464%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 109464",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=109464"
+    }
+  ],
+  "lastUpdated": "2026-12-21",
+  "uniprotData": {
+    "reviewedVenomProteins": 0,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A109464%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "b_fasciatus",
+  "slug": "b-fasciatus",
+  "scientificName": "Bungarus fasciatus",
+  "commonNames": [
+    "Banded krait"
+  ],
+  "venomGroup": "snake",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Elapidae",
+    "subfamily": "Elapinae",
+    "genus": "Bungarus",
+    "species": "fasciatus",
+    "subspecies": [],
+    "ncbiTaxId": 8613,
+    "whoCategory": "2"
+  },
+  "regions": [
+    "India",
+    "Northeast India",
+    "Bangladesh",
+    "Southeast Asia",
+    "Malaysia",
+    "Vietnam",
+    "Thailand"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "presynaptic_neurotoxic"
+  ],
+  "toxinFamilyIds": [
+    "PLA2",
+    "3FTx",
+    "Kunitz"
+  ],
+  "summary": "A large nocturnal banded krait of eastern/northeastern India and Southeast Asia. Its venom varies geographically across five locales and is dominated by neurotoxic PLA2, 3FTx, and Kunitz-type inhibitors; Indian Big Four antivenom shows poor cross-neutralization.",
+  "distribution": {
+    "text": "Eastern and northeastern India (West Bengal, Odisha, Assam, NE states, Bihar, Jharkhand, Sundarbans), Bangladesh, Myanmar, Thailand, Malaysia, Vietnam, and southern China.",
+    "refIds": [
+      "pmid_32278639",
+      "pmid_25154052"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Five geographical locales (comparative venomics)",
+      "finding": "Venom-decomplexing proteomics across five regions demonstrated notable intraspecific variation in toxin family proportions, lethality, and antivenom neutralization.",
+      "refIds": [
+        "pmid_32278639"
+      ]
+    },
+    {
+      "population": "Malaysia (comparative Bungarus venomics)",
+      "finding": "Dominated by phospholipase A2 (PLA2), three-finger toxins (3FTx), and Kunitz-type serine protease inhibitors, contrasting sharply with B. candidus.",
+      "refIds": [
+        "pmid_25154052"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Typically painless nocturnal bite followed by delayed neuromuscular paralysis and respiratory compromise; clotting remains normal.",
+    "symptoms": [
+      "Minimal local pain or swelling at bite site",
+      "Delayed ptosis, ophthalmoplegia, and bulbar weakness",
+      "Progressive descending respiratory paralysis"
+    ],
+    "bedsideFindings": "Clotting usually normal (20WBCT); monitor respiratory function closely.",
+    "onset": "Delayed (1–12 hours)",
+    "refIds": [
+      "pmid_32278639"
+    ],
+    "needsDetail": false
+  },
+  "fieldGuide": {
+    "authority": "(Schneider, 1801)",
+    "fangType": "Proteroglyph (fixed front fangs)",
+    "medicalTier": "Tier 2 — other medically important (India)",
+    "habitat": "Paddy fields, wetlands, forest edge, villages",
+    "activity": "Nocturnal",
+    "maxLength": "1.5–2.0 m",
+    "lookAlikes": [
+      "Banded sea kraits (Laticauda spp.)",
+      "Other banded snakes"
+    ],
+    "iucnStatus": "LC (verify)"
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "qsmi_neuro_poly"
+    ],
+    "hasEffectiveAntivenom": "partial",
+    "notes": [
+      {
+        "text": "Poor cross-neutralization by Indian Big Four polyvalent antivenom has been reported; supportive airway/ventilatory care is critical where species-specific antivenom is unavailable.",
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "pmid_32278639"
+        ],
+        "evidenceType": "gap"
+      }
+    ]
+  },
+  "notableToxins": [
+    "β-bungarotoxin-like PLA2",
+    "3FTx neurotoxins",
+    "Kunitz-type inhibitors"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_32278639"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_25154052"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (24 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8613%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8613",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8613"
+    }
+  ],
+  "lastUpdated": "2026-12-21",
+  "uniprotData": {
+    "reviewedVenomProteins": 24,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8613%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  }
+}

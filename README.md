@@ -1,12 +1,12 @@
 # Venom Knowledge Base
 
-An extensible, literature-verified multi-taxon dashboard showcasing medically important venomous species, toxin families, venom types, geographic distribution, genomic highlights, and antivenom coverage gaps.
+An extensible, reference-tracked multi-taxon dashboard showcasing medically important venomous species, toxin families, venom types, geographic distribution, genomic highlights, and antivenom coverage gaps.
 
 ## Highlights
 
-- **20 medically important snake species** migrated from the single-file prototype into a modular, Zod-validated JSON repository (10 Elapidae, 10 Viperidae).
-- **73 deduplicated, API-audited references** (**72 verified** via PubMed E-utilities / Europe PMC / Crossref / VenomZone + **1 secondary** government press release, **0 broken**). See [docs/reference-audit.md](docs/reference-audit.md).
-- **Multi-taxon & multi-venom ready**: Folder layout, schemas, and starter toxin families pre-configured for `snakes`, `spiders`, `scorpions`, `cone-snails`, `jellyfish`, `cephalopods`, `lizards`, `amphibians`, and `hymenoptera`.
+- **60 medically important venomous species** across 10 taxonomic groups in a modular, Zod-validated JSON repository.
+- **211 deduplicated references** (**189 verified**, **22 secondary**) audited for source provenance and link status. See [docs/reference-audit.md](docs/reference-audit.md).
+- **Multi-taxon & multi-venom ready**: Folder layout, schemas, and toxin families support `snakes`, `spiders`, `scorpions`, `cone-snails`, `jellyfish`, `cephalopods`, `lizards`, `amphibians`, `hymenoptera`, and `fish`.
 - **Full dashboard suite**:
   - **Overview**: KPIs, interactive `d3-geo` world map, toxin-family & antivenom charts, venom syndrome bars, curation priority queue, and taxa roadmap.
   - **Explorer**: Fast weighted search with synonym expansion, safe text highlighting, multi-facet filters (group, family, region, venom type, antivenom status, toxin chips), keyboard shortcuts (`/`, `Esc`), and deep-linked profiles.
@@ -14,7 +14,7 @@ An extensible, literature-verified multi-taxon dashboard showcasing medically im
   - **Compare**: Side-by-side matrix for 2–4 species.
   - **Toxins & Venom Types**: Mechanistic encyclopedia linked to expressing species.
   - **Antivenoms**: Product catalog + regional neutralization gap alerts.
-  - **Sources**: Searchable verified bibliography with status filters.
+  - **Sources**: Searchable reference library with citation-type and verification-status filters.
   - **Add Species Studio**: Live Zod-validated JSON builder for expanding the dataset.
 
 ## Quick Start

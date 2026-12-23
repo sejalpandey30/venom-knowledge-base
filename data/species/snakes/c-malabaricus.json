@@ -1,0 +1,139 @@
+{
+  "id": "c_malabaricus",
+  "slug": "c-malabaricus",
+  "scientificName": "Craspedocephalus malabaricus",
+  "commonNames": [
+    "Malabar pit viper",
+    "Malabar rock pit viper"
+  ],
+  "venomGroup": "snake",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Viperidae",
+    "subfamily": "Crotalinae",
+    "genus": "Craspedocephalus",
+    "species": "malabaricus",
+    "subspecies": [],
+    "ncbiTaxId": 103943,
+    "whoCategory": "not_listed"
+  },
+  "regions": [
+    "India"
+  ],
+  "primaryVenomTypes": [
+    "hemotoxic",
+    "cytotoxic"
+  ],
+  "toxinFamilyIds": [
+    "SVMP",
+    "PLA2",
+    "SVSP",
+    "CTL"
+  ],
+  "summary": "A color-polymorphic pit viper endemic to India's Western Ghats (formerly Trimeresurus malabaricus). It is not included in Indian polyvalent antivenom and shows limited cross-reactivity with commercial Big Four antivenom.",
+  "distribution": {
+    "text": "Endemic to the Western Ghats of southern India (Karnataka, Kerala, Tamil Nadu, Goa, and Maharashtra), inhabiting evergreen/moist forests, shrubs, and plantations.",
+    "refIds": [
+      "pmid_31982532",
+      "pmc10253985"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Western Ghats (proteomics & cytotoxicity)",
+      "finding": "Venom toxin arsenal is dominated by SVMP, PLA2, SVSP, and C-type lectin-like proteins, with pronounced in vitro cytotoxicity and poor immunological cross-reactivity against Big Four antivenom.",
+      "refIds": [
+        "pmid_31982532"
+      ]
+    },
+    {
+      "population": "Comparative Western Ghats pit vipers",
+      "finding": "Exhibits marked compositional divergence from sympatric Hypnale hypnale and Craspedocephalus gramineus, underscoring neglected regional venom diversity.",
+      "refIds": [
+        "pmc10253985"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Typically causes significant local pain, progressive swelling, and occasional blistering or necrosis; systemic coagulopathy is uncommon and fatal cases are rare.",
+    "symptoms": [
+      "Significant local pain and edema",
+      "Ecchymosis and occasional blistering",
+      "Rare mild systemic coagulopathy"
+    ],
+    "bedsideFindings": "Usually local signs; check clotting if systemic bleeding suspected.",
+    "onset": "Immediate local effects (minutes)",
+    "refIds": [
+      "pmid_31982532",
+      "pmc10253985"
+    ],
+    "needsDetail": false
+  },
+  "fieldGuide": {
+    "authority": "(Jerdon, 1854)",
+    "fangType": "Solenoglyph (hinged front fangs)",
+    "medicalTier": "Tier 2 — other medically important (India)",
+    "habitat": "Evergreen/moist forest, plantations, shrubs",
+    "activity": "Nocturnal",
+    "maxLength": "0.6–0.9 m",
+    "lookAlikes": [
+      "Green vine snake (Ahaetulla nasuta)",
+      "Other Western Ghats pit vipers"
+    ],
+    "iucnStatus": "Verify"
+  },
+  "antivenom": {
+    "coveredByIds": [],
+    "hasEffectiveAntivenom": "no",
+    "notes": [
+      {
+        "text": "Not an immunogen in Indian polyvalent antivenom; preclinical studies document poor cross-reactivity and neutralization of Western Ghats pit viper venoms.",
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "pmid_31982532",
+          "pmc10253985"
+        ],
+        "evidenceType": "gap"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Western Ghats SVMPs & SVSPs",
+    "Cytotoxic PLA2 isoforms"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_31982532"
+    },
+    {
+      "label": "S2",
+      "refId": "pmc10253985"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (89 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A103943%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 103943",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=103943"
+    }
+  ],
+  "lastUpdated": "2026-12-21",
+  "uniprotData": {
+    "reviewedVenomProteins": 89,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A103943%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  }
+}

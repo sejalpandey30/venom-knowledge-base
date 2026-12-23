@@ -88,6 +88,7 @@ export function SourcesPage() {
           <option value="review">Review</option>
           <option value="database">Database</option>
           <option value="news">News / secondary</option>
+          <option value="encyclopedia">Encyclopedia</option>
         </select>
         <span className="text-xs" style={{ color: 'var(--mute)' }}>
           Showing {rows.length} of {DATASET.stats.referenceCount}

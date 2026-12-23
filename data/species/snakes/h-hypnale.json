@@ -2,7 +2,9 @@
   "id": "h_hypnale",
   "slug": "h-hypnale",
   "scientificName": "Hypnale hypnale",
-  "commonNames": ["Hump-nosed pit viper"],
+  "commonNames": [
+    "Hump-nosed pit viper"
+  ],
   "venomGroup": "snake",
   "taxonomy": {
     "kingdom": "Animalia",
@@ -17,32 +19,63 @@
     "ncbiTaxId": 103940,
     "whoCategory": "1"
   },
-  "regions": ["India", "Sri Lanka"],
-  "primaryVenomTypes": ["hemotoxic", "cytotoxic", "nephrotoxic", "procoagulant"],
-  "toxinFamilyIds": ["PLA2", "SVMP", "SVSP", "CTL", "DIS", "CRISP"],
+  "regions": [
+    "India",
+    "Sri Lanka"
+  ],
+  "primaryVenomTypes": [
+    "hemotoxic",
+    "cytotoxic",
+    "nephrotoxic",
+    "procoagulant"
+  ],
+  "toxinFamilyIds": [
+    "PLA2",
+    "SVMP",
+    "SVSP",
+    "CTL",
+    "DIS",
+    "CRISP"
+  ],
   "summary": "Endemic to Sri Lanka and the Western Ghats. Once thought to cause mainly local effects, its bite is now known to cause serious systemic toxicity, and it is the commonest cause of snakebite in Sri Lanka. No effective antivenom exists.",
   "distribution": {
     "text": "Lowlands of Sri Lanka and the Western Ghats of South India (called churrutta in Kerala).",
-    "refIds": ["pmc10253985", "pmc4062887"]
+    "refIds": [
+      "pmc10253985",
+      "pmc4062887"
+    ]
   },
   "composition": [
     {
       "population": "Western Ghats (one snake)",
       "finding": "37 proteins from nine snake venom families, 7 found only by de novo sequencing.",
-      "refIds": ["pmid_29990557"]
+      "refIds": [
+        "pmid_29990557"
+      ]
     },
     {
       "population": "Western Ghats pit vipers",
       "finding": "Marked venom variation between H. hypnale, C. malabaricus and C. gramineus; enzymatic components are a major share.",
-      "refIds": ["pmc10253985"]
+      "refIds": [
+        "pmc10253985"
+      ]
     }
   ],
   "quantified": [],
   "clinical": {
     "summary": "Local envenoming, coagulopathy, thrombotic microangiopathy and acute kidney injury are reported.",
-    "symptoms": ["Local swelling and necrosis", "Coagulopathy", "Thrombotic microangiopathy", "Acute kidney injury"],
-    "refIds": ["pmc4062887", "pmc9037957"],
-    "needsDetail": false
+    "symptoms": [
+      "Local swelling and necrosis",
+      "Coagulopathy",
+      "Thrombotic microangiopathy",
+      "Acute kidney injury"
+    ],
+    "refIds": [
+      "pmc4062887",
+      "pmc9037957"
+    ],
+    "needsDetail": false,
+    "bedsideFindings": "Non-clotting blood in some patients, raised serum creatinine, thrombotic microangiopathy."
   },
   "antivenom": {
     "coveredByIds": [],
@@ -50,27 +83,95 @@
     "notes": [
       {
         "text": "Indian and Sri Lankan polyvalent antivenoms were inadequate against the local and systemic toxicity of Western Ghats pit viper venoms.",
-        "antivenomIds": ["indian_pav"],
-        "refIds": ["pmc10253985", "pmc9037957"],
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "pmc10253985",
+          "pmc9037957"
+        ],
         "evidenceType": "gap"
       },
       {
         "text": "Hypnale venom is not part of the Indian immunizing mixture, so systemic envenoming is treated symptomatically; Sri Lanka is working to add H. hypnale venom to antivenom production.",
-        "antivenomIds": ["indian_pav"],
-        "refIds": ["pmc4062887"],
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "pmc4062887"
+        ],
         "evidenceType": "gap"
       }
     ]
   },
-  "notableToxins": ["Thrombin-like SVSPs", "De novo disintegrins & CRISPs"],
+  "notableToxins": [
+    "Thrombin-like SVSPs",
+    "De novo disintegrins & CRISPs"
+  ],
   "paperRefs": [
-    { "label": "S1", "refId": "pmc10253985" },
-    { "label": "S2", "refId": "pmc9037957" },
-    { "label": "S3", "refId": "pmid_29990557" },
-    { "label": "S4", "refId": "pmc4062887" }
+    {
+      "label": "S1",
+      "refId": "pmc10253985"
+    },
+    {
+      "label": "S2",
+      "refId": "pmc9037957"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_29990557"
+    },
+    {
+      "label": "S4",
+      "refId": "pmc4062887"
+    },
+    {
+      "label": "S5",
+      "refId": "pmid_27022154"
+    },
+    {
+      "label": "S6",
+      "refId": "source_pdf_h_hypnale"
+    }
   ],
   "externalLinks": [
-    { "label": "NCBI Taxonomy 103940", "source": "NCBI Taxonomy", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=103940" }
+    {
+      "label": "UniProt Tox-Prot (0 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A103940%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 103940",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=103940"
+    }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-22",
+  "uniprotData": {
+    "reviewedVenomProteins": 0,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A103940%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "fieldGuide": {
+    "authority": "(Merrem, 1820)",
+    "fangType": "Solenoglyph (hinged front fangs)",
+    "medicalTier": "Tier 2 — other medically important (India)",
+    "habitat": "Wet forest, plantations (rubber, coffee, tea), gardens",
+    "activity": "Nocturnal",
+    "maxLength": "0.3–0.5 m",
+    "lookAlikes": [
+      "Other small vipers and Western Ghats pit vipers"
+    ],
+    "iucnStatus": "Verify"
+  },
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Hypnale_hypnale",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    80.0,
+    7.0
+  ],
+  "sourcePdf": {
+    "label": "Hump-nosed pit viper profile source",
+    "url": "/sources/Hypnale_hypnale.pdf"
+  }
 }

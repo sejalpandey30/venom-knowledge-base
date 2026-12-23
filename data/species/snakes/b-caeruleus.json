@@ -2,7 +2,9 @@
   "id": "b_caeruleus",
   "slug": "b-caeruleus",
   "scientificName": "Bungarus caeruleus",
-  "commonNames": ["Common krait"],
+  "commonNames": [
+    "Common krait"
+  ],
   "venomGroup": "snake",
   "taxonomy": {
     "kingdom": "Animalia",
@@ -16,39 +18,65 @@
     "ncbiTaxId": 132961,
     "whoCategory": "1"
   },
-  "regions": ["India", "Sri Lanka", "Pakistan"],
-  "primaryVenomTypes": ["neurotoxic", "presynaptic_neurotoxic", "postsynaptic_neurotoxic"],
-  "toxinFamilyIds": ["PLA2", "3FTx", "AChE", "HYAL"],
+  "regions": [
+    "India",
+    "Sri Lanka",
+    "Pakistan"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "presynaptic_neurotoxic",
+    "postsynaptic_neurotoxic"
+  ],
+  "toxinFamilyIds": [
+    "PLA2",
+    "3FTx",
+    "AChE",
+    "HYAL"
+  ],
   "summary": "One of India's Big Four, responsible for the second-highest number of snakebite deaths there. Venom is mainly presynaptic neurotoxins causing paralysis, and bites are often painless, which delays diagnosis.",
   "distribution": {
     "text": "Widely distributed across India; shares range with look-alike kraits such as Bungarus sindanus in southeastern Pakistan and western India. Venoms studied from India, Sri Lanka and Pakistan.",
-    "refIds": ["pmid_28476572", "rashmi_2024_fphar"]
+    "refIds": [
+      "pmid_28476572",
+      "rashmi_2024_fphar"
+    ]
   },
   "composition": [
     {
       "population": "Sri Lanka",
       "finding": "PLA2 makes up 64.5% of venom proteins, with at least 4.6% presynaptic β-bungarotoxin A-chains.",
-      "refIds": ["pmid_28476572"]
+      "refIds": [
+        "pmid_28476572"
+      ]
     },
     {
       "population": "Southern India",
       "finding": "57 proteins from 12 venom protein families identified.",
-      "refIds": ["pmid_31002271"]
+      "refIds": [
+        "pmid_31002271"
+      ]
     },
     {
       "population": "Big Four comparison",
       "finding": "PLA2 and 3FTx in both krait and cobra; acetylcholinesterase and hyaluronidase found in krait venom.",
-      "refIds": ["choudhury_2017_toxicon"]
+      "refIds": [
+        "choudhury_2017_toxicon"
+      ]
     },
     {
       "population": "Southern India (cryptic species)",
       "finding": "A newly described krait, Bungarus romulusi, has a strongly contrasting venom profile from western Indian kraits.",
-      "refIds": ["pmc7832344"]
+      "refIds": [
+        "pmc7832344"
+      ]
     },
     {
       "population": "Eight Indian populations",
       "finding": "Considerable variation in composition, function and pharmacology between populations.",
-      "refIds": ["rashmi_2024_fphar"]
+      "refIds": [
+        "rashmi_2024_fphar"
+      ]
     }
   ],
   "quantified": [
@@ -59,54 +87,185 @@
       "basis": "proteome",
       "note": "Includes at least 4.6% presynaptic β-bungarotoxin A-chains",
       "refId": "pmid_28476572"
+    },
+    {
+      "toxinFamilyId": "3FTx",
+      "population": "South Asia (literature summary)",
+      "minPct": 15,
+      "maxPct": 19,
+      "basis": "proteome",
+      "note": "Postsynaptic α-neurotoxins / κ-bungarotoxins alongside dominant PLA2 (~64.5%)",
+      "refId": "pmid_27890775"
     }
   ],
   "clinical": {
-    "summary": "Neuromuscular paralysis; envenoming is often painless with minimal local signs, so diagnosis is delayed.",
-    "symptoms": ["Painless bite with minimal local signs", "Descending neuromuscular paralysis", "Delayed clinical presentation"],
-    "refIds": ["pmid_28476572", "rashmi_2024_fphar"],
-    "needsDetail": true
+    "summary": "Typically nocturnal, painless bite with minimal local signs followed by delayed presynaptic neuromuscular paralysis that can progress rapidly to respiratory failure.",
+    "symptoms": [
+      "Minimal or absent local pain/swelling (delays diagnosis)",
+      "Abdominal cramping and early vomiting",
+      "Ptosis, dysphagia, and descending flaccid paralysis",
+      "Respiratory arrest; slower reversal due to presynaptic β-bungarotoxin"
+    ],
+    "onset": "Delayed (1–12 hours)",
+    "refIds": [
+      "pmid_28476572",
+      "rashmi_2024_fphar"
+    ],
+    "needsDetail": false,
+    "bedsideFindings": "Little or no local sign; clotting normal; watch for early abdominal pain and ptosis."
   },
   "antivenom": {
-    "coveredByIds": ["indian_pav"],
+    "coveredByIds": [
+      "indian_pav"
+    ],
     "hasEffectiveAntivenom": "partial",
     "notes": [
       {
         "text": "Commercial Indian antivenoms are made against B. caeruleus only; other kraits are treated with the Big Four product.",
-        "antivenomIds": ["indian_pav"],
-        "refIds": ["pmc7832344"],
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "pmc7832344"
+        ],
         "evidenceType": "production"
       },
       {
         "text": "VINS polyvalent antivenom neutralized Sri Lankan and Indian venoms to a comparable extent; Pakistani venom was only moderately neutralized (0.3 mg venom per ml).",
-        "antivenomIds": ["indian_pav"],
-        "refIds": ["pmid_28476572"],
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "pmid_28476572"
+        ],
         "evidenceType": "efficacy"
       },
       {
         "text": "Antivenom recognized large proteins (>45 kDa) better than small PLA2 and 3FTx toxins (<15 kDa).",
-        "antivenomIds": ["indian_pav"],
-        "refIds": ["pmid_31002271"],
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "pmid_31002271"
+        ],
         "evidenceType": "gap"
       },
       {
         "text": "A 2024 study found poor neutralizing potency of Indian antivenoms against most krait populations.",
-        "antivenomIds": ["indian_pav"],
-        "refIds": ["rashmi_2024_fphar"],
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "rashmi_2024_fphar"
+        ],
         "evidenceType": "gap"
       }
     ]
   },
-  "notableToxins": ["β-bungarotoxin", "α-bungarotoxin (3FTx)", "Acetylcholinesterase"],
+  "notableToxins": [
+    "β-bungarotoxin",
+    "α-bungarotoxin (3FTx)",
+    "Acetylcholinesterase"
+  ],
   "paperRefs": [
-    { "label": "S1", "refId": "pmid_31002271" },
-    { "label": "S2", "refId": "pmid_28476572" },
-    { "label": "S3", "refId": "choudhury_2017_toxicon" },
-    { "label": "S4", "refId": "pmc7832344" },
-    { "label": "S5", "refId": "rashmi_2024_fphar" }
+    {
+      "label": "S1",
+      "refId": "pmid_31002271"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_28476572"
+    },
+    {
+      "label": "S3",
+      "refId": "choudhury_2017_toxicon"
+    },
+    {
+      "label": "S4",
+      "refId": "pmc7832344"
+    },
+    {
+      "label": "S5",
+      "refId": "rashmi_2024_fphar"
+    },
+    {
+      "label": "S6",
+      "refId": "pmid_27890775"
+    },
+    {
+      "label": "S7",
+      "refId": "source_pdf_b_caeruleus"
+    }
   ],
   "externalLinks": [
-    { "label": "NCBI Taxonomy 132961", "source": "NCBI Taxonomy", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=132961" }
+    {
+      "label": "UniProt Tox-Prot (7 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A132961%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 132961",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=132961"
+    }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-22",
+  "uniprotData": {
+    "reviewedVenomProteins": 7,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A132961%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "fieldGuide": {
+    "authority": "(Schneider, 1801)",
+    "fangType": "Proteroglyph (fixed front fangs)",
+    "medicalTier": "Tier 1 — Big Four (India)",
+    "habitat": "Villages, farmland, near water and rodent burrows, inside houses",
+    "activity": "Nocturnal",
+    "maxLength": "0.9–1.5 m",
+    "lookAlikes": [
+      "Wolf snakes (Lycodon aulicus / Lycodon spp.)",
+      "Banded krait"
+    ],
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Common_krait",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    76.0,
+    19.0
+  ],
+  "toxicology": {
+    "venomYield": "~10 mg avg dry weight",
+    "ld50": [
+      {
+        "value": "0.169 mg/kg",
+        "route": "IV",
+        "model": "Mouse",
+        "refIds": [
+          "pmid_27890775"
+        ]
+      },
+      {
+        "value": "0.089 mg/kg",
+        "route": "IP",
+        "model": "Mouse",
+        "refIds": [
+          "pmid_27890775"
+        ]
+      },
+      {
+        "value": "0.325 mg/kg",
+        "route": "SC",
+        "model": "Mouse",
+        "refIds": [
+          "pmid_27890775"
+        ]
+      }
+    ]
+  },
+  "sourcePdf": {
+    "label": "Common krait profile source",
+    "url": "/sources/Common_krait.pdf"
+  }
 }

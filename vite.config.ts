@@ -11,6 +11,25 @@ export default defineConfig({
       '@': path.resolve(__dirname, 'src'),
     },
   },
+  server: {
+    host: true,
+    port: 5173,
+  },
+  preview: {
+    host: true,
+    port: 4173,
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router-dom'],
+          charts: ['recharts'],
+          geo: ['d3-geo', 'topojson-client', 'world-atlas/countries-110m.json'],
+        },
+      },
+    },
+  },
   test: {
     globals: true,
     environment: 'jsdom',

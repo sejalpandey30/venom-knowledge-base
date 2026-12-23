@@ -1,0 +1,138 @@
+{
+  "id": "l_mactans",
+  "slug": "l-mactans",
+  "scientificName": "Latrodectus mactans",
+  "commonNames": [
+    "Southern black widow spider",
+    "Black widow"
+  ],
+  "venomGroup": "spider",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Arthropoda",
+    "class": "Arachnida",
+    "order": "Araneae",
+    "family": "Theridiidae",
+    "genus": "Latrodectus",
+    "species": "mactans",
+    "subspecies": [],
+    "ncbiTaxId": 6924,
+    "whoCategory": "not_applicable"
+  },
+  "regions": [
+    "North America"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "autonomic"
+  ],
+  "toxinFamilyIds": [
+    "Latrotoxin",
+    "ICK"
+  ],
+  "summary": "A medically important comb-footed spider whose vertebrate-specific α-latrotoxin forms cation-selective presynaptic pores, triggering massive neurotransmitter release and the painful syndrome latrodectism.",
+  "distribution": {
+    "text": "Found throughout the southeastern United States and parts of eastern North America.",
+    "refIds": [
+      "pmid_9792186"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Structural & functional biology",
+      "finding": "High-molecular-weight (~130 kDa) α-latrotoxin tetramerizes upon receptor binding and inserts into presynaptic membranes to form Ca²⁺-permeable cation pores.",
+      "refIds": [
+        "latrotoxin_2024_natcomm",
+        "pmid_9792186"
+      ]
+    },
+    {
+      "population": "Immunoreactivity & recombinant antigens",
+      "finding": "Polyclonal antibodies raised against recombinant α-latrotoxin domains neutralize whole black widow spider venom in preclinical models.",
+      "refIds": [
+        "pmid_35781049"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Latrodectism presents with severe radiating muscle pain and rigidity (often mimicking acute abdomen), diaphoresis, hypertension, and autonomic distress; rarely fatal in healthy adults.",
+    "symptoms": [
+      "Pinprick bite followed by severe cramping pain in chest/back/abdomen",
+      "Board-like abdominal rigidity without true peritonitis",
+      "Profuse localized or generalized diaphoresis",
+      "Hypertension, tachycardia, nausea, and restlessness"
+    ],
+    "onset": "15–60 minutes",
+    "refIds": [
+      "pmid_9792186"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "latrodectus_av"
+    ],
+    "hasEffectiveAntivenom": "yes",
+    "notes": [
+      {
+        "text": "Equine Latrodectus mactans antivenin effectively neutralizes α-latrotoxin in severe systemic latrodectism refractory to opioid/benzodiazepine analgesia.",
+        "antivenomIds": [
+          "latrodectus_av"
+        ],
+        "refIds": [
+          "pmid_35781049"
+        ],
+        "evidenceType": "efficacy"
+      }
+    ]
+  },
+  "notableToxins": [
+    "α-latrotoxin (α-LTX, UniProt P0DJE4)",
+    "α-latroinsectotoxins (invertebrate-specific)"
+  ],
+  "therapeutics": [
+    {
+      "name": "α-Latrotoxin",
+      "sourceToxin": "Latrotoxin",
+      "status": "research_tool",
+      "indication": "Molecular probe for studying synaptic vesicle exocytosis and presynaptic receptors (latrophilin/neurexin)",
+      "refIds": [
+        "pmid_9792186",
+        "latrotoxin_2024_natcomm"
+      ]
+    }
+  ],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "latrotoxin_2024_natcomm"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_35781049"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_9792186"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt P0DJE4 (α-latrotoxin)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb/P0DJE4"
+    },
+    {
+      "label": "NCBI Taxonomy 6924",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=6924"
+    }
+  ],
+  "lastUpdated": "2026-12-21",
+  "uniprotData": {
+    "reviewedVenomProteins": 1,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6924%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  }
+}

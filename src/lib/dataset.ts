@@ -109,5 +109,28 @@ export function getVenomTypeClass(colorToken: string): string {
 export function getFamilyClass(family: string): string {
   if (family === 'Elapidae') return 'kb-tag kb-tag-elapidae';
   if (family === 'Viperidae') return 'kb-tag kb-tag-viperidae';
+  if (family === 'Colubridae' || family === 'Natricidae') return 'kb-tag kb-tag-nephro';
+  if (
+    family === 'Atracidae' ||
+    family === 'Theridiidae' ||
+    family === 'Loxoscelidae' ||
+    family === 'Ctenidae'
+  ) {
+    return 'kb-tag kb-tag-myo';
+  }
+  if (family === 'Buthidae') return 'kb-tag kb-tag-warn';
+  if (
+    family === 'Conidae' ||
+    family === 'Octopodidae' ||
+    family === 'Chirodropidae' ||
+    family === 'Carukiidae' ||
+    family === 'Synanceiidae'
+  ) {
+    return 'kb-tag kb-tag-info';
+  }
+  if (family === 'Helodermatidae' || family === 'Dendrobatidae') return 'kb-tag';
+  if (family === 'Apidae' || family === 'Vespidae' || family === 'Formicidae') {
+    return 'kb-tag kb-tag-warn';
+  }
   return 'kb-tag kb-tag-plain';
 }

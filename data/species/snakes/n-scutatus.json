@@ -1,0 +1,136 @@
+{
+  "id": "n_scutatus",
+  "slug": "n-scutatus",
+  "scientificName": "Notechis scutatus",
+  "commonNames": [
+    "Mainland tiger snake",
+    "Tiger snake"
+  ],
+  "venomGroup": "snake",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Elapidae",
+    "subfamily": "Hydrophiinae",
+    "genus": "Notechis",
+    "species": "scutatus",
+    "subspecies": [],
+    "ncbiTaxId": 8663,
+    "whoCategory": "1"
+  },
+  "regions": [
+    "Australia"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "presynaptic_neurotoxic",
+    "procoagulant",
+    "myotoxic",
+    "nephrotoxic"
+  ],
+  "toxinFamilyIds": [
+    "PLA2",
+    "FXa_FVa",
+    "3FTx",
+    "Kunitz",
+    "CRISP"
+  ],
+  "summary": "A major medically important Australian elapid delivering a dangerous combination of presynaptic neurotoxicity (notexin), potent procoagulant VICC, and systemic myotoxicity.",
+  "distribution": {
+    "text": "Temperate and southern regions of mainland Australia and Tasmania, favoring coastal zones, wetlands, and riverbanks.",
+    "refIds": [
+      "pmid_27282922"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Mainland Australia (shotgun proteomics)",
+      "finding": "Shotgun venomics reveals a venom rich in PLA2 neurotoxins/myotoxins (notexin), venom prothrombinase complex factors (FXa/FVa-like), 3FTxs, Kunitz inhibitors, and CRISPs.",
+      "refIds": [
+        "pmid_27282922"
+      ]
+    },
+    {
+      "population": "Heterologous neutralization",
+      "finding": "Demonstrates immunological cross-reactivity and neutralization by Australian Sea Snake Antivenom reflecting close phylogenetic ties between Hydrophiinae terrestrial elapids and sea snakes.",
+      "refIds": [
+        "pmid_27282922"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Rapidly develops venom-induced consumption coagulopathy (VICC), descending neuromuscular paralysis, and severe skeletal muscle breakdown (rhabdomyolysis) with secondary kidney injury.",
+    "symptoms": [
+      "Venom-induced consumption coagulopathy (defibrination)",
+      "Ptosis, diplopia, and descending flaccid paralysis",
+      "Severe myotoxicity / rhabdomyolysis (dark urine, high CK)",
+      "Secondary acute kidney injury",
+      "Early collapse or hypotension in severe bites"
+    ],
+    "onset": "Rapid (minutes to hours)",
+    "refIds": [
+      "pmid_27282922"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "csl_tiger"
+    ],
+    "hasEffectiveAntivenom": "yes",
+    "notes": [
+      {
+        "text": "Seqirus/bioCSL Tiger Snake Antivenom is the standard definitive treatment in Australia.",
+        "antivenomIds": [
+          "csl_tiger"
+        ],
+        "refIds": [
+          "pmid_27282922"
+        ],
+        "evidenceType": "efficacy"
+      },
+      {
+        "text": "Bivalent/sea snake antivenom cross-neutralizes major N. scutatus neurotoxic PLA2 fractions due to shared Hydrophiinae ancestry.",
+        "antivenomIds": [
+          "csl_sea_snake"
+        ],
+        "refIds": [
+          "pmid_27282922"
+        ],
+        "evidenceType": "cross_neutralization"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Notexin (presynaptic/myotoxic PLA2)",
+    "Notecarin (FXa-like prothrombin activator)"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_27282922"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (16 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8663%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8663",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8663"
+    }
+  ],
+  "lastUpdated": "2026-12-21",
+  "uniprotData": {
+    "reviewedVenomProteins": 16,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8663%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  }
+}

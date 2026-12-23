@@ -1,0 +1,125 @@
+{
+  "id": "c_barnesi",
+  "slug": "c-barnesi",
+  "scientificName": "Carukia barnesi",
+  "commonNames": [
+    "Irukandji jellyfish"
+  ],
+  "venomGroup": "jellyfish",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Cnidaria",
+    "class": "Cubozoa",
+    "order": "Carybdeida",
+    "family": "Carukiidae",
+    "genus": "Carukia",
+    "species": "barnesi",
+    "subspecies": [],
+    "whoCategory": "not_applicable",
+    "ncbiTaxId": 168717
+  },
+  "regions": [
+    "Australia",
+    "Indo-Pacific"
+  ],
+  "primaryVenomTypes": [
+    "autonomic",
+    "cardiotoxic",
+    "neurotoxic"
+  ],
+  "toxinFamilyIds": [
+    "CfTX"
+  ],
+  "summary": "Tiny (~2 cm bell) Australian box jellyfish whose sting triggers Irukandji syndrome — a dramatic delayed catecholamine surge causing severe hypertension, excruciating pain, and acute heart failure.",
+  "distribution": {
+    "text": "Coastal waters of tropical northern Australia (especially Queensland) and adjacent Indo-Pacific waters.",
+    "refIds": [
+      "pmid_42731606"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Toxicology mechanism",
+      "finding": "Venom triggers massive endogenous norepinephrine/epinephrine release producing severe hyperadrenergic cardiovascular crisis.",
+      "refIds": [
+        "pmid_17395227",
+        "pmid_42731606"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Often minor initial sting followed 5–45 minutes later by severe back/abdominal pain, profuse sweating, extreme hypertension, impending doom, and potential pulmonary edema or intracranial hemorrhage.",
+    "symptoms": [
+      "Mild initial sting mark",
+      "Delayed severe back, chest, and abdominal cramps",
+      "Severe hypertension and tachycardia",
+      "Diaphoresis, nausea, and feeling of impending doom",
+      "Acute pulmonary edema / stress cardiomyopathy"
+    ],
+    "onset": "Delayed (5 to 45 minutes)",
+    "refIds": [
+      "pmid_17395227",
+      "pmid_42731606"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [],
+    "hasEffectiveAntivenom": "no",
+    "notes": [
+      {
+        "text": "No antivenom exists (box jellyfish antivenom does NOT neutralize Irukandji syndrome); immediate vinegar dousing prevents further nematocyst discharge, followed by aggressive analgesia and hemodynamic control.",
+        "refIds": [
+          "pmid_42731606"
+        ],
+        "evidenceType": "gap"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Catecholamine-releasing cubozoan toxins",
+    "Cnidarian pore-forming proteins"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_42731606"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_17395227"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (0 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A168717%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 168717",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=168717"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Nematocysts on bell and tentacles",
+    "activity": "Seasonal pelagic drifter (Oct–May)",
+    "maxLength": "~2 cm bell diameter",
+    "habitat": "Warm tropical coastal and reef waters",
+    "iucnStatus": "Not Evaluated"
+  },
+  "iucnStatus": "Not Evaluated",
+  "mapCoords": [
+    145.8,
+    -16.9
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 0,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A168717%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

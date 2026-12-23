@@ -12,6 +12,7 @@ This repository uses a **multi-taxon JSON architecture** validated with **Zod** 
    ```
    Or copy `data/species/_template.json`, or use the in-app **Add Species** studio (`/#/contribute`).
 3. Add any new cited papers to `data/references.json` (keyed by a unique ID such as `pmid_12345678` or `author_year_journal`).
+   Supported reference types include journal articles, reviews, book chapters, databases, preprints, news, reports, and encyclopedias. Encyclopedia entries are secondary sources; use a fixed revision URL when citing an imported snapshot.
 4. Verify new references against PubMed E-utilities, Europe PMC, and Crossref:
    ```bash
    npm run verify:refs -- --apply

@@ -1,0 +1,126 @@
+{
+  "id": "c_fleckeri",
+  "slug": "c-fleckeri",
+  "scientificName": "Chironex fleckeri",
+  "commonNames": [
+    "Australian box jellyfish",
+    "Sea wasp"
+  ],
+  "venomGroup": "jellyfish",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Cnidaria",
+    "class": "Cubozoa",
+    "order": "Chirodropida",
+    "family": "Chirodropidae",
+    "genus": "Chironex",
+    "species": "fleckeri",
+    "subspecies": [],
+    "ncbiTaxId": 45396,
+    "whoCategory": "not_applicable"
+  },
+  "regions": [
+    "Australia",
+    "Indo-Pacific",
+    "Southeast Asia"
+  ],
+  "primaryVenomTypes": [
+    "cardiotoxic",
+    "cytotoxic",
+    "neurotoxic"
+  ],
+  "toxinFamilyIds": [
+    "CfTX"
+  ],
+  "summary": "A large cubozoan jellyfish regarded as one of the most rapidly lethal marine animals. Nematocysts inject pore-forming CfTX cytolysins capable of causing cardiac arrest within minutes in major tentacle stings.",
+  "distribution": {
+    "text": "Tropical coastal waters of northern Australia and throughout the Indo-Pacific / Southeast Asia.",
+    "refIds": [
+      "pmid_23236347"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Northern Australia (nematocyst proteome)",
+      "finding": "Identified 61 venom proteins including a taxonomically restricted expansion of pore-forming cytolysins (CfTX family) alongside structural/nematogenesis proteins.",
+      "refIds": [
+        "pmid_23236347"
+      ]
+    },
+    {
+      "population": "CfTX family characterization",
+      "finding": "Major ~40–45 kDa toxins (CfTX-1, CfTX-2, CfTX-A, CfTX-B) form transmembrane pores eliciting potent cytolytic, hemolytic, and acute cardiovascular collapse effects.",
+      "refIds": [
+        "pmid_24403082"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Immediate excruciating pain with whip-like erythematous/vesicular tentacle wheals; severe stings cause rapid hyperkalemia, hypotension, arrhythmias, and cardiac arrest within minutes.",
+    "symptoms": [
+      "Immediate excruciating burning pain and cross-hatched wheals",
+      "Severe local tissue necrosis and blistering",
+      "Rapid cardiovascular collapse and ventricular arrhythmia",
+      "Hyperkalemia and hemolysis",
+      "Cardiopulmonary arrest in massive tentacle contact"
+    ],
+    "onset": "Immediate (seconds to minutes)",
+    "refIds": [
+      "pmid_23236347",
+      "pmid_24403082"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "csl_box_jellyfish"
+    ],
+    "hasEffectiveAntivenom": "partial",
+    "notes": [
+      {
+        "text": "Seqirus/bioCSL Box Jellyfish Antivenom is used alongside immediate vinegar dousing (to inactivate undischarged nematocysts) and aggressive CPR/resuscitation; rapid onset limits antivenom window in massive stings.",
+        "antivenomIds": [
+          "csl_box_jellyfish"
+        ],
+        "refIds": [
+          "pmid_23236347"
+        ],
+        "evidenceType": "efficacy"
+      }
+    ]
+  },
+  "notableToxins": [
+    "CfTX-1 & CfTX-2 (pore-forming cytolysins)",
+    "CfTX-A & CfTX-B"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_23236347"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_24403082"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (4 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A45396%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 45396",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=45396"
+    }
+  ],
+  "lastUpdated": "2026-12-21",
+  "uniprotData": {
+    "reviewedVenomProteins": 4,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A45396%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  }
+}

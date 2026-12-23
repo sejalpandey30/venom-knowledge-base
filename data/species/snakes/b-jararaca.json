@@ -2,7 +2,9 @@
   "id": "b_jararaca",
   "slug": "b-jararaca",
   "scientificName": "Bothrops jararaca",
-  "commonNames": ["Jararaca"],
+  "commonNames": [
+    "Jararaca"
+  ],
   "venomGroup": "snake",
   "taxonomy": {
     "kingdom": "Animalia",
@@ -17,53 +19,205 @@
     "ncbiTaxId": 8724,
     "whoCategory": "1"
   },
-  "regions": ["Brazil"],
-  "primaryVenomTypes": ["hemotoxic", "cytotoxic", "procoagulant"],
-  "toxinFamilyIds": ["SVMP", "PLA2", "SVSP"],
+  "regions": [
+    "Brazil"
+  ],
+  "primaryVenomTypes": [
+    "hemotoxic",
+    "cytotoxic",
+    "procoagulant"
+  ],
+  "toxinFamilyIds": [
+    "SVMP",
+    "PLA2",
+    "SVSP"
+  ],
   "summary": "A major cause of the roughly 30,000 snake envenomings registered yearly in Brazil, and the reference venom for testing bothropic antivenom potency. Its venom changes sharply with age.",
   "distribution": {
     "text": "Abundant with a broad geographic distribution in Brazil.",
-    "refIds": ["pmc7179968"]
+    "refIds": [
+      "pmc7179968"
+    ]
   },
   "composition": [
     {
       "population": "Newborn vs adult",
       "finding": "Venom gland transcripts differ quantitatively; newborn glands have very high metalloproteinase content, tied to a diet shift from ectotherm to endotherm prey.",
-      "refIds": ["pmc3302817"]
+      "refIds": [
+        "pmc3302817"
+      ]
     },
     {
       "population": "Activity",
       "finding": "Adult venom is mainly proteolytic with local tissue damage; juvenile venom mainly causes coagulation disorders.",
-      "refIds": ["pmc8191990"]
+      "refIds": [
+        "pmc8191990"
+      ]
     }
   ],
   "quantified": [],
   "antivenom": {
-    "coveredByIds": ["butantan_antibothropic"],
+    "coveredByIds": [
+      "butantan_antibothropic"
+    ],
     "hasEffectiveAntivenom": "partial",
     "notes": [
       {
         "text": "Brazil's commercial antibothropic antivenom, made with adult venom, is less effective at neutralizing newborn venom.",
-        "antivenomIds": ["butantan_antibothropic"],
-        "refIds": ["pmc3302817"],
+        "antivenomIds": [
+          "butantan_antibothropic"
+        ],
+        "refIds": [
+          "pmc3302817"
+        ],
         "evidenceType": "gap"
       },
       {
         "text": "B. jararaca is the reference venom for assessing bothropic antivenom potency in Brazil.",
-        "antivenomIds": ["butantan_antibothropic"],
-        "refIds": ["pmc7179968"],
+        "antivenomIds": [
+          "butantan_antibothropic"
+        ],
+        "refIds": [
+          "pmc7179968"
+        ],
         "evidenceType": "production"
       }
     ]
   },
-  "notableToxins": ["Jararhagin (P-III SVMP)", "Bradykinin-potentiating peptides (BPPs; captopril template)"],
+  "notableToxins": [
+    "Jararhagin (P-III SVMP)",
+    "Bradykinin-potentiating peptides (BPPs; captopril template)"
+  ],
   "paperRefs": [
-    { "label": "S1", "refId": "pmc3302817" },
-    { "label": "S2", "refId": "pmc7179968" },
-    { "label": "S3", "refId": "pmc8191990" }
+    {
+      "label": "S1",
+      "refId": "pmc3302817"
+    },
+    {
+      "label": "S2",
+      "refId": "pmc7179968"
+    },
+    {
+      "label": "S3",
+      "refId": "pmc8191990"
+    },
+    {
+      "label": "S4",
+      "refId": "pmid_14302350"
+    },
+    {
+      "label": "S5",
+      "refId": "pmid_30558533"
+    },
+    {
+      "label": "S6",
+      "refId": "source_pdf_b_jararaca"
+    }
   ],
   "externalLinks": [
-    { "label": "NCBI Taxonomy 8724", "source": "NCBI Taxonomy", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8724" }
+    {
+      "label": "UniProt Tox-Prot (56 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8724%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8724",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8724"
+    }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-22",
+  "clinical": {
+    "summary": "Major Brazilian viperid bite producing severe local edema, hemorrhage, blistering, and necrosis; juvenile bites disproportionately trigger systemic coagulopathy.",
+    "symptoms": [
+      "Intense local pain, swelling, and ecchymosis",
+      "Blistering, local necrosis, and compartment syndrome risk",
+      "Systemic coagulopathy and bleeding (prominent in juvenile bites)",
+      "Shock and acute kidney injury in severe envenoming"
+    ],
+    "onset": "Immediate (minutes)",
+    "refIds": [
+      "pmc3302817",
+      "pmc8191990"
+    ],
+    "needsDetail": false
+  },
+  "therapeutics": [
+    {
+      "name": "Captopril (ACE inhibitor template)",
+      "sourceToxin": "Bradykinin-potentiating peptides (BPPs)",
+      "status": "approved",
+      "indication": "Landmark oral ACE inhibitor for hypertension and heart failure derived from B. jararaca BPPs",
+      "refIds": [
+        "pmc7179968"
+      ]
+    },
+    {
+      "name": "Captopril / ACE inhibitors (foundational discovery)",
+      "sourceToxin": "Bradykinin-potentiating peptide (BPP)",
+      "status": "approved",
+      "indication": "Hypertension and congestive heart failure; originated from Sérgio Henrique Ferreira's 1965 discovery of bradykinin-potentiating factor",
+      "refIds": [
+        "pmid_14302350"
+      ]
+    },
+    {
+      "name": "Haemocoagulase (batroxobin-like procoagulant)",
+      "sourceToxin": "SVSP thrombin-like enzyme",
+      "status": "approved",
+      "indication": "Topical/systemic antihemorrhagic hemostatic agent in select clinical markets",
+      "refIds": [
+        "pmid_30558533"
+      ]
+    }
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 56,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8724%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "iucnStatus": "Least Concern",
+  "fieldGuide": {
+    "iucnStatus": "Least Concern",
+    "authority": "(Wied-Neuwied, 1824)",
+    "fangType": "Solenoglyph (hinged front fangs)",
+    "habitat": "Atlantic forest, scrub, agricultural edges, grasslands",
+    "activity": "Nocturnal",
+    "maxLength": "Up to 1.6 m; average length is substantially smaller."
+  },
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Bothrops_jararaca",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    -47.0,
+    -24.0
+  ],
+  "toxicology": {
+    "venomYield": "25–26 mg avg dry weight (max 300 mg)",
+    "estimatedHumanLethalDose": "~70 mg (60 kg adult)",
+    "untreatedMortality": "0.7% in treated SE Brazil historical cohort (1902–1945)",
+    "ld50": [
+      {
+        "value": "1.2–1.3 mg/kg",
+        "route": "IV",
+        "model": "Mouse",
+        "refIds": []
+      },
+      {
+        "value": "1.4 mg/kg",
+        "route": "IP",
+        "model": "Mouse",
+        "refIds": []
+      },
+      {
+        "value": "3.0 mg/kg",
+        "route": "SC",
+        "model": "Mouse",
+        "refIds": []
+      }
+    ]
+  },
+  "sourcePdf": {
+    "label": "Jararaca profile source",
+    "url": "/sources/Bothrops_jararaca.pdf"
+  }
 }

@@ -2,7 +2,10 @@
   "id": "c_atrox",
   "slug": "c-atrox",
   "scientificName": "Crotalus atrox",
-  "commonNames": ["Western diamondback rattlesnake", "Western diamondback"],
+  "commonNames": [
+    "Western diamondback rattlesnake",
+    "Western diamondback"
+  ],
   "venomGroup": "snake",
   "taxonomy": {
     "kingdom": "Animalia",
@@ -17,72 +20,221 @@
     "ncbiTaxId": 8730,
     "whoCategory": "1"
   },
-  "regions": ["North America"],
-  "primaryVenomTypes": ["hemotoxic", "cytotoxic", "anticoagulant"],
-  "toxinFamilyIds": ["SVMP", "SVSP", "PLA2", "LAAO", "DIS"],
+  "regions": [
+    "North America"
+  ],
+  "primaryVenomTypes": [
+    "hemotoxic",
+    "cytotoxic",
+    "anticoagulant"
+  ],
+  "toxinFamilyIds": [
+    "SVMP",
+    "SVSP",
+    "PLA2",
+    "LAAO",
+    "DIS"
+  ],
   "summary": "A rattlesnake with one of the largest venom metalloproteinase gene families known. Its venom is hemorrhagic, and it also carries a serum protein that inhibits its own SVMPs.",
   "distribution": {
     "text": "Widely distributed; the venom protein MPO1 is completely absent from some animals, most often those from the western part of the range.",
-    "refIds": ["pmc12225875"]
+    "refIds": [
+      "pmc12225875"
+    ]
   },
   "composition": [
     {
       "population": "Major families",
       "finding": "L-amino acid oxidases, PLA2, serine proteinases and metalloproteinases.",
-      "refIds": ["pmc8066378"]
+      "refIds": [
+        "pmc8066378"
+      ]
     },
     {
       "population": "Metalloproteinases",
       "finding": "About half of venom protein by weight.",
-      "refIds": ["pmid_36508672"]
+      "refIds": [
+        "pmid_36508672"
+      ]
     },
     {
       "population": "Population variation",
       "finding": "MPO1 absent in some individuals; most other venom proteins vary little.",
-      "refIds": ["pmc12225875"]
+      "refIds": [
+        "pmc12225875"
+      ]
     }
   ],
   "quantified": [
-    { "toxinFamilyId": "SVMP", "population": "General proteome (approx.)", "percentage": 50, "basis": "proteome", "note": "Reported as about half of venom protein by weight", "refId": "pmid_36508672" }
+    {
+      "toxinFamilyId": "SVMP",
+      "population": "General proteome (approx.)",
+      "percentage": 50,
+      "basis": "proteome",
+      "note": "Reported as about half of venom protein by weight",
+      "refId": "pmid_36508672"
+    }
   ],
   "genome": {
     "text": "The SVMP family expanded from a single adam28 gene to as many as 31 tandem genes. The serum protein FETUA-3 binds about 20 SVMPs and inhibits their activity.",
     "assemblyStatus": "scaffold",
-    "refIds": ["pmid_36508672", "pmid_32366667"]
+    "refIds": [
+      "pmid_36508672",
+      "pmid_32366667"
+    ]
   },
   "antivenom": {
-    "coveredByIds": ["crofab", "anavip"],
+    "coveredByIds": [
+      "crofab",
+      "anavip"
+    ],
     "hasEffectiveAntivenom": "yes",
     "notes": [
       {
         "text": "CroFab (ovine Fab) is made from venoms of C. scutulatus, A. piscivorus, C. adamanteus and C. atrox.",
-        "antivenomIds": ["crofab"],
-        "refIds": ["pmc8066378"],
+        "antivenomIds": [
+          "crofab"
+        ],
+        "refIds": [
+          "pmc8066378"
+        ],
         "evidenceType": "production"
       },
       {
         "text": "Anavip (equine F(ab')2) uses Bothrops asper and Crotalus durissus venoms.",
-        "antivenomIds": ["anavip"],
-        "refIds": ["pmc8066378"],
+        "antivenomIds": [
+          "anavip"
+        ],
+        "refIds": [
+          "pmc8066378"
+        ],
         "evidenceType": "production"
       },
       {
         "text": "These are the only antivenoms available for North American Viperidae bites.",
-        "antivenomIds": ["crofab", "anavip"],
-        "refIds": ["pmc8066378"],
+        "antivenomIds": [
+          "crofab",
+          "anavip"
+        ],
+        "refIds": [
+          "pmc8066378"
+        ],
         "evidenceType": "general"
       }
     ]
   },
-  "notableToxins": ["MPO1", "Atrolysin SVMPs", "FETUA-3 (serum autoinhibitor)"],
+  "notableToxins": [
+    "MPO1",
+    "Atrolysin SVMPs",
+    "FETUA-3 (serum autoinhibitor)"
+  ],
   "paperRefs": [
-    { "label": "S1", "refId": "pmid_36508672" },
-    { "label": "S2", "refId": "pmid_32366667" },
-    { "label": "S3", "refId": "pmc12225875" },
-    { "label": "S4", "refId": "pmc8066378" }
+    {
+      "label": "S1",
+      "refId": "pmid_36508672"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_32366667"
+    },
+    {
+      "label": "S3",
+      "refId": "pmc12225875"
+    },
+    {
+      "label": "S4",
+      "refId": "pmc8066378"
+    },
+    {
+      "label": "S5",
+      "refId": "pmid_26341420"
+    },
+    {
+      "label": "S6",
+      "refId": "pmid_18170065"
+    },
+    {
+      "label": "S7",
+      "refId": "source_pdf_c_atrox"
+    }
   ],
   "externalLinks": [
-    { "label": "NCBI Taxonomy 8730", "source": "NCBI Taxonomy", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8730" }
+    {
+      "label": "UniProt Tox-Prot (33 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8730%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8730",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8730"
+    }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-22",
+  "clinical": {
+    "summary": "Hemorrhagic and cytotoxic viperid envenoming marked by severe local pain, progressive swelling, tissue injury, thrombocytopenia, and consumptive coagulopathy.",
+    "symptoms": [
+      "Immediate intense local pain and rapid limb edema",
+      "Ecchymosis, hemorrhagic bullae, and local necrosis",
+      "Hypofibrinogenemia and thrombocytopenia",
+      "Systemic bleeding, hypotension, and fasciculations"
+    ],
+    "onset": "Immediate (minutes)",
+    "refIds": [
+      "pmc8066378",
+      "pmid_36508672"
+    ],
+    "needsDetail": false
+  },
+  "uniprotData": {
+    "reviewedVenomProteins": 33,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8730%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "iucnStatus": "Least Concern",
+  "fieldGuide": {
+    "iucnStatus": "Least Concern",
+    "habitat": "Coastal plains, rocky canyons and hillsides, deserts, creosote scrub, mesquite grassland, and pine-oak forest.",
+    "activity": "Seasonally active: mainly diurnal/crepuscular in spring and fall, and nocturnal/crepuscular in hot summer.",
+    "maxLength": "Adults commonly about 1.2 m; a reliable reported maximum is 2.13 m."
+  },
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Western_diamondback_rattlesnake",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    -107.0,
+    33.0
+  ],
+  "toxicology": {
+    "venomYield": "250–350 mg avg per bite (max 700–800 mg)",
+    "ld50": [
+      {
+        "value": "2.72 mg/kg",
+        "route": "IV",
+        "model": "Mouse",
+        "refIds": [
+          "pmid_26341420"
+        ]
+      },
+      {
+        "value": "20 mg/kg",
+        "route": "IM",
+        "model": "Mouse",
+        "refIds": [
+          "pmid_26341420"
+        ]
+      },
+      {
+        "value": "18.5 mg/kg",
+        "route": "SC",
+        "model": "Mouse",
+        "refIds": [
+          "pmid_26341420"
+        ]
+      }
+    ]
+  },
+  "sourcePdf": {
+    "label": "Western diamondback rattlesnake profile source",
+    "url": "/sources/Western_diamondback_rattlesnake.pdf"
+  }
 }

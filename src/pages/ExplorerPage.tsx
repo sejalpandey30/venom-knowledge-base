@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { Download, Search, SlidersHorizontal, X } from 'lucide-react';
 import {
   DATASET,
   getFamilyClass,
   getToxinMap,
+  getVenomGroupMap,
   getVenomTypeClass,
   getVenomTypeMap,
 } from '@/lib/dataset';
+import { speciesListToCsv, triggerDownload } from '@/lib/export';
 import { expandQueryTerms, scoreSpecies } from '@/lib/search';
 import { HighlightText } from '@/components/HighlightText';
 import { SpeciesProfileView } from '@/components/SpeciesProfileView';
@@ -28,6 +30,7 @@ export function ExplorerPage() {
 
   const toxinMap = useMemo(() => getToxinMap(), []);
   const venomTypeMap = useMemo(() => getVenomTypeMap(), []);
+  const venomGroupMap = useMemo(() => getVenomGroupMap(), []);
 
   const options = useMemo(() => {
     const groups = Array.from(new Set(DATASET.species.map((s) => s.venomGroup))).sort();
@@ -188,6 +191,56 @@ export function ExplorerPage() {
               <X size={12} /> Clear
             </button>
           )}
+        </div>
+
+        {/* Taxon Group Quick Pills */}
+        <div className="flex flex-wrap gap-1.5 pb-1 border-b" style={{ borderColor: 'var(--line)' }}>
+          <button
+            type="button"
+            onClick={() => setGroup('')}
+            className="text-xs px-2.5 py-1 rounded-full border cursor-pointer transition-colors font-medium"
+            style={
+              !group
+                ? { background: 'var(--acc)', borderColor: 'var(--acc)', color: 'var(--acc-ink)' }
+                : { background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--ink)' }
+            }
+          >
+            All taxa ({DATASET.species.length})
+          </button>
+          {options.groups.map((g) => {
+            const active = group === g;
+            const meta = venomGroupMap.get(g);
+            const cnt = DATASET.species.filter((s) => s.venomGroup === g).length;
+            return (
+              <button
+                key={g}
+                type="button"
+                onClick={() => setGroup(active ? '' : g)}
+                className="text-xs px-2.5 py-1 rounded-full border cursor-pointer transition-colors font-medium"
+                style={
+                  active
+                    ? { background: 'var(--acc)', borderColor: 'var(--acc)', color: 'var(--acc-ink)' }
+                    : { background: 'var(--surface)', borderColor: 'var(--line)', color: 'var(--ink)' }
+                }
+              >
+                {meta?.pluralLabel ?? g} ({cnt})
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() =>
+              triggerDownload(
+                'venom-species-export.csv',
+                speciesListToCsv(results.map((r) => r.species)),
+                'text/csv;charset=utf-8'
+              )
+            }
+            className="kb-btn py-1 px-2.5 text-xs ml-auto"
+            title="Download filtered species as CSV"
+          >
+            <Download size={12} /> Export CSV ({results.length})
+          </button>
         </div>
 
         {/* Toxin chips */}

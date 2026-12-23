@@ -133,8 +133,12 @@ export function SpeciesProfileView({
   const sections = [
     ['sec-dist', 'Distribution'],
     ['sec-comp', 'Composition'],
+    ...(s.toxicology && (s.toxicology.ld50.length > 0 || s.toxicology.venomYield || s.toxicology.estimatedHumanLethalDose || s.toxicology.untreatedMortality)
+      ? [['sec-tox', 'Toxicology']]
+      : []),
     ...(s.genome ? [['sec-gen', 'Genome']] : []),
     ...(s.clinical ? [['sec-clin', 'Clinical']] : []),
+    ...((s.therapeutics ?? []).length > 0 ? [['sec-rx', 'Therapeutics']] : []),
     ['sec-av', 'Antivenom'],
     ['sec-refs', `References (${s.paperRefs.length})`],
   ];
@@ -151,11 +155,31 @@ export function SpeciesProfileView({
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-1">
+            <span className="kb-tag kb-tag-plain capitalize">{s.venomGroup.replace('_', ' ')}</span>
             <span className={getFamilyClass(s.taxonomy.family)}>{s.taxonomy.family}</span>
             {s.taxonomy.whoCategory !== 'not_applicable' && (
               <span className="kb-tag kb-tag-plain">WHO Cat {s.taxonomy.whoCategory}</span>
             )}
+            {(s.iucnStatus ?? s.fieldGuide?.iucnStatus) && (
+              <span
+                className={
+                  (s.iucnStatus ?? s.fieldGuide?.iucnStatus) === 'Vulnerable'
+                    ? 'kb-tag kb-tag-warn'
+                    : (s.iucnStatus ?? s.fieldGuide?.iucnStatus) === 'Endangered' ||
+                      (s.iucnStatus ?? s.fieldGuide?.iucnStatus) === 'Critically Endangered'
+                    ? 'kb-tag kb-tag-danger'
+                    : 'kb-tag kb-tag-plain'
+                }
+              >
+                IUCN: {s.iucnStatus ?? s.fieldGuide?.iucnStatus}
+              </span>
+            )}
             <span className={avStatusBadge.cls}>{avStatusBadge.label}</span>
+            {s.uniprotData && s.uniprotData.reviewedVenomProteins > 0 && (
+              <span className="kb-tag kb-tag-info">
+                UniProt: {s.uniprotData.reviewedVenomProteins} reviewed
+              </span>
+            )}
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold italic tracking-tight m-0">
             {s.scientificName}
@@ -180,6 +204,14 @@ export function SpeciesProfileView({
           <button type="button" onClick={handleCopyMd} className="kb-btn">
             {copied ? <Check size={13} /> : <Copy size={13} />}
             {copied ? 'Copied MD' : 'Copy MD'}
+          </button>
+          <button
+            type="button"
+            onClick={() => triggerDownload(`${s.slug}.json`, JSON.stringify(s, null, 2), 'application/json')}
+            className="kb-btn"
+            title="Download structured JSON record"
+          >
+            <Download size={13} /> JSON
           </button>
           <button
             type="button"
@@ -296,6 +328,61 @@ export function SpeciesProfileView({
         </div>
       </section>
 
+      {/* Field Guide & Natural History (when populated) */}
+      {s.fieldGuide && (
+        <section className="rounded-lg border p-4 space-y-2.5" style={{ borderColor: 'var(--line)', background: 'var(--surface-alt)' }}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--mute)' }}>
+              Natural History &amp; Identification
+            </h3>
+            {s.fieldGuide.iucnStatus && (
+              <span className="kb-tag kb-tag-plain">IUCN: {s.fieldGuide.iucnStatus}</span>
+            )}
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            {s.fieldGuide.authority && (
+              <div>
+                <div className="font-semibold" style={{ color: 'var(--mute)' }}>Authority</div>
+                <div>{s.fieldGuide.authority}</div>
+              </div>
+            )}
+            {s.fieldGuide.fangType && (
+              <div>
+                <div className="font-semibold" style={{ color: 'var(--mute)' }}>Fang Type</div>
+                <div>{s.fieldGuide.fangType}</div>
+              </div>
+            )}
+            {s.fieldGuide.activity && (
+              <div>
+                <div className="font-semibold" style={{ color: 'var(--mute)' }}>Activity</div>
+                <div>{s.fieldGuide.activity}</div>
+              </div>
+            )}
+            {s.fieldGuide.maxLength && (
+              <div>
+                <div className="font-semibold" style={{ color: 'var(--mute)' }}>Approx. Max Length</div>
+                <div>{s.fieldGuide.maxLength}</div>
+              </div>
+            )}
+          </div>
+          {s.fieldGuide.habitat && (
+            <div className="text-xs">
+              <strong style={{ color: 'var(--mute)' }}>Habitat:</strong> {s.fieldGuide.habitat}
+            </div>
+          )}
+          {(s.fieldGuide.lookAlikes ?? []).length > 0 && (
+            <div className="text-xs">
+              <strong style={{ color: 'var(--mute)' }}>Common look-alikes:</strong> {s.fieldGuide.lookAlikes.join(', ')}
+            </div>
+          )}
+          {s.fieldGuide.medicalTier && (
+            <div className="text-xs">
+              <strong style={{ color: 'var(--mute)' }}>Medical tier:</strong> {s.fieldGuide.medicalTier}
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Composition */}
       <section id="sec-comp" className="space-y-3">
         <h3 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--mute)' }}>
@@ -366,6 +453,64 @@ export function SpeciesProfileView({
         )}
       </section>
 
+      {/* Toxicology & Lethality */}
+      {s.toxicology && (s.toxicology.ld50.length > 0 || s.toxicology.venomYield || s.toxicology.estimatedHumanLethalDose || s.toxicology.untreatedMortality) && (
+        <section id="sec-tox" className="rounded-lg border p-4 space-y-3" style={{ borderColor: 'var(--line)', background: 'var(--surface-alt)' }}>
+          <h3 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--mute)' }}>
+            Toxicology &amp; Lethality Metrics
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            {s.toxicology.venomYield && (
+              <div className="rounded-md border p-2.5" style={{ borderColor: 'var(--line)', background: 'var(--surface)' }}>
+                <div className="font-semibold mb-0.5" style={{ color: 'var(--mute)' }}>Venom Yield</div>
+                <div>{s.toxicology.venomYield}</div>
+              </div>
+            )}
+            {s.toxicology.estimatedHumanLethalDose && (
+              <div className="rounded-md border p-2.5" style={{ borderColor: 'var(--line)', background: 'var(--surface)' }}>
+                <div className="font-semibold mb-0.5" style={{ color: 'var(--mute)' }}>Est. Human Lethal Dose</div>
+                <div>{s.toxicology.estimatedHumanLethalDose}</div>
+              </div>
+            )}
+            {s.toxicology.untreatedMortality && (
+              <div className="rounded-md border p-2.5" style={{ borderColor: 'var(--line)', background: 'var(--surface)' }}>
+                <div className="font-semibold mb-0.5" style={{ color: 'var(--mute)' }}>Untreated Mortality</div>
+                <div>{s.toxicology.untreatedMortality}</div>
+              </div>
+            )}
+          </div>
+          {s.toxicology.ld50.length > 0 && (
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs border-collapse">
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--line)', color: 'var(--mute)' }}>
+                    <th className="text-left py-1.5 pr-3 font-semibold">Reported LD50</th>
+                    <th className="text-left py-1.5 pr-3 font-semibold">Route</th>
+                    <th className="text-left py-1.5 pr-3 font-semibold">Model / Note</th>
+                    <th className="text-left py-1.5 font-semibold">Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {s.toxicology.ld50.map((entry, idx) => (
+                    <tr key={idx} style={{ borderBottom: '1px solid var(--line)' }}>
+                      <td className="py-1.5 pr-3 font-semibold">{entry.value}</td>
+                      <td className="py-1.5 pr-3">{entry.route ?? '—'}</td>
+                      <td className="py-1.5 pr-3">
+                        {[entry.model, entry.note].filter(Boolean).join(' · ') || '—'}
+                      </td>
+                      <td className="py-1.5 whitespace-nowrap">{renderCites(entry.refIds)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          <div className="text-[11px]" style={{ color: 'var(--mute)' }}>
+            LD50 and lethal dose figures vary widely across populations, venom preparation methods, routes, and assay models; treat as comparative reference ranges only.
+          </div>
+        </section>
+      )}
+
       {/* Genome (accurate per-claim citations — fixes prototype S3 bug!) */}
       {s.genome && (
         <section id="sec-gen" className="space-y-2">
@@ -385,16 +530,29 @@ export function SpeciesProfileView({
       {/* Clinical */}
       {s.clinical && (
         <section id="sec-clin" className="space-y-2">
-          <h3 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--mute)' }}>
-            Clinical Picture
-            {s.clinical.needsDetail && (
-              <span className="ml-2 kb-tag kb-tag-warn normal-case font-normal">Needs expansion</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--mute)' }}>
+              Clinical Picture
+            </h3>
+            {s.clinical.onset && (
+              <span className="kb-tag kb-tag-info">Onset: {s.clinical.onset}</span>
             )}
-          </h3>
+            {s.clinical.needsDetail && (
+              <span className="kb-tag kb-tag-warn">Needs expansion</span>
+            )}
+          </div>
           <p className="text-sm m-0">
             <HighlightText text={s.clinical.summary} terms={highlightTerms} />
             {renderCites(s.clinical.refIds)}
           </p>
+          {s.clinical.bedsideFindings && (
+            <div
+              className="rounded-lg border px-3 py-2 text-xs"
+              style={{ borderColor: 'var(--line)', background: 'var(--surface-alt)' }}
+            >
+              <strong>Typical lab / bedside findings:</strong> {s.clinical.bedsideFindings}
+            </div>
+          )}
           {s.clinical.symptoms.length > 0 && (
             <ul className="list-disc pl-5 text-sm space-y-1 m-0">
               {s.clinical.symptoms.map((sym) => (
@@ -402,6 +560,46 @@ export function SpeciesProfileView({
               ))}
             </ul>
           )}
+        </section>
+      )}
+
+      {/* Therapeutics & Drug Discovery */}
+      {(s.therapeutics ?? []).length > 0 && (
+        <section id="sec-rx" className="space-y-2.5">
+          <h3 className="text-xs font-bold uppercase tracking-wider m-0" style={{ color: 'var(--mute)' }}>
+            Venom-Derived Therapeutics &amp; Research Probes
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {s.therapeutics.map((tx) => (
+              <div
+                key={tx.name}
+                className="rounded-lg border p-3.5 space-y-1"
+                style={{ borderColor: 'var(--line)', background: 'var(--surface-alt)' }}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-semibold text-sm">{tx.name}</span>
+                  <span
+                    className={
+                      tx.status === 'approved'
+                        ? 'kb-tag'
+                        : tx.status === 'clinical_trial'
+                        ? 'kb-tag kb-tag-info'
+                        : 'kb-tag kb-tag-plain'
+                    }
+                  >
+                    {tx.status.replace('_', ' ')}
+                  </span>
+                </div>
+                <div className="text-xs" style={{ color: 'var(--mute)' }}>
+                  Derived from: <strong>{tx.sourceToxin}</strong>
+                </div>
+                <div className="text-xs">
+                  {tx.indication}
+                  {renderCites(tx.refIds)}
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
       )}
 
@@ -510,10 +708,39 @@ export function SpeciesProfileView({
       </section>
 
       <div
-        className="rounded-lg p-3 text-xs"
+        className="rounded-lg p-3 text-xs space-y-1.5"
         style={{ background: 'var(--warn-bg)', color: 'var(--warn)' }}
       >
-        Verify details against the original linked papers before citing or relying on them. For research and education only — not medical advice.
+        <div>
+          Verify details against the original linked papers before citing or relying on them. For research and education only — not medical advice.
+        </div>
+        {(s.sourceAttribution || s.wikipediaUrl) && (
+          <div className="pt-1 border-t" style={{ borderColor: 'rgba(154, 74, 18, 0.25)', color: 'var(--ink)' }}>
+            {s.sourceAttribution && <span>{s.sourceAttribution} </span>}
+            {s.sourcePdf && (
+              <a
+                href={s.sourcePdf.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline font-medium mr-3"
+                style={{ color: 'var(--acc)' }}
+              >
+                {s.sourcePdf.label} (PDF)
+              </a>
+            )}
+            {s.wikipediaUrl && (
+              <a
+                href={s.wikipediaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline font-medium"
+                style={{ color: 'var(--acc)' }}
+              >
+                Wikipedia article (CC BY-SA 4.0)
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

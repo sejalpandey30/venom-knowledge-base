@@ -1,0 +1,141 @@
+{
+  "id": "t_albolabris",
+  "slug": "t-albolabris",
+  "scientificName": "Trimeresurus albolabris",
+  "commonNames": [
+    "White-lipped pit viper",
+    "White-lipped tree viper"
+  ],
+  "venomGroup": "snake",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Viperidae",
+    "subfamily": "Crotalinae",
+    "genus": "Trimeresurus",
+    "species": "albolabris",
+    "subspecies": [],
+    "ncbiTaxId": 8767,
+    "whoCategory": "1"
+  },
+  "regions": [
+    "Northeast India",
+    "Southeast Asia",
+    "Thailand",
+    "Indonesia",
+    "Vietnam",
+    "South China"
+  ],
+  "primaryVenomTypes": [
+    "hemotoxic",
+    "cytotoxic",
+    "anticoagulant"
+  ],
+  "toxinFamilyIds": [
+    "SVMP",
+    "PLA2",
+    "SVSP",
+    "CTL"
+  ],
+  "summary": "A widespread arboreal green pit viper across Northeast India and Southeast Asia (syn. Cryptelytrops albolabris). Envenoming produces painful swelling, bruising, and potential defibrination coagulopathy; treated with Green Pit Viper antivenom where available.",
+  "distribution": {
+    "text": "Northeastern India, Myanmar, Thailand, Vietnam, southern China, and parts of Indonesia.",
+    "refIds": [
+      "pmid_32446777",
+      "pmid_35875602"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Thailand (proteomics & neutralization)",
+      "finding": "Venomics identified abundant SVMP, PLA2, SVSP, and C-type lectin-like proteins, correlating with local edema, hemorrhage, and consumptive coagulopathy.",
+      "refIds": [
+        "pmid_32446777"
+      ]
+    },
+    {
+      "population": "Indonesia (comparative Trimeresurus venomics)",
+      "finding": "Confirmed conservation of major viperid families alongside species-specific quantitative shifts between T. albolabris, T. insularis, T. puniceus, and T. purpureomaculatus.",
+      "refIds": [
+        "pmid_35875602"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Causes immediate local pain, swelling, and bruising with occasional thrombocytopenia and hypofibrinogenemia; systemic fatalities are uncommon with modern care.",
+    "symptoms": [
+      "Immediate local pain, swelling, and bruising",
+      "Occasional blistering or local oozing",
+      "Thrombocytopenia and clotting abnormality in moderate/severe bites"
+    ],
+    "bedsideFindings": "Monitor 20WBCT, platelets, and fibrinogen in significant bites.",
+    "onset": "Minutes (local) to hours (coagulopathy)",
+    "refIds": [
+      "pmid_32446777"
+    ],
+    "needsDetail": false
+  },
+  "fieldGuide": {
+    "authority": "(Gray, 1842)",
+    "fangType": "Solenoglyph (hinged front fangs)",
+    "medicalTier": "Tier 2 — other medically important (India)",
+    "habitat": "Forest, shrubland, plantations",
+    "activity": "Nocturnal",
+    "maxLength": "0.6–0.9 m",
+    "lookAlikes": [
+      "Green vine snakes (Ahaetulla spp.)",
+      "Other Trimeresurus species"
+    ],
+    "iucnStatus": "LC (verify)"
+  },
+  "antivenom": {
+    "coveredByIds": [],
+    "hasEffectiveAntivenom": "partial",
+    "notes": [
+      {
+        "text": "Thai Red Cross (QSMI) Green Pit Viper monovalent antivenom is effective in Southeast Asia, but is not part of standard Indian polyvalent antivenom.",
+        "refIds": [
+          "pmid_32446777"
+        ],
+        "evidenceType": "efficacy"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Albolabrin (disintegrin)",
+    "Thrombin-like SVSPs",
+    "P-III SVMPs"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_32446777"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_35875602"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (11 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8767%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8767",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8767"
+    }
+  ],
+  "lastUpdated": "2026-12-21",
+  "uniprotData": {
+    "reviewedVenomProteins": 11,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8767%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  }
+}

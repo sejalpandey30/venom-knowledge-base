@@ -2,7 +2,9 @@
   "id": "b_arietans",
   "slug": "b-arietans",
   "scientificName": "Bitis arietans",
-  "commonNames": ["Puff adder"],
+  "commonNames": [
+    "Puff adder"
+  ],
   "venomGroup": "snake",
   "taxonomy": {
     "kingdom": "Animalia",
@@ -17,62 +19,209 @@
     "ncbiTaxId": 8692,
     "whoCategory": "1"
   },
-  "regions": ["Nigeria", "Tanzania", "South Africa", "Arabian Peninsula"],
-  "primaryVenomTypes": ["cytotoxic", "hemotoxic", "myotoxic"],
-  "toxinFamilyIds": ["SVMP", "SVSP", "PLA2", "CTL"],
+  "regions": [
+    "Nigeria",
+    "Tanzania",
+    "South Africa",
+    "Arabian Peninsula"
+  ],
+  "primaryVenomTypes": [
+    "cytotoxic",
+    "hemotoxic",
+    "myotoxic"
+  ],
+  "toxinFamilyIds": [
+    "SVMP",
+    "SVSP",
+    "PLA2",
+    "CTL"
+  ],
   "summary": "Widespread across sub-Saharan Africa and the Arabian Peninsula and a leading cause of snakebite there. Venom is potently cytotoxic, causing pain, swelling, blistering and necrosis.",
   "distribution": {
     "text": "Sub-Saharan Africa and parts of the Arabian Peninsula.",
-    "refIds": ["pmc11524477"]
+    "refIds": [
+      "pmc11524477"
+    ]
   },
   "composition": [
     {
       "population": "Main families",
       "finding": "SVMPs, SVSPs, PLA2s and C-type lectin-like proteins.",
-      "refIds": ["pmc11524477"]
+      "refIds": [
+        "pmc11524477"
+      ]
     },
     {
       "population": "Nigeria (proteome)",
       "finding": "Serine proteases 22.31% and metalloproteinases 21.06% of venom proteins.",
-      "refIds": ["dingwoke_2021_bbrep"]
+      "refIds": [
+        "dingwoke_2021_bbrep"
+      ]
     },
     {
       "population": "Nigeria, Tanzania, South Africa",
       "finding": "Distinct venom gland transcriptomes, proteomes and functional activity in the three regions.",
-      "refIds": ["pmc11524477"]
+      "refIds": [
+        "pmc11524477"
+      ]
     }
   ],
   "quantified": [
-    { "toxinFamilyId": "SVSP", "population": "Nigeria", "percentage": 22.31, "basis": "proteome", "refId": "dingwoke_2021_bbrep" },
-    { "toxinFamilyId": "SVMP", "population": "Nigeria", "percentage": 21.06, "basis": "proteome", "refId": "dingwoke_2021_bbrep" }
+    {
+      "toxinFamilyId": "SVSP",
+      "population": "Nigeria",
+      "percentage": 22.31,
+      "basis": "proteome",
+      "refId": "dingwoke_2021_bbrep"
+    },
+    {
+      "toxinFamilyId": "SVMP",
+      "population": "Nigeria",
+      "percentage": 21.06,
+      "basis": "proteome",
+      "refId": "dingwoke_2021_bbrep"
+    }
   ],
   "antivenom": {
-    "coveredByIds": ["saimr_poly", "echitab_plus_icp"],
+    "coveredByIds": [
+      "saimr_poly",
+      "echitab_plus_icp"
+    ],
     "hasEffectiveAntivenom": "yes",
     "notes": [
       {
         "text": "Variation between regions does not appear to substantially affect in vitro efficacy of three African polyvalent antivenoms (SAIMR, EchiTAb-Plus, Fav-Afrique).",
-        "antivenomIds": ["saimr_poly", "echitab_plus_icp"],
-        "refIds": ["pmc11524477"],
+        "antivenomIds": [
+          "saimr_poly",
+          "echitab_plus_icp"
+        ],
+        "refIds": [
+          "pmc11524477"
+        ],
         "evidenceType": "efficacy"
       },
       {
         "text": "SAIMR antivenom prevented cytotoxicity in muscle cells but did not block some other in vitro effects.",
-        "antivenomIds": ["saimr_poly"],
-        "refIds": ["pmc4052254"],
+        "antivenomIds": [
+          "saimr_poly"
+        ],
+        "refIds": [
+          "pmc4052254"
+        ],
         "evidenceType": "efficacy"
       }
     ]
   },
-  "notableToxins": ["Bitiscetin (CTL)", "Cytotoxic SVMPs and SVSPs"],
+  "notableToxins": [
+    "Bitiscetin (CTL)",
+    "Cytotoxic SVMPs and SVSPs"
+  ],
   "paperRefs": [
-    { "label": "S1", "refId": "pmc11524477" },
-    { "label": "S2", "refId": "dingwoke_2021_bbrep" },
-    { "label": "S3", "refId": "pmc4052254" },
-    { "label": "S4", "refId": "pmc4340965" }
+    {
+      "label": "S1",
+      "refId": "pmc11524477"
+    },
+    {
+      "label": "S2",
+      "refId": "dingwoke_2021_bbrep"
+    },
+    {
+      "label": "S3",
+      "refId": "pmc4052254"
+    },
+    {
+      "label": "S4",
+      "refId": "pmc4340965"
+    },
+    {
+      "label": "S5",
+      "refId": "pmid_34759827"
+    },
+    {
+      "label": "S6",
+      "refId": "source_pdf_b_arietans"
+    }
   ],
   "externalLinks": [
-    { "label": "NCBI Taxonomy 8692", "source": "NCBI Taxonomy", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8692" }
+    {
+      "label": "UniProt Tox-Prot (18 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8692%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8692",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8692"
+    }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-22",
+  "clinical": {
+    "summary": "Potently cytotoxic and hemorrhagic envenoming characterized by extreme local pain, massive swelling, blistering, tissue necrosis, and systemic hypotension.",
+    "symptoms": [
+      "Severe local pain, progressive swelling, and ecchymosis",
+      "Large hemorrhagic blisters and deep tissue necrosis",
+      "Spontaneous bleeding and thrombocytopenia",
+      "Hypotension, tachycardia, and secondary wound infection"
+    ],
+    "onset": "Immediate local effects (minutes)",
+    "refIds": [
+      "pmc4052254",
+      "pmc11524477"
+    ],
+    "needsDetail": false
+  },
+  "uniprotData": {
+    "reviewedVenomProteins": 18,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8692%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "iucnStatus": "Least Concern",
+  "fieldGuide": {
+    "iucnStatus": "Least Concern",
+    "habitat": "Savannahs and grasslands across Africa and parts of the Arabian Peninsula; absent from true deserts, rainforests, and tropical alpine habitats.",
+    "activity": "Mostly nocturnal; usually ambushes prey.",
+    "maxLength": "Usually about 1.0 m; reported large specimens up to 1.9 m."
+  },
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Puff_adder",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    22.0,
+    -2.0
+  ],
+  "toxicology": {
+    "venomYield": "150–350 mg typical (max 750 mg; Brown 1973: 180–750 mg)",
+    "estimatedHumanLethalDose": "~100 mg (estimated)",
+    "untreatedMortality": "<15% overall untreated (up to 52% in severe neglect cases)",
+    "ld50": [
+      {
+        "value": "0.4–2.0 mg/kg",
+        "route": "IV",
+        "model": "Mouse",
+        "refIds": [
+          "pmid_34759827"
+        ]
+      },
+      {
+        "value": "0.9–3.7 mg/kg",
+        "route": "IP",
+        "model": "Mouse",
+        "refIds": [
+          "pmid_34759827"
+        ]
+      },
+      {
+        "value": "1.0–7.75 mg/kg",
+        "route": "SC",
+        "model": "Mouse",
+        "note": "Mallow et al. 2003 / range across studies",
+        "refIds": [
+          "pmid_34759827"
+        ]
+      }
+    ]
+  },
+  "sourcePdf": {
+    "label": "Puff adder profile source",
+    "url": "/sources/Puff_adder.pdf"
+  }
 }

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   BarChart,
   Bar,
@@ -10,10 +10,9 @@ import {
   PieChart,
   Pie,
 } from 'recharts';
-import { ArrowRight, BookOpenCheck, Dna, Globe2, ShieldAlert } from 'lucide-react';
+import { ArrowRight, BookOpenCheck, Dna, Globe2, Pill, ShieldAlert } from 'lucide-react';
 import { DATASET } from '@/lib/dataset';
 import { WorldMap } from '@/components/WorldMap';
-import { useNavigate } from 'react-router-dom';
 
 const BAR_COLORS = ['#0f6e56', '#2b5cb0', '#9a4a12', '#6b3ea8', '#0d6e78', '#b85c24', '#3f6f8f', '#5a8f3d'];
 
@@ -28,7 +27,8 @@ export function OverviewPage() {
       count: species.filter((s) => s.toxinFamilyIds.includes(tf.id)).length,
     }))
     .filter((d) => d.count > 0)
-    .sort((a, b) => b.count - a.count);
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 12);
 
   const venomTypeCounts = venomTypes
     .map((vt) => ({
@@ -46,16 +46,36 @@ export function OverviewPage() {
     { name: 'Unknown', value: species.filter((s) => s.antivenom.hasEffectiveAntivenom === 'unknown').length, color: '#6b7280' },
   ].filter((x) => x.value > 0);
 
+  const topUniprot = [...species]
+    .filter((s) => (s.uniprotData?.reviewedVenomProteins ?? 0) > 0)
+    .sort((a, b) => (b.uniprotData?.reviewedVenomProteins ?? 0) - (a.uniprotData?.reviewedVenomProteins ?? 0))
+    .slice(0, 10)
+    .map((s) => ({
+      name: `${s.scientificName.split(' ')[0][0]}. ${s.scientificName.split(' ')[1]}`,
+      fullName: s.scientificName,
+      count: s.uniprotData?.reviewedVenomProteins ?? 0,
+      slug: s.slug,
+    }));
+
+  const therapeuticsList = species.flatMap((s) =>
+    (s.therapeutics ?? []).map((tx) => ({
+      ...tx,
+      speciesName: s.scientificName,
+      speciesSlug: s.slug,
+      group: s.venomGroup,
+    }))
+  );
+
   const activeGroups = new Set(species.map((s) => s.venomGroup));
   const lowestCompleteness = [...species]
     .sort((a, b) => a.completeness.score - b.completeness.score)
     .slice(0, 5);
 
   const kpis = [
-    { label: 'Species Profiled', value: stats.speciesCount, sub: `${stats.familyCount} families`, icon: Dna },
+    { label: 'Species Profiled', value: stats.speciesCount, sub: `${stats.venomGroupCount} taxa · ${stats.familyCount} families`, icon: Dna },
     { label: 'Verified References', value: `${stats.verifiedReferenceCount}/${stats.referenceCount}`, sub: `${Math.round((stats.verifiedReferenceCount / Math.max(1, stats.referenceCount)) * 100)}% audited`, icon: BookOpenCheck },
     { label: 'Regions Mapped', value: stats.regionCount, sub: `${antivenoms.length} antivenoms`, icon: Globe2 },
-    { label: 'Avg Completeness', value: `${stats.avgCompleteness}%`, sub: `${species.filter((s) => s.antivenom.hasEffectiveAntivenom === 'no').length} w/o effective AV`, icon: ShieldAlert },
+    { label: 'Avg Completeness', value: `${stats.avgCompleteness}%`, sub: `${therapeuticsList.length} drug leads/probes`, icon: ShieldAlert },
   ];
 
   return (
@@ -64,12 +84,14 @@ export function OverviewPage() {
       <section className="kb-card p-6 sm:p-7">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="max-w-2xl">
-            <span className="kb-tag mb-2">Multi-Taxon Architecture · Extensible Schema</span>
+            <span className="kb-tag mb-2">
+              {stats.venomGroupCount} Active Taxon Groups · UniProt &amp; PubMed Verified
+            </span>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight m-0 mt-1">
               Venom &amp; Antivenom Knowledge Dashboard
             </h1>
             <p className="text-sm sm:text-base mt-2 mb-0" style={{ color: 'var(--mute)' }}>
-              A structured, literature-linked atlas of medically important venomous species—tracking venom composition, toxin families, syndromes, genomes, and regional antivenom gaps. Built to expand seamlessly from snakes to spiders, scorpions, cone snails, jellyfish, and beyond.
+              A structured, literature-linked atlas spanning snakes, spiders, scorpions, cone snails, jellyfish, blue-ringed octopuses, venomous lizards, and honeybees—tracking toxin families, clinical syndromes, antivenom gaps, and venom-derived therapeutics.
             </p>
           </div>
           <div className="flex flex-wrap gap-2 shrink-0">
@@ -103,6 +125,53 @@ export function OverviewPage() {
         ))}
       </section>
 
+      {/* Interactive Taxon Groups Strip */}
+      <section className="kb-card p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 className="text-base font-bold m-0">Explore by Venomous Taxon Group</h2>
+            <p className="text-xs m-0 mt-0.5" style={{ color: 'var(--mute)' }}>
+              {activeGroups.size} of {venomGroups.length} taxonomic groups populated — click any active group to filter the Explorer
+            </p>
+          </div>
+          <Link to="/contribute" className="text-xs font-medium no-underline hover:underline">
+            Scaffold a species →
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          {venomGroups.map((g) => {
+            const count = species.filter((s) => s.venomGroup === g.id).length;
+            const active = activeGroups.has(g.id);
+            const cls = 'rounded-lg border p-3 text-left transition-colors no-underline block';
+            const style = {
+              borderColor: active ? 'var(--acc)' : 'var(--line)',
+              background: active ? 'var(--acc2)' : 'transparent',
+              color: 'var(--ink)',
+            };
+            return active ? (
+              <Link
+                key={g.id}
+                to={`/explorer?group=${encodeURIComponent(g.id)}`}
+                className={`${cls} hover:opacity-90`}
+                style={style}
+              >
+                <div className="text-sm font-semibold">{g.pluralLabel}</div>
+                <div className="text-xs mt-0.5 font-medium" style={{ color: 'var(--acc)' }}>
+                  {count} species active →
+                </div>
+              </Link>
+            ) : (
+              <div key={g.id} className={cls} style={style}>
+                <div className="text-sm font-semibold">{g.pluralLabel}</div>
+                <div className="text-xs mt-0.5" style={{ color: 'var(--mute)' }}>
+                  Schema ready
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Global Distribution Map */}
       <section className="kb-card p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -125,16 +194,15 @@ export function OverviewPage() {
 
       {/* Charts Grid */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        {/* Toxin Families Bar Chart */}
         <div className="kb-card p-5 lg:col-span-2">
           <h2 className="text-base font-bold m-0">Toxin Family Prevalence</h2>
           <p className="text-xs m-0 mt-0.5 mb-4" style={{ color: 'var(--mute)' }}>
-            Number of documented species expressing each major toxin family
+            Top toxin and peptide families across the {stats.speciesCount}-species dataset
           </p>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={toxinCounts} margin={{ top: 4, right: 12, bottom: 8, left: -16 }}>
-                <XAxis dataKey="name" tick={{ fontSize: 12, fill: 'var(--mute)' }} />
+                <XAxis dataKey="name" tick={{ fontSize: 11, fill: 'var(--mute)' }} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: 'var(--mute)' }} />
                 <Tooltip
                   contentStyle={{
@@ -155,7 +223,6 @@ export function OverviewPage() {
           </div>
         </div>
 
-        {/* Antivenom Coverage Pie */}
         <div className="kb-card p-5">
           <h2 className="text-base font-bold m-0">Antivenom Coverage</h2>
           <p className="text-xs m-0 mt-0.5 mb-2" style={{ color: 'var(--mute)' }}>
@@ -202,14 +269,38 @@ export function OverviewPage() {
         </div>
       </section>
 
-      {/* Venom Types & Data Readiness */}
+      {/* UniProt & Venom Syndromes */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="kb-card p-5">
+          <h2 className="text-base font-bold m-0">Reviewed Venom Proteins (UniProt Tox-Prot)</h2>
+          <p className="text-xs m-0 mt-0.5 mb-4" style={{ color: 'var(--mute)' }}>
+            Top 10 species by live reviewed toxin/venom protein entries in UniProtKB
+          </p>
+          <div className="h-64 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={topUniprot} layout="vertical" margin={{ left: 10, right: 20, top: 4, bottom: 4 }}>
+                <XAxis type="number" tick={{ fontSize: 11, fill: 'var(--mute)' }} />
+                <YAxis type="category" dataKey="name" width={92} tick={{ fontSize: 11, fill: 'var(--ink)' }} />
+                <Tooltip
+                  contentStyle={{
+                    background: 'var(--surface)',
+                    borderColor: 'var(--line)',
+                    borderRadius: 8,
+                    fontSize: 12,
+                  }}
+                />
+                <Bar dataKey="count" radius={[0, 6, 6, 0]} fill="#2b5cb0" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
         <div className="kb-card p-5">
           <h2 className="text-base font-bold m-0">Venom Syndromes &amp; Types</h2>
           <p className="text-xs m-0 mt-0.5 mb-4" style={{ color: 'var(--mute)' }}>
-            Primary clinical/mechanistic classifications represented
+            Clinical and mechanistic classifications represented
           </p>
-          <div className="space-y-2.5">
+          <div className="space-y-2.5 max-h-64 overflow-y-auto pr-1">
             {venomTypeCounts.map((vt) => (
               <div key={vt.name}>
                 <div className="flex justify-between text-xs mb-1">
@@ -229,11 +320,47 @@ export function OverviewPage() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Therapeutics Spotlight & Curation Queue */}
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="kb-card p-5 space-y-3">
+          <div className="flex items-center gap-2">
+            <Pill size={16} style={{ color: 'var(--acc)' }} />
+            <h2 className="text-base font-bold m-0">Venom-Derived Drugs &amp; Therapeutic Leads</h2>
+          </div>
+          <div className="divide-y" style={{ borderColor: 'var(--line)' }}>
+            {therapeuticsList.slice(0, 8).map((tx) => (
+              <div key={`${tx.speciesSlug}-${tx.name}`} className="py-2.5 flex items-start justify-between gap-3">
+                <div className="text-xs">
+                  <div className="font-semibold text-sm">{tx.name}</div>
+                  <div style={{ color: 'var(--mute)' }}>
+                    <Link to={`/species/${tx.speciesSlug}`} className="italic no-underline hover:underline">
+                      {tx.speciesName}
+                    </Link>{' '}
+                    · {tx.indication}
+                  </div>
+                </div>
+                <span
+                  className={
+                    tx.status === 'approved'
+                      ? 'kb-tag shrink-0'
+                      : tx.status === 'clinical_trial'
+                      ? 'kb-tag kb-tag-info shrink-0'
+                      : 'kb-tag kb-tag-plain shrink-0'
+                  }
+                >
+                  {tx.status.replace('_', ' ')}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
 
         <div className="kb-card p-5">
           <h2 className="text-base font-bold m-0">Curation Priority Queue</h2>
-          <p className="text-xs m-0 mt-0.5 mb-4" style={{ color: 'var(--mute)' }}>
-            Profiles with the lowest auto-computed completeness scores (good targets for clinical/proteomic enrichment)
+          <p className="text-xs m-0 mt-0.5 mb-3" style={{ color: 'var(--mute)' }}>
+            Profiles with the lowest completeness scores (targets for future quantified proteomics &amp; genomes)
           </p>
           <div className="divide-y" style={{ borderColor: 'var(--line)' }}>
             {lowestCompleteness.map((s) => (
@@ -247,7 +374,7 @@ export function OverviewPage() {
                     {s.scientificName}
                   </Link>
                   <div className="text-xs" style={{ color: 'var(--mute)' }}>
-                    {s.commonNames[0]} · Missing:{' '}
+                    {s.commonNames[0]} ({s.venomGroup}) · Missing:{' '}
                     {[
                       !s.completeness.clinical && 'clinical',
                       !s.completeness.quantifiedProteome && 'quantified %',
@@ -261,42 +388,6 @@ export function OverviewPage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Multi-Taxon Expansion Slots */}
-      <section className="kb-card p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <div>
-            <h2 className="text-base font-bold m-0">Venomous Taxa Roadmap</h2>
-            <p className="text-xs m-0 mt-0.5" style={{ color: 'var(--mute)' }}>
-              Folder structure and Zod schemas are pre-configured for all {venomGroups.length} taxonomic groups
-            </p>
-          </div>
-          <Link to="/contribute" className="text-xs font-medium no-underline hover:underline">
-            Scaffold a species →
-          </Link>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-          {venomGroups.map((g) => {
-            const count = species.filter((s) => s.venomGroup === g.id).length;
-            const active = activeGroups.has(g.id);
-            return (
-              <div
-                key={g.id}
-                className="rounded-lg border p-3"
-                style={{
-                  borderColor: active ? 'var(--acc)' : 'var(--line)',
-                  background: active ? 'var(--acc2)' : 'transparent',
-                }}
-              >
-                <div className="text-sm font-semibold">{g.pluralLabel}</div>
-                <div className="text-xs mt-0.5" style={{ color: active ? 'var(--acc)' : 'var(--mute)' }}>
-                  {count > 0 ? `${count} species active` : 'Schema ready'}
-                </div>
-              </div>
-            );
-          })}
         </div>
       </section>
     </div>

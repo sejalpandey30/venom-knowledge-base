@@ -1,0 +1,152 @@
+{
+  "id": "d_acutus",
+  "slug": "d-acutus",
+  "scientificName": "Deinagkistrodon acutus",
+  "commonNames": [
+    "Hundred-pace viper",
+    "Five-pace snake",
+    "Sharp-nosed pit viper"
+  ],
+  "venomGroup": "snake",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Viperidae",
+    "subfamily": "Crotalinae",
+    "genus": "Deinagkistrodon",
+    "species": "acutus",
+    "subspecies": [],
+    "whoCategory": "1",
+    "ncbiTaxId": 36307
+  },
+  "regions": [
+    "China",
+    "South China",
+    "Taiwan",
+    "Vietnam",
+    "East Asia"
+  ],
+  "primaryVenomTypes": [
+    "hemotoxic",
+    "anticoagulant",
+    "cytotoxic",
+    "myotoxic"
+  ],
+  "toxinFamilyIds": [
+    "SVMP",
+    "SVSP",
+    "PLA2",
+    "CTL",
+    "LAAO",
+    "DIS"
+  ],
+  "summary": "Large East Asian pit viper renowned for massive venom yield, severe thrombocytopenia, persistent local hemorrhage, blistering, and tissue necrosis requiring rapid specific antivenom.",
+  "distribution": {
+    "text": "Southern China, Taiwan, northern Vietnam, and northern Laos in forested hills and mountain streams.",
+    "refIds": [
+      "pmid_30268686"
+    ]
+  },
+  "composition": [
+    {
+      "population": "China / Taiwan",
+      "finding": "Rich in hemorrhagic SVMPs, thrombin-like and fibrinogenolytic SVSPs, CTLs (acutin/agkicetin), and myotoxic PLA2.",
+      "refIds": [
+        "pmid_35408629"
+      ]
+    },
+    {
+      "population": "Clinical coagulopathy",
+      "finding": "Characterized by rapid hypofibrinogenemia, thrombocytopenia, and severe local hemorrhagic bullae.",
+      "refIds": [
+        "pmid_42579723"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Severe rapid swelling, pain, hemorrhagic blistering, necrosis, profound thrombocytopenia, and systemic bleeding; compartment syndrome and amputation are documented complications.",
+    "symptoms": [
+      "Rapid massive swelling and hemorrhagic bullae",
+      "Severe thrombocytopenia and defibrination",
+      "Local tissue necrosis and ulceration",
+      "Systemic hemorrhage and shock"
+    ],
+    "onset": "Minutes to 2 hours",
+    "refIds": [
+      "pmid_42579723",
+      "pmid_30268686"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "taiwan_hemorrhagic_biv"
+    ],
+    "hasEffectiveAntivenom": "yes",
+    "notes": [
+      {
+        "text": "Specific F(ab')2 antivenom produced in Taiwan and mainland China markedly reduces coagulopathy and mortality when administered early.",
+        "antivenomIds": [
+          "taiwan_hemorrhagic_biv"
+        ],
+        "refIds": [
+          "pmid_30268686"
+        ],
+        "evidenceType": "efficacy"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Acuthrombin (SVSP)",
+    "Acutolysins (SVMP)",
+    "Agkicetin (CTL)"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_42579723"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_35408629"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_30268686"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (41 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A36307%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 36307",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=36307"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Solenoglyph (large hinged front fangs)",
+    "activity": "Nocturnal",
+    "maxLength": "1.2–2.0 m",
+    "habitat": "Montane forests, bamboo thickets, rocky stream banks",
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "mapCoords": [
+    115.0,
+    26.5
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 41,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A36307%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

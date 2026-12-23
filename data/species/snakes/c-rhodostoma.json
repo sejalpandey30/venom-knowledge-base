@@ -2,7 +2,9 @@
   "id": "c_rhodostoma",
   "slug": "c-rhodostoma",
   "scientificName": "Calloselasma rhodostoma",
-  "commonNames": ["Malayan pit viper"],
+  "commonNames": [
+    "Malayan pit viper"
+  ],
   "venomGroup": "snake",
   "taxonomy": {
     "kingdom": "Animalia",
@@ -17,53 +19,174 @@
     "ncbiTaxId": 8717,
     "whoCategory": "1"
   },
-  "regions": ["Malaysia", "Thailand", "Indonesia", "Vietnam"],
-  "primaryVenomTypes": ["hemotoxic", "anticoagulant", "cytotoxic"],
-  "toxinFamilyIds": ["SVMP", "SVSP", "PLA2"],
+  "regions": [
+    "Malaysia",
+    "Thailand",
+    "Indonesia",
+    "Vietnam"
+  ],
+  "primaryVenomTypes": [
+    "hemotoxic",
+    "anticoagulant",
+    "cytotoxic"
+  ],
+  "toxinFamilyIds": [
+    "SVMP",
+    "SVSP",
+    "PLA2"
+  ],
   "summary": "The commonest cause of snakebite in Malaysia and Thailand. Envenoming brings hemorrhage, consumptive coagulopathy, thrombocytopenia and local necrosis; the serine protease ancrod was developed from its venom.",
   "distribution": {
     "text": "Widely distributed in Southeast Asia; venoms compared from Malaysia, Indonesia, Thailand and Vietnam.",
-    "refIds": ["tang_2019_crhodostoma", "pmc6266455"]
+    "refIds": [
+      "tang_2019_crhodostoma",
+      "pmc6266455"
+    ]
   },
   "composition": [
     {
       "population": "Malaysia",
       "finding": "114 proteins from 15 toxin families identified.",
-      "refIds": ["pmc6266455"]
+      "refIds": [
+        "pmc6266455"
+      ]
     },
     {
       "population": "Four regions",
       "finding": "SDS-PAGE patterns were similar with minor variations; compositional differences partly explain differences in antivenom immunoreactivity.",
-      "refIds": ["tang_2019_crhodostoma"]
+      "refIds": [
+        "tang_2019_crhodostoma"
+      ]
     }
   ],
   "quantified": [],
   "antivenom": {
-    "coveredByIds": ["qsmi_c_rhodostoma"],
+    "coveredByIds": [
+      "qsmi_c_rhodostoma"
+    ],
     "hasEffectiveAntivenom": "partial",
     "notes": [
       {
         "text": "Thai C. rhodostoma monovalent antivenom was tested against venoms from the four regions.",
-        "antivenomIds": ["qsmi_c_rhodostoma"],
-        "refIds": ["tang_2019_crhodostoma"],
+        "antivenomIds": [
+          "qsmi_c_rhodostoma"
+        ],
+        "refIds": [
+          "tang_2019_crhodostoma"
+        ],
         "evidenceType": "efficacy"
       },
       {
         "text": "A Vietnamese bite case shows the limits of non-region-specific antivenom and of delayed administration (given 33 and 39 hours after the bite).",
-        "antivenomIds": ["qsmi_c_rhodostoma"],
-        "refIds": ["pmc12737782"],
+        "antivenomIds": [
+          "qsmi_c_rhodostoma"
+        ],
+        "refIds": [
+          "pmc12737782"
+        ],
         "evidenceType": "gap"
       }
     ]
   },
-  "notableToxins": ["Ancrod (thrombin-like SVSP)", "Rhodostomin (disintegrin)"],
+  "notableToxins": [
+    "Ancrod (thrombin-like SVSP)",
+    "Rhodostomin (disintegrin)"
+  ],
   "paperRefs": [
-    { "label": "S1", "refId": "pmc6266455" },
-    { "label": "S2", "refId": "tang_2019_crhodostoma" },
-    { "label": "S3", "refId": "pmc12737782" }
+    {
+      "label": "S1",
+      "refId": "pmc6266455"
+    },
+    {
+      "label": "S2",
+      "refId": "tang_2019_crhodostoma"
+    },
+    {
+      "label": "S3",
+      "refId": "pmc12737782"
+    },
+    {
+      "label": "S4",
+      "refId": "pmid_36806336"
+    },
+    {
+      "label": "S5",
+      "refId": "source_pdf_c_rhodostoma"
+    }
   ],
   "externalLinks": [
-    { "label": "NCBI Taxonomy 8717", "source": "NCBI Taxonomy", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8717" }
+    {
+      "label": "UniProt Tox-Prot (17 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8717%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8717",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8717"
+    }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-22",
+  "clinical": {
+    "summary": "Causes significant local pain, hemorrhagic blistering, necrosis, thrombocytopenia, and persistent defibrination coagulopathy across Southeast Asia.",
+    "symptoms": [
+      "Local swelling, bruising, blistering, and necrosis",
+      "Persistent oozing and systemic hemorrhage",
+      "Consumptive coagulopathy and severe thrombocytopenia",
+      "Shock and acute kidney injury if untreated"
+    ],
+    "onset": "Minutes (local) to hours (coagulopathy)",
+    "refIds": [
+      "pmc6266455",
+      "pmc12737782"
+    ],
+    "needsDetail": false
+  },
+  "therapeutics": [
+    {
+      "name": "Ancrod (defibrinogenating enzyme)",
+      "sourceToxin": "Thrombin-like SVSP",
+      "status": "clinical_trial",
+      "indication": "Studied as a defibrinogenating anticoagulant in acute ischemic stroke and thrombosis",
+      "refIds": [
+        "pmc6266455"
+      ]
+    },
+    {
+      "name": "Rhodocytin (aggretin)",
+      "sourceToxin": "CTL (C-type lectin-like protein)",
+      "status": "research_tool",
+      "indication": "Canonical CLEC-2 (CLEC1B) platelet activation and thrombosis signaling probe",
+      "refIds": [
+        "pmid_36806336"
+      ]
+    }
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 17,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8717%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "iucnStatus": "Least Concern",
+  "fieldGuide": {
+    "iucnStatus": "Least Concern",
+    "authority": "(Kuhl, 1824)",
+    "fangType": "Solenoglyph (hinged front fangs)",
+    "habitat": "Rubber and palm plantations, coastal forest floor, leaf litter",
+    "activity": "Nocturnal; ambush predator"
+  },
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Calloselasma",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    102.0,
+    11.0
+  ],
+  "toxicology": {
+    "untreatedMortality": "~2% mortality reported in northern Malaysia (~700 bites/year)",
+    "ld50": []
+  },
+  "sourcePdf": {
+    "label": "Malayan pit viper profile source",
+    "url": "/sources/Calloselasma.pdf"
+  }
 }

@@ -1,0 +1,156 @@
+{
+  "id": "p_nigriventer",
+  "slug": "p-nigriventer",
+  "scientificName": "Phoneutria nigriventer",
+  "commonNames": [
+    "Brazilian wandering spider",
+    "Armed spider",
+    "Banana spider"
+  ],
+  "venomGroup": "spider",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Arthropoda",
+    "class": "Arachnida",
+    "order": "Araneae",
+    "family": "Ctenidae",
+    "genus": "Phoneutria",
+    "species": "nigriventer",
+    "subspecies": [],
+    "whoCategory": "not_applicable",
+    "ncbiTaxId": 6918
+  },
+  "regions": [
+    "South America",
+    "Brazil",
+    "Argentina",
+    "Paraguay",
+    "Uruguay"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "autonomic"
+  ],
+  "toxinFamilyIds": [
+    "ICK",
+    "NaTx",
+    "HYAL"
+  ],
+  "summary": "Aggressive nocturnal South American spider producing a complex neurotoxic peptide cocktail (PhTx1–4) causing intense pain, autonomic storm, and rare life-threatening pulmonary edema in children.",
+  "distribution": {
+    "text": "Brazil (especially Southeast and South), northern Argentina, Paraguay, and Uruguay.",
+    "refIds": [
+      "pmid_29913196"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Venom proteome",
+      "finding": "Rich in disulfide-bonded ICK neurotoxins (PhTx1–4 families) modulating voltage-gated Na⁺, Ca²⁺, and K⁺ channels.",
+      "refIds": [
+        "pmid_30067761",
+        "pmid_26803659"
+      ]
+    },
+    {
+      "population": "Peptide pharmacology",
+      "finding": "PnTx2-6 modulates Na⁺ channel inactivation and nitric oxide pathways, studied preclinically for erectile dysfunction.",
+      "refIds": [
+        "pmid_26803659"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Immediate excruciating local pain, diaphoresis, tachycardia, hypertension, nausea, and priapism (particularly in boys); severe systemic toxicity is most dangerous in young children.",
+    "symptoms": [
+      "Immediate severe radiating pain",
+      "Hypertension, tachycardia, and diaphoresis",
+      "Salivation, vomiting, and priapism",
+      "Rare pulmonary edema in children"
+    ],
+    "onset": "Immediate (minutes)",
+    "refIds": [
+      "pmid_29913196"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "butantan_antiarachnid"
+    ],
+    "hasEffectiveAntivenom": "yes",
+    "notes": [
+      {
+        "text": "Severe systemic cases are treated with Butantan polyvalent Antiarachnid Serum (Soro Antiaracnídico) alongside aggressive local analgesia.",
+        "antivenomIds": [
+          "butantan_antiarachnid"
+        ],
+        "refIds": [
+          "pmid_29913196"
+        ],
+        "evidenceType": "efficacy"
+      }
+    ]
+  },
+  "notableToxins": [
+    "PnTx2-6 (δ-ctenitoxin)",
+    "PhTx3 (Ca²⁺ channel blocker)",
+    "PhTx4 (TRPA1/Na⁺ modulator)"
+  ],
+  "therapeutics": [
+    {
+      "name": "PnPP-19 (synthetic peptide from PnTx2-6)",
+      "sourceToxin": "PnTx2-6 (ICK neurotoxin)",
+      "status": "preclinical",
+      "indication": "Experimental nitric-oxide-mediated vasodilator for erectile dysfunction and analgesia",
+      "refIds": [
+        "pmid_26803659"
+      ]
+    }
+  ],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_30067761"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_26803659"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_29913196"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (31 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6918%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 6918",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=6918"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Cheliceral fangs (large)",
+    "activity": "Nocturnal; active hunter",
+    "maxLength": "13–15 cm leg span",
+    "habitat": "Forest floor, banana plantations, urban clutter, shoes",
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "mapCoords": [
+    -46.6,
+    -23.5
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 31,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6918%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

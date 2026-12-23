@@ -2,7 +2,10 @@
   "id": "naja_naja",
   "slug": "naja-naja",
   "scientificName": "Naja naja",
-  "commonNames": ["Indian cobra", "Spectacled cobra"],
+  "commonNames": [
+    "Indian cobra",
+    "Spectacled cobra"
+  ],
   "venomGroup": "snake",
   "taxonomy": {
     "kingdom": "Animalia",
@@ -16,39 +19,65 @@
     "ncbiTaxId": 35670,
     "whoCategory": "1"
   },
-  "regions": ["India", "Sri Lanka", "Pakistan"],
-  "primaryVenomTypes": ["neurotoxic", "postsynaptic_neurotoxic", "cytotoxic"],
-  "toxinFamilyIds": ["3FTx", "PLA2", "CRISP", "SVMP"],
+  "regions": [
+    "India",
+    "Sri Lanka",
+    "Pakistan"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "postsynaptic_neurotoxic",
+    "cytotoxic"
+  ],
+  "toxinFamilyIds": [
+    "3FTx",
+    "PLA2",
+    "CRISP",
+    "SVMP"
+  ],
   "summary": "One of India's \"Big Four\" medically important snakes. Venom is dominated by three-finger toxins, with composition that varies between populations.",
   "distribution": {
     "text": "Found across most of India except the northeastern states; also reported from Sri Lanka and Pakistan. Co-occurs with Naja kaouthia in the northern Gangetic plain.",
-    "refIds": ["deka_2023_toxins", "pmc7690644"]
+    "refIds": [
+      "deka_2023_toxins",
+      "pmc7690644"
+    ]
   },
   "composition": [
     {
       "population": "Sri Lanka",
       "finding": "Three-finger toxins make up 72.19% of venom proteins and 87.54% of toxin transcript expression.",
-      "refIds": ["naja_naja_pmc8402536"]
+      "refIds": [
+        "naja_naja_pmc8402536"
+      ]
     },
     {
       "population": "India vs Sri Lanka",
       "finding": "3FTx dominant (cytotoxin subtype predominant), then PLA2, CRISP, SVMP and others. Postsynaptic neurotoxins first identified in the Sri Lankan venom.",
-      "refIds": ["pmid_26506536"]
+      "refIds": [
+        "pmid_26506536"
+      ]
     },
     {
       "population": "India (genus-wide)",
       "finding": "Naja naja, N. oxiana and N. kaouthia profiled; PLA2 neutralization poor for venoms far from the immunizing venom source.",
-      "refIds": ["deka_2023_toxins"]
+      "refIds": [
+        "deka_2023_toxins"
+      ]
     },
     {
       "population": "Pakistan",
       "finding": "Comparative proteomics of N. naja and N. oxiana.",
-      "refIds": ["pmc7690644"]
+      "refIds": [
+        "pmc7690644"
+      ]
     },
     {
       "population": "Big Four comparison",
       "finding": "3FTx and PLA2 in both cobra and krait; more SVMPs in N. naja than in B. caeruleus.",
-      "refIds": ["choudhury_2017_toxicon"]
+      "refIds": [
+        "choudhury_2017_toxicon"
+      ]
     }
   ],
   "quantified": [
@@ -68,58 +97,182 @@
     }
   ],
   "genome": {
-    "text": "Near-chromosomal assembly (scaffold N50 223.35 Mb); 23,248 protein-coding genes, 12,346 expressed in venom gland; 139 toxin genes from 33 families; 19 venom-gland-specific toxin genes proposed as the core venom.",
+    "text": "Near-chromosomal reference genome (~1.79 Gb haploid; diploid karyotype 2n = 38 chromosomes; 43.22% repetitive content, 40.46% GC; scaffold N50 223.35 Mb); 23,248 protein-coding genes, 12,346 expressed in venom gland; 139 toxin genes from 33 families (109 upregulated >2-fold), including 19 venom-gland-specific toxin genes (VSTs: 9 3FTx, 6 SVMP, 2 Kunitz, 1 NGF, 1 CRISP) proposed as the core effector venom (Suryamohan et al., 2020).",
     "assemblyStatus": "chromosome",
-    "refIds": ["pmid_31907489"]
+    "refIds": [
+      "pmid_31907489"
+    ]
   },
   "clinical": {
-    "summary": "Systemic neuromuscular paralysis plus local cytotoxic effects (detailed symptom list still to be expanded from clinical literature).",
-    "symptoms": ["Systemic neuromuscular paralysis", "Local pain and swelling"],
-    "refIds": ["naja_naja_pmc8402536", "pmid_26506536"],
-    "needsDetail": true
+    "summary": "Systemic descending neuromuscular paralysis combined with pronounced local cytotoxic injury (pain, swelling, blistering, and potential tissue necrosis).",
+    "symptoms": [
+      "Ptosis, ophthalmoplegia, and bulbar weakness",
+      "Progressive respiratory muscle paralysis",
+      "Severe local pain, edema, blistering, and necrosis",
+      "Nausea, vomiting, and abdominal pain in early systemic envenoming"
+    ],
+    "onset": "30 minutes to 6 hours",
+    "refIds": [
+      "naja_naja_pmc8402536",
+      "pmid_26506536"
+    ],
+    "needsDetail": false,
+    "bedsideFindings": "Clotting usually normal (20WBCT); neurological signs and local necrosis prominent."
   },
   "antivenom": {
-    "coveredByIds": ["indian_pav"],
+    "coveredByIds": [
+      "indian_pav"
+    ],
     "hasEffectiveAntivenom": "partial",
     "notes": [
       {
         "text": "Indian polyvalent antivenom is made from the Big Four venoms.",
-        "antivenomIds": ["indian_pav"],
-        "refIds": ["deka_2023_toxins"],
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "deka_2023_toxins"
+        ],
         "evidenceType": "production"
       },
       {
         "text": "VINS polyvalent antivenom bound all toxins from Indian and Sri Lankan venoms, but more avidly to the Indian venom.",
-        "antivenomIds": ["indian_pav"],
-        "refIds": ["pmid_26506536"],
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "pmid_26506536"
+        ],
         "evidenceType": "efficacy"
       },
       {
         "text": "Venoms richer in neurotoxins appear less effectively neutralized by marketed Indian antivenoms.",
-        "antivenomIds": ["indian_pav"],
-        "refIds": ["naja_naja_pmc8402536"],
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "naja_naja_pmc8402536"
+        ],
         "evidenceType": "gap"
       },
       {
         "text": "Cross-population PLA2 neutralization is a known gap.",
-        "antivenomIds": ["indian_pav"],
-        "refIds": ["deka_2023_toxins"],
+        "antivenomIds": [
+          "indian_pav"
+        ],
+        "refIds": [
+          "deka_2023_toxins"
+        ],
         "evidenceType": "gap"
       }
     ]
   },
-  "notableToxins": ["Cytotoxins (3FTx)", "Postsynaptic α-neurotoxins", "Cobra venom factor"],
+  "notableToxins": [
+    "Cytotoxins (3FTx)",
+    "Postsynaptic α-neurotoxins",
+    "Cobra venom factor"
+  ],
   "paperRefs": [
-    { "label": "S1", "refId": "naja_naja_pmc8402536" },
-    { "label": "S2", "refId": "pmid_26506536" },
-    { "label": "S3", "refId": "pmid_31907489" },
-    { "label": "S4", "refId": "deka_2023_toxins" },
-    { "label": "S5", "refId": "pmc7690644" },
-    { "label": "S6", "refId": "choudhury_2017_toxicon" },
-    { "label": "S7", "refId": "bmcbiol_2024_ontogeny" }
+    {
+      "label": "S1",
+      "refId": "naja_naja_pmc8402536"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_26506536"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_31907489"
+    },
+    {
+      "label": "S4",
+      "refId": "deka_2023_toxins"
+    },
+    {
+      "label": "S5",
+      "refId": "pmc7690644"
+    },
+    {
+      "label": "S6",
+      "refId": "choudhury_2017_toxicon"
+    },
+    {
+      "label": "S7",
+      "refId": "bmcbiol_2024_ontogeny"
+    },
+    {
+      "label": "S8",
+      "refId": "pmid_42715346"
+    },
+    {
+      "label": "S9",
+      "refId": "source_pdf_naja_naja"
+    }
   ],
   "externalLinks": [
-    { "label": "NCBI Taxonomy 35670", "source": "NCBI Taxonomy", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=35670" }
+    {
+      "label": "UniProt Tox-Prot (27 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A35670%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 35670",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=35670"
+    }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-22",
+  "uniprotData": {
+    "reviewedVenomProteins": 27,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A35670%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "fieldGuide": {
+    "authority": "(Linnaeus, 1758)",
+    "fangType": "Proteroglyph (fixed front fangs)",
+    "medicalTier": "Tier 1 — Big Four (India)",
+    "habitat": "Farmland, scrub, forest edge, villages, rodent burrows, termite mounds",
+    "activity": "Crepuscular / nocturnal",
+    "maxLength": "1.5–2.2 m",
+    "lookAlikes": [
+      "Indian rat snake (Ptyas mucosa, no hood)",
+      "Other Naja spp."
+    ],
+    "iucnStatus": "Least Concern"
+  },
+  "therapeutics": [
+    {
+      "name": "Oligoclonal nanobody recombinant antivenom",
+      "sourceToxin": "3FTx / neurotoxic & cytotoxic fractions",
+      "status": "preclinical",
+      "indication": "Five-nanobody cocktail protecting mice against Indian cobra and king cobra venoms (Sci Transl Med 2026)",
+      "refIds": [
+        "pmid_42715346"
+      ]
+    }
+  ],
+  "iucnStatus": "Least Concern",
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Indian_cobra",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    81.0,
+    23.0
+  ],
+  "toxicology": {
+    "venomYield": "169–250 mg avg dry weight per bite (Minton 1974: 170–250 mg)",
+    "ld50": [
+      {
+        "value": "0.56 mg/kg (range 0.22–0.84 mg/kg)",
+        "route": "SC",
+        "model": "Mouse",
+        "note": "Varies geographically (0.22 mg/kg Pakistan N. n. karachiensis; 0.29 mg/kg NW India)",
+        "refIds": []
+      }
+    ]
+  },
+  "sourcePdf": {
+    "label": "Indian cobra profile source",
+    "url": "/sources/Indian_cobra.pdf"
+  }
 }

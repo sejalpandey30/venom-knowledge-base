@@ -2,7 +2,9 @@
   "id": "c_durissus",
   "slug": "c-durissus",
   "scientificName": "Crotalus durissus",
-  "commonNames": ["South American rattlesnake"],
+  "commonNames": [
+    "South American rattlesnake"
+  ],
   "venomGroup": "snake",
   "taxonomy": {
     "kingdom": "Animalia",
@@ -13,76 +15,292 @@
     "subfamily": "Crotalinae",
     "genus": "Crotalus",
     "species": "durissus",
-    "subspecies": ["C. d. terrificus", "C. d. collilineatus", "C. d. cascavella", "C. d. ruruima"],
+    "subspecies": [
+      "C. d. terrificus",
+      "C. d. collilineatus",
+      "C. d. cascavella",
+      "C. d. ruruima"
+    ],
     "ncbiTaxId": 8732,
     "whoCategory": "1"
   },
-  "regions": ["Brazil", "Argentina", "South America"],
-  "primaryVenomTypes": ["neurotoxic", "presynaptic_neurotoxic", "myotoxic", "nephrotoxic"],
-  "toxinFamilyIds": ["PLA2", "SVMP", "CTL", "SVSP"],
+  "regions": [
+    "Brazil",
+    "Argentina",
+    "South America"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "presynaptic_neurotoxic",
+    "myotoxic",
+    "nephrotoxic"
+  ],
+  "toxinFamilyIds": [
+    "PLA2",
+    "SVMP",
+    "CTL",
+    "SVSP"
+  ],
   "summary": "Brazil's most lethal rattlesnake. Venom is usually neurotoxic (Type II) and dominated by crotoxin, with notable variation between populations.",
   "distribution": {
     "text": "Most of South America; in Brazil a single species with several subspecies (C. d. terrificus, collilineatus, cascavella, ruruima).",
-    "refIds": ["pmc7187639", "pmc7449379"]
+    "refIds": [
+      "pmc7187639",
+      "pmc7449379"
+    ]
   },
   "composition": [
     {
       "population": "Main toxins",
       "finding": "Crotoxin, convulxin, gyroxin and crotamine; crotamine is present or absent depending on subspecies and origin.",
-      "refIds": ["pmc7187639"]
+      "refIds": [
+        "pmc7187639"
+      ]
     },
     {
       "population": "Crotoxin",
       "finding": "A neurotoxic PLA2 making up 70-90% of the venom proteome.",
-      "refIds": ["pmc5427561"]
+      "refIds": [
+        "pmc5427561"
+      ]
     },
     {
       "population": "Geographic variation",
       "finding": "PLA2 isoform complexity varies geographically and may explain greater neurotoxicity in some regions.",
-      "refIds": ["pmc7449379"]
+      "refIds": [
+        "pmc7449379"
+      ]
     },
     {
       "population": "Roraima (C. d. ruruima)",
       "finding": "Shows hemorrhagic Type I venom, unusual for South America.",
-      "refIds": ["cdurissus_ruruima_2025"]
+      "refIds": [
+        "cdurissus_ruruima_2025"
+      ]
     }
   ],
   "quantified": [
-    { "toxinFamilyId": "PLA2", "population": "General proteome (crotoxin)", "minPct": 70, "maxPct": 90, "basis": "proteome", "refId": "pmc5427561" }
+    {
+      "toxinFamilyId": "PLA2",
+      "population": "General proteome (crotoxin)",
+      "minPct": 70,
+      "maxPct": 90,
+      "basis": "proteome",
+      "refId": "pmc5427561"
+    },
+    {
+      "toxinFamilyId": "PLA2",
+      "population": "C. d. terrificus (crotoxin)",
+      "minPct": 48.5,
+      "maxPct": 89.4,
+      "basis": "proteome",
+      "note": "Typically 60–70% depending on locality",
+      "refId": "pmid_32613194"
+    },
+    {
+      "toxinFamilyId": "PLA2",
+      "population": "C. d. collilineatus (total PLA2; 67.4% crotoxin)",
+      "percentage": 72,
+      "basis": "proteome",
+      "refId": "pmid_20542151"
+    },
+    {
+      "toxinFamilyId": "PLA2",
+      "population": "C. d. cascavella (total PLA2; 72.5% crotoxin)",
+      "percentage": 90.6,
+      "basis": "proteome",
+      "refId": "pmid_20542151"
+    },
+    {
+      "toxinFamilyId": "PLA2",
+      "population": "C. d. cumanensis",
+      "minPct": 32,
+      "maxPct": 44,
+      "basis": "proteome",
+      "note": "Select populations also express up to 55% crotamine",
+      "refId": "pmid_36006194"
+    },
+    {
+      "toxinFamilyId": "SVMP",
+      "population": "C. d. ruruima Type I (hemorrhagic)",
+      "percentage": 33,
+      "basis": "proteome",
+      "note": "Paired with ~10% PLA2; color driven by LAAO/cofactors",
+      "refId": "cdurissus_ruruima_2025"
+    },
+    {
+      "toxinFamilyId": "PLA2",
+      "population": "C. d. ruruima Type II (neurotoxic)",
+      "percentage": 21,
+      "basis": "proteome",
+      "note": "Paired with ~11% SVMP",
+      "refId": "cdurissus_ruruima_2025"
+    }
   ],
   "antivenom": {
-    "coveredByIds": ["butantan_anticrotalic", "anavip"],
+    "coveredByIds": [
+      "butantan_anticrotalic",
+      "anavip"
+    ],
     "hasEffectiveAntivenom": "partial",
     "notes": [
       {
         "text": "Butantan's anticrotalic serum is made from C. d. terrificus and C. d. collilineatus venoms (50% each); using both crotamine-positive and -negative venoms is advised.",
-        "antivenomIds": ["butantan_anticrotalic"],
-        "refIds": ["pmc5427561"],
+        "antivenomIds": [
+          "butantan_anticrotalic"
+        ],
+        "refIds": [
+          "pmc5427561"
+        ],
         "evidenceType": "production"
       },
       {
         "text": "Antivenom raised against a mixture with 20% crotamine and 57% crotoxin reacted with most venom components.",
-        "antivenomIds": ["butantan_anticrotalic"],
-        "refIds": ["pmc5427561"],
+        "antivenomIds": [
+          "butantan_anticrotalic"
+        ],
+        "refIds": [
+          "pmc5427561"
+        ],
         "evidenceType": "efficacy"
       },
       {
         "text": "Crotalus antivenom did not reduce hemorrhage caused by Type I (ruruima) venom.",
-        "antivenomIds": ["butantan_anticrotalic"],
-        "refIds": ["cdurissus_ruruima_2025"],
+        "antivenomIds": [
+          "butantan_anticrotalic"
+        ],
+        "refIds": [
+          "cdurissus_ruruima_2025"
+        ],
         "evidenceType": "gap"
       }
     ]
   },
-  "notableToxins": ["Crotoxin (PLA2)", "Crotamine", "Convulxin (CTL)", "Gyroxin (SVSP)"],
+  "notableToxins": [
+    "Crotoxin (PLA2)",
+    "Crotamine",
+    "Convulxin (CTL)",
+    "Gyroxin (SVSP)"
+  ],
   "paperRefs": [
-    { "label": "S1", "refId": "pmc7449379" },
-    { "label": "S2", "refId": "pmc7187639" },
-    { "label": "S3", "refId": "pmc5427561" },
-    { "label": "S4", "refId": "cdurissus_ruruima_2025" }
+    {
+      "label": "S1",
+      "refId": "pmc7449379"
+    },
+    {
+      "label": "S2",
+      "refId": "pmc7187639"
+    },
+    {
+      "label": "S3",
+      "refId": "pmc5427561"
+    },
+    {
+      "label": "S4",
+      "refId": "cdurissus_ruruima_2025"
+    },
+    {
+      "label": "S5",
+      "refId": "pmid_32613194"
+    },
+    {
+      "label": "S6",
+      "refId": "pmid_20542151"
+    },
+    {
+      "label": "S7",
+      "refId": "pmid_36006194"
+    },
+    {
+      "label": "S8",
+      "refId": "source_pdf_c_durissus"
+    }
   ],
   "externalLinks": [
-    { "label": "NCBI Taxonomy 8732", "source": "NCBI Taxonomy", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8732" }
+    {
+      "label": "UniProt Tox-Prot (39 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8732%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8732",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8732"
+    }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-22",
+  "clinical": {
+    "summary": "Unusually neurotoxic and myotoxic rattlesnake envenoming driven by crotoxin, causing minimal local swelling alongside ptosis, rhabdomyolysis, and acute kidney injury.",
+    "symptoms": [
+      "Minimal local pain or edema (except rare Type I hemorrhagic ruruima)",
+      "Myasthenic facies, ptosis, and blurred vision",
+      "Generalized muscle pain and dark myoglobinuric urine (rhabdomyolysis)",
+      "Acute kidney injury and variable mild coagulopathy"
+    ],
+    "onset": "1–6 hours",
+    "refIds": [
+      "pmc7449379",
+      "pmc5427561",
+      "cdurissus_ruruima_2025"
+    ],
+    "needsDetail": false
+  },
+  "uniprotData": {
+    "reviewedVenomProteins": 39,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8732%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "iucnStatus": "Least Concern",
+  "fieldGuide": {
+    "iucnStatus": "Least Concern",
+    "authority": "Linnaeus, 1758",
+    "fangType": "Solenoglyph (hinged front fangs)",
+    "maxLength": "1.5–1.9 m",
+    "habitat": "Savannas and semi-arid zones, including dry scrub and seasonal forests.",
+    "activity": "Most active at dusk and in the early morning."
+  },
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Crotalus_durissus",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    -50.0,
+    -14.0
+  ],
+  "toxicology": {
+    "venomYield": "20–100 mg general range (C. d. collilineatus avg 76 mg; C. d. terrificus avg 50–140 mg)",
+    "estimatedHumanLethalDose": "~18 mg (60 kg adult, estimated)",
+    "ld50": [
+      {
+        "value": "0.13–0.19 mg/kg",
+        "route": "IV",
+        "model": "Mouse (CD-1 / outbred)",
+        "note": "C. d. terrificus",
+        "refIds": []
+      },
+      {
+        "value": "1.43–1.79 mg/kg",
+        "route": "IV",
+        "model": "Mouse (CD-1 / outbred)",
+        "note": "C. d. durissus",
+        "refIds": []
+      },
+      {
+        "value": "0.25 mg/kg",
+        "route": "IP",
+        "model": "Mouse",
+        "note": "C. d. terrificus",
+        "refIds": []
+      },
+      {
+        "value": "1.4 mg/kg",
+        "route": "SC",
+        "model": "Mouse",
+        "note": "C. d. terrificus",
+        "refIds": []
+      }
+    ]
+  },
+  "sourcePdf": {
+    "label": "South American rattlesnake profile source",
+    "url": "/sources/Crotalus_durissus.pdf"
+  }
 }

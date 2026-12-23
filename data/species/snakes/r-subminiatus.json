@@ -1,0 +1,122 @@
+{
+  "id": "r_subminiatus",
+  "slug": "r-subminiatus",
+  "scientificName": "Rhabdophis subminiatus",
+  "commonNames": [
+    "Red-necked keelback"
+  ],
+  "venomGroup": "snake",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Natricidae",
+    "subfamily": "Natricinae",
+    "genus": "Rhabdophis",
+    "species": "subminiatus",
+    "subspecies": [],
+    "ncbiTaxId": 46282,
+    "whoCategory": "2"
+  },
+  "regions": [
+    "Northeast India",
+    "Southeast Asia",
+    "Thailand",
+    "Vietnam",
+    "South China",
+    "Indonesia"
+  ],
+  "primaryVenomTypes": [
+    "hemotoxic",
+    "procoagulant"
+  ],
+  "toxinFamilyIds": [
+    "SVMP"
+  ],
+  "summary": "A medically important rear-fanged natricid snake whose chewing bites can trigger life-threatening venom-induced consumption coagulopathy (VICC). Functional assays show broad activation of multiple clotting factors—especially Factor VII—beyond prothrombin alone.",
+  "distribution": {
+    "text": "Northeastern India and eastern Himalayan foothills through Myanmar, Thailand, Vietnam, southern China, Malaysia, and Indonesia.",
+    "refIds": [
+      "pmid_36057394"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Coagulation cascade profiling (2022)",
+      "finding": "R. subminiatus venom potently activates multiple human coagulation factors—most strongly Factor VII, alongside FXII, FIX, FX, prothrombin, and to a lesser extent FXI—explaining severe consumptive coagulopathy.",
+      "refIds": [
+        "pmid_36057394"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Chewing bites by rear fangs can produce profound delayed defibrination coagulopathy, systemic hemorrhage, and acute kidney injury; rare fatalities are reported.",
+    "symptoms": [
+      "Often mild initial local pain or puncture marks",
+      "Delayed severe coagulopathy and incoagulable blood",
+      "Mucosal, gingival, gastrointestinal, and systemic hemorrhage",
+      "Risk of renal injury secondary to severe bleeding/DIC"
+    ],
+    "bedsideFindings": "Non-clotting blood (20WBCT), severely raised PT/INR, hypofibrinogenemia.",
+    "onset": "Delayed (hours)",
+    "refIds": [
+      "pmid_36057394"
+    ],
+    "needsDetail": false
+  },
+  "fieldGuide": {
+    "authority": "(Schlegel, 1837)",
+    "fangType": "Opisthoglyph (rear fangs)",
+    "medicalTier": "Tier 3 — rare but potentially severe envenoming",
+    "habitat": "Wet grassland, paddy fields, streams",
+    "activity": "Diurnal",
+    "maxLength": "0.8–1.0 m",
+    "lookAlikes": [
+      "Other keelbacks (Fowlea spp.)"
+    ],
+    "iucnStatus": "LC (verify)"
+  },
+  "antivenom": {
+    "coveredByIds": [],
+    "hasEffectiveAntivenom": "no",
+    "notes": [
+      {
+        "text": "Not covered by Indian polyvalent antivenom; a specific antivenom exists abroad for the related Japanese species Rhabdophis tigrinus (Yamakagashi).",
+        "refIds": [
+          "pmid_36057394"
+        ],
+        "evidenceType": "gap"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Multi-factor procoagulant metalloproteinases (FVII/FX/prothrombin activators)"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_36057394"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (0 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A46282%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 46282",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=46282"
+    }
+  ],
+  "lastUpdated": "2026-12-21",
+  "uniprotData": {
+    "reviewedVenomProteins": 0,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A46282%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  }
+}

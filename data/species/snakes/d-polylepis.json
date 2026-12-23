@@ -2,7 +2,9 @@
   "id": "d_polylepis",
   "slug": "d-polylepis",
   "scientificName": "Dendroaspis polylepis",
-  "commonNames": ["Black mamba"],
+  "commonNames": [
+    "Black mamba"
+  ],
   "venomGroup": "snake",
   "taxonomy": {
     "kingdom": "Animalia",
@@ -16,65 +18,200 @@
     "ncbiTaxId": 8618,
     "whoCategory": "1"
   },
-  "regions": ["Kenya", "South Africa", "Sub-Saharan Africa"],
-  "primaryVenomTypes": ["neurotoxic", "postsynaptic_neurotoxic", "cardiotoxic"],
-  "toxinFamilyIds": ["Kunitz", "3FTx"],
+  "regions": [
+    "Kenya",
+    "South Africa",
+    "Sub-Saharan Africa"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "postsynaptic_neurotoxic",
+    "cardiotoxic"
+  ],
+  "toxinFamilyIds": [
+    "Kunitz",
+    "3FTx"
+  ],
   "summary": "A terrestrial mamba of sub-Saharan Africa, regarded as the most dangerous snake in Africa. Venom is predominantly neurotoxic, with fast onset and severe symptoms.",
   "distribution": {
     "text": "Endemic to sub-Saharan Africa, from savannas to dense forests. Venom studied from Eastern Africa, Kenya and South Africa.",
-    "refIds": ["pmid_25688917", "petras_2016_jprot"]
+    "refIds": [
+      "pmid_25688917",
+      "petras_2016_jprot"
+    ]
   },
   "composition": [
     {
       "population": "Eastern Africa (proteome)",
       "finding": "40 proteins and adenosine identified; most abundant are Kunitz-type inhibitors (including dendrotoxins) and α-neurotoxins and other 3FTx.",
-      "refIds": ["pmid_25688917"]
+      "refIds": [
+        "pmid_25688917"
+      ]
     },
     {
       "population": "Top-down venomics",
       "finding": "At least 268 protein species in black mamba venom, with a few toxin families dominating.",
-      "refIds": ["petras_2016_jprot"]
+      "refIds": [
+        "petras_2016_jprot"
+      ]
     },
     {
       "population": "Nine African venoms",
       "finding": "Dendroaspis venoms are dominated by three-finger toxins and Kunitz-type proteins.",
-      "refIds": ["redureau_2025_toxins"]
+      "refIds": [
+        "redureau_2025_toxins"
+      ]
     },
     {
       "population": "Notable toxins",
       "finding": "Mambalgins, fasciculins and dendrotoxins have therapeutic research interest.",
-      "refIds": ["pmid_41155192"]
+      "refIds": [
+        "pmid_41155192"
+      ]
     }
   ],
   "quantified": [],
   "clinical": {
-    "summary": "Rapid onset and severe neurotoxic manifestations.",
-    "symptoms": ["Rapid-onset neurotoxicity", "Severe paralysis"],
-    "onset": "Rapid",
-    "refIds": ["pmid_25688917"],
-    "needsDetail": true
+    "summary": "Fast-onset, severe neurotoxic envenoming driven by dendrotoxins and α-neurotoxins, with early paresthesia, fasciculations, and rapid respiratory paralysis.",
+    "symptoms": [
+      "Minimal local swelling with rapid systemic onset",
+      "Perioral paresthesia, metallic taste, and fasciculations",
+      "Ptosis, dysphagia, and dysarthria",
+      "Rapid respiratory failure and cardiovascular collapse if untreated"
+    ],
+    "onset": "Very rapid (15–60 minutes)",
+    "refIds": [
+      "pmid_25688917",
+      "redureau_2025_toxins"
+    ],
+    "needsDetail": false
   },
   "antivenom": {
-    "coveredByIds": ["saimr_poly"],
+    "coveredByIds": [
+      "saimr_poly"
+    ],
     "hasEffectiveAntivenom": "yes",
     "notes": [
       {
         "text": "Polyspecific antivenoms made in South Africa and India both neutralized the venom, with different potencies.",
-        "antivenomIds": ["saimr_poly"],
-        "refIds": ["pmid_25688917"],
+        "antivenomIds": [
+          "saimr_poly"
+        ],
+        "refIds": [
+          "pmid_25688917"
+        ],
         "evidenceType": "efficacy"
       }
     ]
   },
-  "notableToxins": ["Dendrotoxins (Kunitz)", "Mambalgins (3FTx)", "Fasciculins (3FTx)"],
+  "notableToxins": [
+    "Dendrotoxins (Kunitz)",
+    "Mambalgins (3FTx)",
+    "Fasciculins (3FTx)"
+  ],
   "paperRefs": [
-    { "label": "S1", "refId": "pmid_25688917" },
-    { "label": "S2", "refId": "petras_2016_jprot" },
-    { "label": "S3", "refId": "redureau_2025_toxins" },
-    { "label": "S4", "refId": "pmid_41155192" }
+    {
+      "label": "S1",
+      "refId": "pmid_25688917"
+    },
+    {
+      "label": "S2",
+      "refId": "petras_2016_jprot"
+    },
+    {
+      "label": "S3",
+      "refId": "redureau_2025_toxins"
+    },
+    {
+      "label": "S4",
+      "refId": "pmid_41155192"
+    },
+    {
+      "label": "S5",
+      "refId": "pmid_28843532"
+    },
+    {
+      "label": "S6",
+      "refId": "pmid_29045429"
+    },
+    {
+      "label": "S7",
+      "refId": "pmid_23034652"
+    },
+    {
+      "label": "S8",
+      "refId": "source_pdf_d_polylepis"
+    }
   ],
   "externalLinks": [
-    { "label": "NCBI Taxonomy 8618", "source": "NCBI Taxonomy", "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8618" }
+    {
+      "label": "UniProt Tox-Prot (34 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8618%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8618",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8618"
+    }
   ],
-  "lastUpdated": "2026-12-20"
+  "lastUpdated": "2026-12-22",
+  "therapeutics": [
+    {
+      "name": "Mambalgins (ASIC blockers)",
+      "sourceToxin": "3FTx peptides",
+      "status": "preclinical",
+      "indication": "Non-opioid analgesia via acid-sensing ion channel (ASIC) inhibition",
+      "refIds": [
+        "pmid_41155192"
+      ]
+    },
+    {
+      "name": "Dendrotoxins & Fasciculins",
+      "sourceToxin": "Kunitz / 3FTx",
+      "status": "research_tool",
+      "indication": "Selective Kv1 K⁺ channel and acetylcholinesterase pharmacology probes",
+      "refIds": [
+        "pmid_41155192"
+      ]
+    },
+    {
+      "name": "Mambalgins (ASIC-inhibiting analgesics)",
+      "sourceToxin": "3FTx (mambalgin-1/2)",
+      "status": "preclinical",
+      "indication": "Acid-sensing ion channel (ASIC) blockers with potent opioid-independent analgesic effects in animal models (Diochot et al., Nature 2012)",
+      "refIds": [
+        "pmid_23034652"
+      ]
+    }
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 34,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8618%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  },
+  "iucnStatus": "Least Concern",
+  "fieldGuide": {
+    "iucnStatus": "Least Concern",
+    "authority": "Günther, 1864",
+    "fangType": "Proteroglyph (fixed front fangs)",
+    "habitat": "Savanna, rocky outcrops, hollow trees, scrub, bushveld",
+    "activity": "Diurnal; largely terrestrial",
+    "maxLength": "2.0–3.0 m (reported max 4.3–4.5 m)"
+  },
+  "wikipediaUrl": "https://en.wikipedia.org/wiki/Black_mamba",
+  "sourceAttribution": "Natural history and identification summaries are cross-checked against cited peer-reviewed literature and, where supplied, the species PDF snapshot.",
+  "mapCoords": [
+    32.0,
+    -5.0
+  ],
+  "toxicology": {
+    "venomYield": "100–120 mg avg per bite (max recorded 400 mg)",
+    "untreatedMortality": "Very high without rapid antivenom and ventilatory support",
+    "ld50": []
+  },
+  "sourcePdf": {
+    "label": "Black mamba profile source",
+    "url": "/sources/Black_mamba.pdf"
+  }
 }

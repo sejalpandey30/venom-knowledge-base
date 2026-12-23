@@ -1,0 +1,145 @@
+{
+  "id": "b_gabonica",
+  "slug": "b-gabonica",
+  "scientificName": "Bitis gabonica",
+  "commonNames": [
+    "Gaboon viper",
+    "Gaboon adder"
+  ],
+  "venomGroup": "snake",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Viperidae",
+    "subfamily": "Viperinae",
+    "genus": "Bitis",
+    "species": "gabonica",
+    "subspecies": [],
+    "whoCategory": "1",
+    "ncbiTaxId": 8694
+  },
+  "regions": [
+    "Sub-Saharan Africa",
+    "Nigeria",
+    "Tanzania",
+    "Kenya"
+  ],
+  "primaryVenomTypes": [
+    "hemotoxic",
+    "cytotoxic",
+    "cardiotoxic",
+    "anticoagulant"
+  ],
+  "toxinFamilyIds": [
+    "SVMP",
+    "SVSP",
+    "PLA2",
+    "CTL",
+    "LAAO",
+    "DIS"
+  ],
+  "summary": "Heavy-bodied rainforest viper holding the longest fangs (~5 cm) and among the highest venom yields of any snake; causes severe cardiovascular shock, hemorrhage, and local tissue necrosis.",
+  "distribution": {
+    "text": "Tropical rainforests and adjacent woodlands of West, Central, and East Africa.",
+    "refIds": [
+      "pmid_17203976"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Venom proteome",
+      "finding": "Proteomics identifies diverse SVMPs, SVSPs (including gabonase), PLA2, CTLs, disintegrins, and bradykinin-potentiating peptides.",
+      "refIds": [
+        "pmid_17203976"
+      ]
+    },
+    {
+      "population": "Venom gland transcriptome",
+      "finding": "High expression of metalloproteinase, serine protease, and C-type lectin scaffolds underlies potent hemorrhagic and hypotensive activity.",
+      "refIds": [
+        "doi_gene_2004_03_024"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Severe local pain, massive swelling, and necrosis paired with dramatic hypotension, arrhythmias, coagulopathy, and spontaneous hemorrhage; rare but life-threatening bites due to high venom volume.",
+    "symptoms": [
+      "Rapid massive swelling and necrosis",
+      "Severe hypotension and cardiovascular collapse",
+      "Coagulopathy and systemic bleeding",
+      "Compartment syndrome risk"
+    ],
+    "onset": "Immediate to 1 hour",
+    "refIds": [
+      "pmid_17203976"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "saimr_poly"
+    ],
+    "hasEffectiveAntivenom": "yes",
+    "notes": [
+      {
+        "text": "Bitis gabonica venom is included among the immunogens of SAIMR Polyvalent Snake Antivenom.",
+        "antivenomIds": [
+          "saimr_poly"
+        ],
+        "refIds": [
+          "pmid_17203976"
+        ],
+        "evidenceType": "production"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Gabonase (SVSP)",
+    "Hemorrhagic SVMPs",
+    "Gabonin disintegrins"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_17203976"
+    },
+    {
+      "label": "S2",
+      "refId": "doi_gene_2004_03_024"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (9 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8694%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8694",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8694"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Solenoglyph (longest fangs of any snake, up to ~5 cm)",
+    "activity": "Nocturnal; ambush predator",
+    "maxLength": "1.2–2.0 m",
+    "habitat": "Rainforest leaf litter, plantations, swamp edges",
+    "iucnStatus": "Vulnerable"
+  },
+  "iucnStatus": "Vulnerable",
+  "mapCoords": [
+    12.0,
+    -0.5
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 9,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8694%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "id": "c_geographus",
+  "slug": "c-geographus",
+  "scientificName": "Conus geographus",
+  "commonNames": [
+    "Geography cone",
+    "Geographic cone snail"
+  ],
+  "venomGroup": "cone_snail",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Mollusca",
+    "class": "Gastropoda",
+    "order": "Neogastropoda",
+    "family": "Conidae",
+    "genus": "Conus",
+    "species": "geographus",
+    "subspecies": [],
+    "ncbiTaxId": 6491,
+    "whoCategory": "not_applicable"
+  },
+  "regions": [
+    "Indo-Pacific",
+    "Australia",
+    "Indonesia",
+    "Southeast Asia"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "postsynaptic_neurotoxic"
+  ],
+  "toxinFamilyIds": [
+    "Conotoxin"
+  ],
+  "summary": "The most lethal cone snail to humans. Uses a remarkable 'nirvana cabal' of conotoxins and specialized weaponized venom insulins (Con-Ins G1) to immobilize fish prey—and causes rapid fatal paralysis in humans with no antivenom.",
+  "distribution": {
+    "text": "Tropical coral reefs and sandy lagoons throughout the Indo-Pacific, from East Africa to Australia, Southeast Asia, and Pacific islands.",
+    "refIds": [
+      "pmid_22748100"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Venom duct transcriptome",
+      "finding": "RNA-seq uncovered extreme compartmentalization of conotoxin gene superfamilies along the venom duct, pairing neuromuscular-blocking α- and ω-conotoxins with sensory-disrupting peptides.",
+      "refIds": [
+        "pmid_22748100"
+      ]
+    },
+    {
+      "population": "Weaponized venom insulins",
+      "finding": "Produces specialized B-chain-minimized monomeric insulins (Con-Ins G1) released into water to trigger rapid hypoglycemic shock in fish prey while activating vertebrate insulin receptors.",
+      "refIds": [
+        "pmid_25605914",
+        "pmid_27617429"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Often painless sting followed by rapid numbness, diplopia, dysphagia, progressive flaccid paralysis, and respiratory arrest; no specific antivenom exists, so prolonged mechanical ventilation is life-saving.",
+    "symptoms": [
+      "Painless or mildly painful harpoon puncture",
+      "Numbness and paresthesia spreading from sting site",
+      "Diplopia, blurred vision, slurred speech, and dysphagia",
+      "Rapid ascending/generalized flaccid paralysis",
+      "Respiratory failure (requires urgent mechanical ventilation)"
+    ],
+    "onset": "Rapid (minutes to 1–2 hours)",
+    "refIds": [
+      "pmid_22748100"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [],
+    "hasEffectiveAntivenom": "no",
+    "notes": [
+      {
+        "text": "No antivenom exists for any cone snail envenoming; management relies on pressure-immobilization first aid and immediate airway/ventilatory support.",
+        "refIds": [
+          "pmid_22748100"
+        ],
+        "evidenceType": "gap"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Con-Ins G1 (minimized venom insulin)",
+    "ω-conotoxin GVIA (N-type Ca²⁺ blocker)",
+    "α-conotoxins (nAChR blockers)"
+  ],
+  "therapeutics": [
+    {
+      "name": "Con-Ins G1-inspired ultra-fast insulin analogs",
+      "sourceToxin": "Con-Ins G1 (venom insulin)",
+      "status": "preclinical",
+      "indication": "Monomeric fast-acting insulin templates for diabetes mellitus",
+      "refIds": [
+        "pmid_27617429",
+        "pmid_30747102"
+      ]
+    },
+    {
+      "name": "ω-Conotoxin GVIA (sibling class to Ziconotide)",
+      "sourceToxin": "ω-Conotoxin",
+      "status": "research_tool",
+      "indication": "Benchmark N-type voltage-gated calcium channel probe (related C. magus ω-conotoxin MVIIA is approved as ziconotide/Prialt)",
+      "refIds": [
+        "pmid_22748100"
+      ]
+    }
+  ],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_22748100"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_25605914"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_27617429"
+    },
+    {
+      "label": "S4",
+      "refId": "pmid_30747102"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (31 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6491%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 6491",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=6491"
+    }
+  ],
+  "lastUpdated": "2026-12-21",
+  "uniprotData": {
+    "reviewedVenomProteins": 31,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A6491%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-21"
+  }
+}

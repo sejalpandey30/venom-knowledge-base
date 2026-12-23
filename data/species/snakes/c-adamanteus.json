@@ -1,0 +1,146 @@
+{
+  "id": "c_adamanteus",
+  "slug": "c-adamanteus",
+  "scientificName": "Crotalus adamanteus",
+  "commonNames": [
+    "Eastern diamondback rattlesnake"
+  ],
+  "venomGroup": "snake",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Viperidae",
+    "subfamily": "Crotalinae",
+    "genus": "Crotalus",
+    "species": "adamanteus",
+    "subspecies": [],
+    "whoCategory": "1",
+    "ncbiTaxId": 8729
+  },
+  "regions": [
+    "North America",
+    "United States"
+  ],
+  "primaryVenomTypes": [
+    "hemotoxic",
+    "cytotoxic",
+    "myotoxic",
+    "anticoagulant"
+  ],
+  "toxinFamilyIds": [
+    "SVMP",
+    "SVSP",
+    "PLA2",
+    "CTL",
+    "LAAO",
+    "DIS"
+  ],
+  "summary": "The largest venomous snake in North America and one of the heaviest vipers globally; delivers very large yields of hemotoxic, proteolytic, and cytotoxic pit-viper venom.",
+  "distribution": {
+    "text": "Southeastern United States coastal plain, from North Carolina through Florida and west to eastern Louisiana.",
+    "refIds": [
+      "pmid_24231107"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Southeastern US",
+      "finding": "Venomics reveals high abundance of SVMPs, SVSPs, PLA2, and CTLs (snaclecs) with strong hemorrhagic and coagulopathic activity.",
+      "refIds": [
+        "pmid_24231107"
+      ]
+    },
+    {
+      "population": "Venom gland transcriptome",
+      "finding": "Deep sequencing cataloged extensive toxin gene duplication across SVSP, SVMP, PLA2, and myotoxin families.",
+      "refIds": [
+        "pmid_23025625"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Severe progressive local swelling, ecchymosis, blistering, coagulopathy/thrombocytopenia, hypotension, and occasional myokymia or necrosis.",
+    "symptoms": [
+      "Rapid massive local swelling and pain",
+      "Ecchymosis and hemorrhagic blistering",
+      "Thrombocytopenia and hypofibrinogenemia",
+      "Hypotension and systemic shock in severe bites"
+    ],
+    "onset": "Immediate to 1 hour",
+    "refIds": [
+      "pmid_21255598"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "crofab"
+    ],
+    "hasEffectiveAntivenom": "yes",
+    "notes": [
+      {
+        "text": "One of the four immunizing venoms used in CroFab (Crotalidae Polyvalent Immune Fab); early administration markedly lowers morbidity and mortality.",
+        "antivenomIds": [
+          "crofab"
+        ],
+        "refIds": [
+          "pmid_21255598"
+        ],
+        "evidenceType": "efficacy"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Crotalid SVMP hemorrhagins",
+    "Thrombin-like SVSPs",
+    "Acidic/basic PLA2"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_24231107"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_23025625"
+    },
+    {
+      "label": "S3",
+      "refId": "pmid_21255598"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (35 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8729%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8729",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8729"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Solenoglyph (very long hinged front fangs)",
+    "activity": "Diurnal / crepuscular",
+    "maxLength": "1.2–2.4 m",
+    "habitat": "Longleaf pine flatwoods, palmetto scrub, coastal dunes",
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "mapCoords": [
+    -82.0,
+    29.5
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 35,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8729%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

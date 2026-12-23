@@ -1,0 +1,129 @@
+{
+  "id": "h_horridum",
+  "slug": "h-horridum",
+  "scientificName": "Heloderma horridum",
+  "commonNames": [
+    "Mexican beaded lizard"
+  ],
+  "venomGroup": "lizard",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Helodermatidae",
+    "genus": "Heloderma",
+    "species": "horridum",
+    "subspecies": [],
+    "whoCategory": "not_applicable",
+    "ncbiTaxId": 8551
+  },
+  "regions": [
+    "North America",
+    "Mexico",
+    "Central America"
+  ],
+  "primaryVenomTypes": [
+    "cytotoxic",
+    "cardiotoxic",
+    "hemotoxic"
+  ],
+  "toxinFamilyIds": [
+    "Exendin",
+    "SVSP",
+    "CRISP",
+    "PLA2",
+    "HYAL"
+  ],
+  "summary": "Close venomous relative of the Gila monster native to western Mexico and Central America; produces kallikrein-like proteases, helothermine (CRISP), and exendin peptides (including exendin-3).",
+  "distribution": {
+    "text": "Pacific slope of Mexico (Sonora south to Chiapas) into Guatemala.",
+    "refIds": [
+      "pmid_39038168"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Venom proteomics",
+      "finding": "Dominated by kallikrein-like serine proteases, CRISP (helothermine), PLA2, hyaluronidase, and exendin/helokinestatin peptides.",
+      "refIds": [
+        "pmid_39038168",
+        "pmid_25533521"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Intense local pain, swelling, ecchymosis, hypotension, diaphoresis, nausea, and rare severe coagulopathy or airway edema following tenacious chewing bites.",
+    "symptoms": [
+      "Severe prolonged local pain and edema",
+      "Hypotension and tachycardia",
+      "Nausea, vomiting, and diaphoresis",
+      "Rare coagulopathy or anaphylactoid reaction"
+    ],
+    "onset": "Minutes to 30 minutes",
+    "refIds": [
+      "pmid_25533521"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [],
+    "hasEffectiveAntivenom": "no",
+    "notes": [
+      {
+        "text": "No commercial antivenom exists; management is careful removal, analgesia, wound care, and hemodynamic support.",
+        "refIds": [
+          "pmid_25533521"
+        ],
+        "evidenceType": "gap"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Exendin-3 (GLP-1 family)",
+    "Helothermine (CRISP)",
+    "Kallikrein-like proteases"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmid_39038168"
+    },
+    {
+      "label": "S2",
+      "refId": "pmid_25533521"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (6 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8551%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 8551",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=8551"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Grooved mandibular teeth",
+    "activity": "Crepuscular / diurnal; semi-fossorial",
+    "maxLength": "0.6–0.9 m",
+    "habitat": "Tropical dry forest, thorn scrub, oak woodland",
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "mapCoords": [
+    -104.0,
+    20.0
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 6,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A8551%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}

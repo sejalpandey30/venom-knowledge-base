@@ -1,16 +1,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type {
-  Antivenom,
-  CompiledSpecies,
-  CompletenessBreakdown,
-  KnowledgeBaseDataset,
-  Reference,
-  Region,
-  SpeciesRecord,
-  ToxinFamily,
-  VenomGroupMeta,
-  VenomType,
+import {
+  SpeciesRecordSchema,
+  type Antivenom,
+  type CompiledSpecies,
+  type CompletenessBreakdown,
+  type KnowledgeBaseDataset,
+  type Reference,
+  type Region,
+  type SpeciesRecord,
+  type ToxinFamily,
+  type VenomGroupMeta,
+  type VenomType,
 } from '../src/schemas/index.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -100,7 +101,7 @@ function buildDataset(): void {
 
   const speciesFiles = collectSpeciesFiles(path.join(DATA_DIR, 'species'));
   const compiledSpecies: CompiledSpecies[] = speciesFiles.map((file) => {
-    const raw = readJson<SpeciesRecord>(file);
+    const raw = SpeciesRecordSchema.parse(readJson<unknown>(file));
     const { completeness, verifiedRefCount, totalRefCount } = computeCompleteness(raw, references);
     const regionIds = raw.regions
       .map((label) => regionByLabel.get(label.toLowerCase()))

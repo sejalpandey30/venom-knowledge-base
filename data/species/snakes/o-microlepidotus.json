@@ -1,0 +1,136 @@
+{
+  "id": "o_microlepidotus",
+  "slug": "o-microlepidotus",
+  "scientificName": "Oxyuranus microlepidotus",
+  "commonNames": [
+    "Inland taipan",
+    "Fierce snake",
+    "Small-scaled snake"
+  ],
+  "venomGroup": "snake",
+  "taxonomy": {
+    "kingdom": "Animalia",
+    "phylum": "Chordata",
+    "class": "Reptilia",
+    "order": "Squamata",
+    "family": "Elapidae",
+    "genus": "Oxyuranus",
+    "species": "microlepidotus",
+    "subspecies": [],
+    "whoCategory": "2",
+    "ncbiTaxId": 111177
+  },
+  "regions": [
+    "Australia"
+  ],
+  "primaryVenomTypes": [
+    "neurotoxic",
+    "presynaptic_neurotoxic",
+    "procoagulant",
+    "myotoxic"
+  ],
+  "toxinFamilyIds": [
+    "PLA2",
+    "FXa_FVa",
+    "3FTx",
+    "Kunitz"
+  ],
+  "summary": "Widely recognized as having the most toxic terrestrial snake venom by murine LD50; rarely bites humans due to remote arid habitat and reclusive temperament, but causes rapid paralysis and VICC.",
+  "distribution": {
+    "text": "Semi-arid channel country of central eastern Australia (southwest Queensland, northeast South Australia, northwest New South Wales).",
+    "refIds": [
+      "pmc12567702"
+    ]
+  },
+  "composition": [
+    {
+      "population": "Australia",
+      "finding": "Contains extreme-potency presynaptic PLA2 neurotoxin (paradoxin), potent prothrombin activator (FXa/FVa complex), 3FTx postsynaptic neurotoxins, and Kunitz inhibitors.",
+      "refIds": [
+        "pmc12567702"
+      ]
+    },
+    {
+      "population": "Genus comparison",
+      "finding": "Shares core toxin architecture with coastal taipan (O. scutellatus) while exhibiting markedly higher rodent-targeted lethal potency.",
+      "refIds": [
+        "pmc12567702"
+      ]
+    }
+  ],
+  "quantified": [],
+  "clinical": {
+    "summary": "Minimal local pain followed by rapid severe venom-induced consumption coagulopathy (VICC), neurotoxic paralysis, and myotoxicity; pressure immobilization and taipan antivenom are critical.",
+    "symptoms": [
+      "Rapid headache, nausea, and collapse",
+      "Severe VICC / incoagulable blood",
+      "Ptosis and progressive flaccid paralysis",
+      "Myotoxicity and elevated CK"
+    ],
+    "onset": "15 to 60 minutes",
+    "refIds": [
+      "pmc12567702"
+    ],
+    "needsDetail": false
+  },
+  "antivenom": {
+    "coveredByIds": [
+      "csl_taipan"
+    ],
+    "hasEffectiveAntivenom": "yes",
+    "notes": [
+      {
+        "text": "Seqirus/bioCSL Taipan Antivenom effectively neutralizes both coastal and inland taipan envenoming when administered promptly.",
+        "antivenomIds": [
+          "csl_taipan"
+        ],
+        "refIds": [
+          "pmc12567702"
+        ],
+        "evidenceType": "efficacy"
+      }
+    ]
+  },
+  "notableToxins": [
+    "Paradoxin (presynaptic PLA2)",
+    "Venom prothrombinase (FXa/FVa)",
+    "α-oxytoxin (3FTx)"
+  ],
+  "therapeutics": [],
+  "paperRefs": [
+    {
+      "label": "S1",
+      "refId": "pmc12567702"
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "UniProt Tox-Prot (20 reviewed)",
+      "source": "UniProt",
+      "url": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A111177%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29"
+    },
+    {
+      "label": "NCBI Taxonomy 111177",
+      "source": "NCBI Taxonomy",
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=111177"
+    }
+  ],
+  "lastUpdated": "2026-12-22",
+  "fieldGuide": {
+    "fangType": "Proteroglyph (fixed front fangs)",
+    "activity": "Diurnal (early morning in hot seasons)",
+    "maxLength": "1.8–2.5 m",
+    "habitat": "Cracking clay floodplains, arid channel country",
+    "iucnStatus": "Least Concern"
+  },
+  "iucnStatus": "Least Concern",
+  "mapCoords": [
+    141.0,
+    -26.5
+  ],
+  "uniprotData": {
+    "reviewedVenomProteins": 20,
+    "queryUrl": "https://www.uniprot.org/uniprotkb?query=%28taxonomy_id%3A111177%29%20AND%20%28reviewed%3Atrue%29%20AND%20%28keyword%3A%22KW-0800%22%20OR%20keyword%3A%22KW-0872%22%29",
+    "checkedAt": "2026-12-22"
+  }
+}
