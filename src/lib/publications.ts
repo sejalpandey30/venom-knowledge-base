@@ -68,7 +68,7 @@ export type SpeciesProfile = {
   related_papers: {
     direct_ids: Array<number | string>;
     related_ids: Array<number | string>;
-  };
+  } | null;
   source_file: string;
   source_pages: number;
   attribution_note: string;
@@ -123,8 +123,8 @@ export function getSpeciesPublicationLinks(species: CompiledSpecies): {
   const direct: Publication[] = [];
   const related: Publication[] = [];
   const profile = getSpeciesProfile(species);
-  const directIds = new Set(profile?.related_papers.direct_ids.map(String) ?? []);
-  const relatedIds = new Set(profile?.related_papers.related_ids.map(String) ?? []);
+  const directIds = new Set(profile?.related_papers?.direct_ids?.map(String) ?? []);
+  const relatedIds = new Set(profile?.related_papers?.related_ids?.map(String) ?? []);
 
   for (const paper of PUBLICATION_PAPERS) {
     const paperId = String(paper.id);

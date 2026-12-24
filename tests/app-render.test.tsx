@@ -2,6 +2,7 @@ import { describe, expect, it, beforeAll } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { OverviewPage } from '@/pages/OverviewPage';
+import { ExplorerPage } from '@/pages/ExplorerPage';
 
 beforeAll(() => {
   if (!window.matchMedia) {
@@ -44,4 +45,15 @@ describe('OverviewPage render smoke test', () => {
     expect(screen.getByText(/Global Species Distribution/i)).toBeInTheDocument();
     expect(screen.getByText(/Reviewed Venom Proteins/i)).toBeInTheDocument();
   }, 20000);
+});
+
+describe('ExplorerPage render smoke test', () => {
+  it('renders species cards and opens a species profile without crashing', () => {
+    render(
+      <MemoryRouter initialEntries={['/explorer?species=naja-naja']}>
+        <ExplorerPage />
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { level: 2, name: 'Naja naja' })).toBeInTheDocument();
+  });
 });
