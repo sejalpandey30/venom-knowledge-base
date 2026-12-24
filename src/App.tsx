@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { AtlasProviders } from '@/providers';
 import { Layout } from '@/components/Layout';
+import { SnakeCursor } from '@/components/SnakeCursor';
 
 const OverviewPage = lazy(() => import('@/pages/OverviewPage').then((m) => ({ default: m.OverviewPage })));
 const ExplorerPage = lazy(() => import('@/pages/ExplorerPage').then((m) => ({ default: m.ExplorerPage })));
@@ -35,6 +36,7 @@ export default function App() {
           </Route>
         </Routes>
       </HashRouter>
+      <SnakeCursor />
     </AtlasProviders>
   );
 }
