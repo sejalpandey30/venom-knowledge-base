@@ -22,6 +22,7 @@ import { HighlightText } from '@/components/HighlightText';
 import { SpeciesProfileView } from '@/components/SpeciesProfileView';
 import { AppLink } from '@/components/AppLink';
 import { FamilyBadge, VenomTypeBadge } from '@/components/badges';
+import { getSpeciesPublicationLinks } from '@/lib/publications';
 
 export function ExplorerPage() {
   const [params, setParams] = useSearchParams();
@@ -322,6 +323,8 @@ export function ExplorerPage() {
             <div className="atlas-result-list">
               {results.map(({ species: s, snippet }) => {
                 const isSel = selected?.id === s.id;
+                const publicationLinks = getSpeciesPublicationLinks(s);
+                const publicationCount = publicationLinks.direct.length + publicationLinks.related.length;
                 return (
                   <button
                     key={s.id}
@@ -355,6 +358,11 @@ export function ExplorerPage() {
                         );
                       })}
                       <span className="atlas-result-refs">{s.paperRefs.length} refs</span>
+                      {publicationCount > 0 && (
+                        <span className="atlas-result-publications">
+                          {publicationCount} publication{publicationCount === 1 ? '' : 's'}
+                        </span>
+                      )}
                     </span>
 
                     {snippet && (

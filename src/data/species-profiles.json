@@ -1,0 +1,864 @@
+{
+  "meta": {
+    "count": 22,
+    "taxon_groups": [
+      "Amphibians",
+      "Cephalopods",
+      "Cone Snails",
+      "Hymenoptera",
+      "Jellyfish",
+      "Scorpions",
+      "Spiders",
+      "Venomous Fish",
+      "Venomous Lizards"
+    ],
+    "note": "Snakes are not in this dataset. Fields are auto-extracted: review before publishing."
+  },
+  "species": [
+    {
+      "id": "golden_poison_frog",
+      "common_name": "Golden poison frog",
+      "scientific_name": "Phyllobates terribilis",
+      "taxon_group": "Amphibians",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Amphibia",
+        "order": "Anura",
+        "family": "Dendrobatidae",
+        "genus": "Phyllobates"
+      },
+      "iucn_status": "Endangered",
+      "summary": "The golden poison frog (Phyllobates terribilis), also known as the golden dart frog or golden poison arrow frog, is a poison dart frog endemic to the rainforests of Colombia. The golden poison frog has become endangered due to habitat destruction within its naturally limited range. Despite its small size, this frog is considered to be the most poisonous extant animal species on the planet.",
+      "distribution": "The golden poison frog (Phyllobates terribilis), also known as the golden dart frog or golden poison arrow frog, is a poison dart frog endemic to the rainforests of Colombia.",
+      "venom_facts": [
+        "While it is unknown how the frog avoids poisoning itself, other species of poisonous frogs have been demonstrated to express a \"toxin sponge\" protein in blood plasma, internal organs, and muscle that binds and sequesters the toxin so as to prevent autointoxication.",
+        "The snake species Leimadophis epinephelus has shown resistance to several frog toxins including batrachotoxin, and has been observed to eat juvenile frogs without ill effects.",
+        "supplies the potent alkaloid that gives golden poison frogs their exceptionally high levels of toxicity, or whether the frogs modify another available toxin to produce a more efficient variant, as do some of the frogs from the genus Dendrobates.",
+        "The golden poison frog is one of the most poisonous animals on the planet; these frogs produce deadly alkaloid batrachotoxins in their skin glands as a defense against predators.",
+        "Golden poison frogs appear to rely on the consumption of small insects or other arthropods to synthesize batrachotoxin; frogs kept in captivity fed on commercially available feeder insects will eventually lose their toxicity, and frogs bred in captivity are considered non-toxic."
+      ],
+      "related_papers": {
+        "direct_ids": [],
+        "related_ids": [
+          "ref-171",
+          "ref-196"
+        ]
+      },
+      "source_file": "Amphibian/Golden_poison_frog.pdf",
+      "source_pages": 8,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": []
+    },
+    {
+      "id": "greater_blue_ringed_octopus",
+      "common_name": "Greater blue-ringed octopus",
+      "scientific_name": "Hapalochlaena lunulata",
+      "taxon_group": "Cephalopods",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Mollusca",
+        "class": "Cephalopoda",
+        "order": "Octopoda",
+        "family": "Octopodidae",
+        "genus": "Hapalochlaena"
+      },
+      "iucn_status": "Least Concern",
+      "summary": "The greater blue-ringed octopus (Hapalochlaena lunulata) is one of four species of extremely venomous blue-ringed octopuses belonging to the family Octopodidae. This particular species of blue-ringed octopus is known as one of the most toxic marine animals in the world.",
+      "distribution": null,
+      "venom_facts": [
+        "This toxin is a powerful neurotoxin and a strong paralytic.",
+        "TTX does not decompose during heating or boiling and there is no known antidote or antitoxin for this toxin.",
+        "The bite is painless to humans but effects appear any time between 15 and 30 minutes and up to four hours, though the rate of onset of symptoms varies by individual, and children are more sensitive to the toxins.",
+        "The greater blue-ringed octopus (Hapalochlaena lunulata) is one of four species of extremely venomous blue-ringed octopuses belonging to the family Octopodidae.",
+        "The blue rings are an aposematic adornment to clearly show to all potential predators that the octopus is highly venomous."
+      ],
+      "related_papers": {
+        "direct_ids": [],
+        "related_ids": [
+          4
+        ]
+      },
+      "source_file": "Cephalopod/Greater_blue-ringed_octopus.pdf",
+      "source_pages": 5,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": [
+        "distribution not found in lead paragraph"
+      ]
+    },
+    {
+      "id": "conus_geographus",
+      "common_name": "Geography cone",
+      "scientific_name": "Conus geographus",
+      "taxon_group": "Cone Snails",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Mollusca",
+        "class": "Gastropoda",
+        "subclass": "Caenogastropoda",
+        "order": "Neogastropoda",
+        "superfamily": "Conoidea",
+        "family": "Conidae",
+        "genus": "Conus"
+      },
+      "iucn_status": "Least Concern",
+      "summary": "Conus geographus, popularly called the geography cone, geographer cone, or geographic cone, is a species of predatory cone snail. It lives in reefs of the tropical Indo- Pacific and hunts small fish. While all cone snails hunt and kill prey using venom, the venom of Conus geographus is potent enough to kill humans.",
+      "distribution": null,
+      "venom_facts": [
+        "Conotoxin-G is a toxin derived from the venom of C. geographus.",
+        "While all cone snails hunt and kill prey using venom, the venom of Conus geographus is potent enough to kill humans.",
+        "The venom of the geography cone snail is a complex mix of hundreds of different toxins that is delivered through a toxoglossan radula, a harpoon-like tooth propelled from an extendable proboscis.",
+        "There is no antivenom for a cone snail sting, and treatment consists of keeping victims alive until symptoms wear off.",
+        "Only 15–20 of the venom's 100–200 toxic peptides are used for feeding."
+      ],
+      "related_papers": {
+        "direct_ids": [
+          16,
+          "ref-125"
+        ],
+        "related_ids": [
+          "ref-098",
+          "ref-105",
+          "ref-117"
+        ]
+      },
+      "source_file": "Cone Snails/Conus_geographus.pdf",
+      "source_pages": 6,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": [
+        "distribution not found in lead paragraph"
+      ]
+    },
+    {
+      "id": "conus_magus",
+      "common_name": "Magical cone",
+      "scientific_name": "Conus magus",
+      "taxon_group": "Cone Snails",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Mollusca",
+        "class": "Gastropoda",
+        "subclass": "Caenogastropoda",
+        "order": "Neogastropoda",
+        "superfamily": "Conoidea",
+        "family": "Conidae",
+        "genus": "Conus"
+      },
+      "iucn_status": "Least Concern",
+      "summary": "Conus magus, common name the magical cone, is a species of sea snail, a marine gastropod mollusk in the family Conidae, the cone snails and their allies.",
+      "distribution": null,
+      "venom_facts": [
+        "Their venom contains conotoxins which have powerful neurotoxic effects.",
+        "Like all species within the genus Conus, these snails are predatory and venomous.",
+        "Ziconotide is a chemical derived from the Conus magus toxin that acts as a painkiller with a potency 1000 times that of morphine.",
+        "Given that they are capable of stinging humans, live cone shells should be handled with great care or preferably not at all."
+      ],
+      "related_papers": {
+        "direct_ids": [],
+        "related_ids": [
+          16,
+          "ref-008",
+          "ref-076",
+          "ref-182"
+        ]
+      },
+      "source_file": "Cone Snails/Conus_magus.pdf",
+      "source_pages": 5,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": [
+        "distribution not found in lead paragraph"
+      ]
+    },
+    {
+      "id": "conus_textile",
+      "common_name": "Textile cone",
+      "scientific_name": "Conus textile",
+      "taxon_group": "Cone Snails",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Mollusca",
+        "class": "Gastropoda",
+        "subclass": "Caenogastropoda",
+        "order": "Neogastropoda",
+        "superfamily": "Conoidea",
+        "family": "Conidae",
+        "genus": "Conus"
+      },
+      "iucn_status": "Least Concern",
+      "summary": "Conus textile, the textile cone or cloth of gold cone, is a venomous species of sea snail, a marine gastropod mollusk in the family Conidae, the cone snails, cone shells or cones. Textile cone snails live mostly in the Indian Ocean, along the eastern coast of Africa and around Australia.",
+      "distribution": null,
+      "venom_facts": [
+        "Its venom contains the neurotoxin RPRFamide.",
+        "Conus textile, the textile cone or cloth of gold cone, is a venomous species of sea snail, a marine gastropod mollusk in the family Conidae, the cone snails, cone shells or cones.",
+        "Like all species within the genus Conus, these snails are predatory and venomous.",
+        "C. textile is a carnivorous species, and uses a radula (a biological microscopic needle) to inject a conotoxin to kill its prey.",
+        "They are capable of stinging humans, therefore live ones should be handled carefully or not at all."
+      ],
+      "related_papers": {
+        "direct_ids": [],
+        "related_ids": [
+          16
+        ]
+      },
+      "source_file": "Cone Snails/Conus_textile.pdf",
+      "source_pages": 7,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": [
+        "distribution not found in lead paragraph"
+      ]
+    },
+    {
+      "id": "asian_giant_hornet",
+      "common_name": "Asian giant hornet",
+      "scientific_name": "Vespa mandarinia",
+      "taxon_group": "Hymenoptera",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Insecta",
+        "order": "Hymenoptera",
+        "family": "Vespidae",
+        "genus": "Vespa"
+      },
+      "iucn_status": null,
+      "summary": "The Asian giant hornet (Vespa mandarinia), also known as the northern giant hornet, is the world's largest hornet. It is native to temperate and tropical East Asia, South Asia, mainland Southeast Asia, and parts of the Russian Far East. It was also briefly found in the Pacific Northwest of North America from late 2019 but was eradicated by December 2024.",
+      "distribution": "It is native to temperate and tropical East Asia, South Asia, mainland Southeast Asia, and parts of the Russian Far East.",
+      "venom_facts": [
+        "Tests involving mice found that the venom falls short of being the most lethal of all wasp venoms, having an LD50 of 4.0 mg/kg.",
+        "Evidence is insufficient to believe that prophylactic immunotherapy for the venom of other Vespidae will prevent allergic reaction to V. mandarinia venom, because of wide differences in venom chemistry.",
+        "The venom contains a neurotoxin called mandaratoxin, a single-chain polypeptide with a molecular weight around 20 kDa.",
+        "Besides using their stingers to inject venom, Asian giant hornets are apparently able to spray venom into a person's eyes under certain circumstances, with one report in 2020 from Japan of long-term damage, though the exact extent of actual visual impairment still remains unassessed.",
+        "Its stinger is typically 6 mm (1⁄4 in) long and delivers a potent venom that in cases of multiple hornets stinging simultaneously, or by rare allergic reaction, can kill a human."
+      ],
+      "related_papers": {
+        "direct_ids": [],
+        "related_ids": [
+          78,
+          56
+        ]
+      },
+      "source_file": "Hymenoptera/Asian_giant_hornet.pdf",
+      "source_pages": 27,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": [
+        "iucn_status not found in PDF"
+      ]
+    },
+    {
+      "id": "red_imported_fire_ant",
+      "common_name": "Red imported fire ant",
+      "scientific_name": "Solenopsis invicta",
+      "taxon_group": "Hymenoptera",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Insecta",
+        "order": "Hymenoptera",
+        "family": "Formicidae",
+        "subfamily": "Myrmicinae",
+        "genus": "Solenopsis"
+      },
+      "iucn_status": null,
+      "summary": "Solenopsis invicta, the fire ant, or red imported fire ant (RIFA), is a species of ant native to South America. A member of the genus Solenopsis in the subfamily Myrmicinae, it was described by Swiss entomologist Felix Santschi as a variant of S. saevissima in 1916. Its current specific name invicta was given to the ant in 1972 as a separate species.",
+      "distribution": "Solenopsis invicta, the fire ant, or red imported fire ant (RIFA), is a species of ant native to South America.",
+      "venom_facts": [
+        "About 95% of the venom consists of water-insoluble piperidine alkaloids known as solenopsins, with the rest comprising a mixture of toxic proteins that can be particularly potent in sensitive humans; the name fire ant is derived from the burning sensation caused by their sting.",
+        "More than 14 million people are stung by them in the United States annually, where many are expected to develop allergies to the venom.",
+        "These flies are parasitoids of the red imported fire ant in its native range in South America, and can be attracted through the ants' venom alkaloids.",
+        "The toxicology of red imported fire ant venom has been relatively well studied.",
+        "The venom is mainly composed of insoluble alkaloids with a minor watery phase containing some 46 proteins of which four are reported as allergens."
+      ],
+      "related_papers": {
+        "direct_ids": [],
+        "related_ids": [
+          56
+        ]
+      },
+      "source_file": "Hymenoptera/Red_imported_fire_ant.pdf",
+      "source_pages": 63,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": [
+        "iucn_status not found in PDF"
+      ]
+    },
+    {
+      "id": "western_honey_bee",
+      "common_name": "Western honey bee",
+      "scientific_name": "Apis mellifera",
+      "taxon_group": "Hymenoptera",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Insecta",
+        "order": "Hymenoptera",
+        "family": "Apidae",
+        "genus": "Apis"
+      },
+      "iucn_status": "Data Deficient",
+      "summary": "The western honey bee (Apis mellifera) is the most common of the 7–12 species of honey bees worldwide. The genus name Apis is Latin for 'bee', and mellifera is the Latin for 'honey-bearing' or 'honey-carrying', referring to the species' production of honey.",
+      "distribution": null,
+      "venom_facts": [
+        "The stinger and its venom sac, with musculature and a ganglion allowing them to continue delivering venom after they are detached, are designed to pull free of the body when they lodge.",
+        "including insecticides (acetamiprid), herbicides (glyphosate) and miticides (thymol), have found they may disrupt the bees natural gut microbiome, in some cases turning benign microbes into beneficial or parasitic microbes in the toxin exposed environment.",
+        "This apparatus (including barbs on the stinger) is thought to have evolved in response to predation by vertebrates, since the barbs do not function (and the stinger apparatus does not detach) unless the stinger is embedded in elastic material.",
+        "Contrary to popular belief, a bee does not always die soon after stinging; this misconception is based on the fact that a bee will usually die after stinging a human or other mammals.",
+        "The barbs do not always \"catch\", so a bee may occasionally pull its stinger free and fly off unharmed (or sting again)."
+      ],
+      "related_papers": {
+        "direct_ids": [
+          "ref-004",
+          "ref-005",
+          "ref-016",
+          "ref-021",
+          "ref-022",
+          "ref-031",
+          "ref-042",
+          "ref-044",
+          "ref-048",
+          "ref-092",
+          "ref-104",
+          "ref-119",
+          "ref-128",
+          "ref-130",
+          "ref-132",
+          "ref-137",
+          "ref-145",
+          "ref-174",
+          "ref-176"
+        ],
+        "related_ids": [
+          56
+        ]
+      },
+      "source_file": "Hymenoptera/Western_honey_bee.pdf",
+      "source_pages": 32,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": [
+        "distribution not found in lead paragraph"
+      ]
+    },
+    {
+      "id": "carukia_barnesi",
+      "common_name": "Irukandji jellyfish",
+      "scientific_name": "Carukia barnesi",
+      "taxon_group": "Jellyfish",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Cnidaria",
+        "class": "Cubozoa",
+        "order": "Carybdeida",
+        "family": "Carukiidae",
+        "genus": "Carukia"
+      },
+      "iucn_status": null,
+      "summary": "Carukia barnesi is an extremely venomous box jellyfish found near Australia. Stings can result in Irukandji syndrome, and this species is commonly known as Irukandji jellyfish, although this name does not distinguish it from other Irukandji jellyfish such as Malo kingi.",
+      "distribution": "Carukia barnesi is an extremely venomous box jellyfish found near Australia.",
+      "venom_facts": [
+        "Carukia barnesi is an extremely venomous box jellyfish found near Australia.",
+        "It is a type of \"box jellyfish\" that is known for producing potent venom and is known for inflicting the Irukandji syndrome.",
+        "The nematocysts are capable of producing venom that changes composition as C. barnesi matures to adulthood and prey changes from invertebrates (zooplankton and crustaceans) to vertebrates (fish).",
+        "Stings can result in Irukandji syndrome, and this species is commonly known as Irukandji jellyfish, although this name does not distinguish it from other Irukandji jellyfish such as Malo kingi.",
+        "While on an exploration mission aimed at determining the reason for Irukandji syndrome, Barnes allowed himself, a lifeguard, and his 9-year-old son to be stung by the jellyfish."
+      ],
+      "related_papers": {
+        "direct_ids": [],
+        "related_ids": [
+          "ref-072",
+          "ref-087",
+          "ref-102",
+          "ref-113",
+          "ref-121",
+          "ref-151",
+          "ref-153"
+        ]
+      },
+      "source_file": "Jellyfish/Carukia_barnesi.pdf",
+      "source_pages": 3,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": [
+        "iucn_status not found in PDF"
+      ]
+    },
+    {
+      "id": "chironex_fleckeri",
+      "common_name": "Australian box jellyfish",
+      "scientific_name": "Chironex fleckeri",
+      "taxon_group": "Jellyfish",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Cnidaria",
+        "class": "Cubozoa",
+        "order": "Chirodropida",
+        "family": "Chirodropidae",
+        "genus": "Chironex"
+      },
+      "iucn_status": null,
+      "summary": "Chironex fleckeri, commonly known as the Australian box jelly and nicknamed the sea wasp, is a species of extremely venomous box jellyfish found in coastal waters from northern Australia and Papua New Guinea to Indonesia, East Timor, Cambodia, Malaysia, Singapore, the Philippines and Vietnam. It has been described as \"the most lethal jellyfish in the world\", with at least 64 known deaths in Australia from 1884 to 2021.",
+      "distribution": "Chironex fleckeri, commonly known as the Australian box jelly and nicknamed the sea wasp, is a species of extremely venomous box jellyfish found in coastal waters from northern Australia and Papua New Guinea to Indonesia, East Timor, Cambodia, Malaysia, Singapore, the Philippines and Vietnam.",
+      "venom_facts": [
+        "Also, the researchers did not determine whether the increase in venom concentration was caused by already- discharged nematocysts releasing more venom, or if the venom that was released initially had simply leaked back out through the membrane, thus confounding the concentration measurement.",
+        "The venom causes cells to become porous enough to allow potassium leakage, causing hyperkalemia, which can lead to cardiovascular collapse and death as quickly as within two to five minutes with an LD50 of 0.04 mg/kg.",
+        "in venom concentration in the solution, possibly by causing already- fired nematocysts (which still contain some venom) to release what remained.",
+        "Notorious for its sting, C. fleckeri has tentacles up to 3 m (10 ft) long covered with millions of cnidocytes which, on contact, release microscopic darts delivering an extremely powerful venom.",
+        "Chironex fleckeri is the largest of the cubozoans (collectively called box jellyfish), many of which may carry similarly toxic venom."
+      ],
+      "related_papers": {
+        "direct_ids": [
+          "ref-102",
+          "ref-113",
+          "ref-121",
+          "ref-151",
+          "ref-153",
+          "ref-189"
+        ],
+        "related_ids": [
+          "ref-072",
+          "ref-087"
+        ]
+      },
+      "source_file": "Jellyfish/Chironex_fleckeri.pdf",
+      "source_pages": 8,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": [
+        "iucn_status not found in PDF"
+      ]
+    },
+    {
+      "id": "androctonus_australis",
+      "common_name": "Fat-tailed scorpion",
+      "scientific_name": "Androctonus australis",
+      "taxon_group": "Scorpions",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Arachnida",
+        "order": "Scorpiones",
+        "family": "Buthidae",
+        "genus": "Androctonus"
+      },
+      "iucn_status": null,
+      "summary": "Androctonus australis, the yellow fat-tailed scorpion, is a hardy desert scorpion from North Africa. Older data indicated the species may have a broader distribution throughout the Middle East to India, but discredited in more recent studies which revise many generally similar allies from those regions as different species.",
+      "distribution": null,
+      "venom_facts": [
+        "It has the most potent venom of its kind, it is mainly composed of neurotoxins, cardiotoxins and myotoxins and additional hemotoxins, deaths in humans usually occur by heart and respiratory failure, sometimes by cerebral hemorrhage, organ dysfunction and shock.",
+        "Androctonus australis has very potent venom and is one of the world's most dangerous scorpions due to its relative toxicity and temperament.",
+        "The LD50 for this species is 0.32 mg / kg subcutaneously."
+      ],
+      "related_papers": {
+        "direct_ids": [],
+        "related_ids": [
+          11,
+          "ref-190"
+        ]
+      },
+      "source_file": "Scorpions/Androctonus_australis.pdf",
+      "source_pages": 3,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": [
+        "iucn_status not found in PDF",
+        "distribution not found in lead paragraph"
+      ]
+    },
+    {
+      "id": "arizona_bark_scorpion",
+      "common_name": "Arizona bark scorpion",
+      "scientific_name": "Centruroides sculpturatus",
+      "taxon_group": "Scorpions",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Arachnida",
+        "order": "Scorpiones",
+        "family": "Buthidae",
+        "genus": "Centruroides"
+      },
+      "iucn_status": null,
+      "summary": "The Arizona bark scorpion (Centruroides sculpturatus, once included in Centruroides exilicauda) is a small light brown scorpion common to the Sonoran Desert in the southwestern United States and northwestern Mexico. An adult male can reach 8 centimetres (3.1 in) of body length, while a female is slightly smaller, with a maximum length of 7 centimetres (2.8 in).",
+      "distribution": null,
+      "venom_facts": [
+        "The Arizona bark scorpion is the most venomous scorpion in the United States, and its venom can cause severe pain (coupled with numbness, tingling, and vomiting) in adult humans, typically lasting between 24 and 72 hours.",
+        "A Mexican-produced antivenom, Anascorp [Antivenin Centruroides (scorpion) F(ab′)2, Laboratorios Silanes, Instituto Bioclon SA de CV], received FDA approval on August 3, 2011, and is now in use.",
+        "The painful and potentially deadly venom of Arizona bark scorpions has little effect on grasshopper mice.",
+        "Scientists have found the scorpion toxin acts as an analgesic rather than a pain stimulant in grasshopper mice.",
+        "Due to the extreme pain induced, many victims describe sensations of electrical jolts after envenomation."
+      ],
+      "related_papers": {
+        "direct_ids": [],
+        "related_ids": [
+          11
+        ]
+      },
+      "source_file": "Scorpions/Arizona_bark_scorpion.pdf",
+      "source_pages": 5,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": [
+        "iucn_status not found in PDF",
+        "distribution not found in lead paragraph"
+      ]
+    },
+    {
+      "id": "deathstalker",
+      "common_name": "Deathstalker",
+      "scientific_name": "Leiurus quinquestriatus",
+      "taxon_group": "Scorpions",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Arachnida",
+        "order": "Scorpiones",
+        "family": "Buthidae",
+        "genus": "Leiurus"
+      },
+      "iucn_status": null,
+      "summary": "The deathstalker (Leiurus quinquestriatus) is a species of scorpion, a member of the family Buthidae. It is also known as the Palestine yellow scorpion, Omdurman scorpion, and Naqab desert scorpion, as well as by many other colloquial names, which generally originate from the commercial captive trade of the animal. To eliminate confusion, especially important with potentially dangerous species, the scientific name is normally used to refer to them.",
+      "distribution": null,
+      "venom_facts": [
+        "Envenomation by the deathstalker is considered a medical emergency even with antivenom treatment, as its venom is unusually resistant to treatment and typically requires large doses of antivenom.",
+        "The US Armed Forces maintain an investigational drug application for the AVPC-Riyadh antivenom in the event of envenomation of soldiers in the Gulf War theater of operations, and the Florida Antivenin Bank, managed by the Miami-Dade Fire Rescue Department, maintains Sanofi Pasteur's Scorpifav antivenom for the deathstalker.",
+        "Antivenom for the treatment of deathstalker envenomations is produced by pharmaceutical companies AbbVie and Sanofi Pasteur, and by the National Antivenom and Vaccine Production Center in Riyadh.",
+        "Its venom is a powerful mixture of neurotoxins, with a low lethal dose.",
+        "Any envenomation runs the risk of anaphylaxis, a potentially life- threatening allergic reaction to the venom."
+      ],
+      "related_papers": {
+        "direct_ids": [
+          "ref-094",
+          "ref-103"
+        ],
+        "related_ids": [
+          11
+        ]
+      },
+      "source_file": "Scorpions/Deathstalker.pdf",
+      "source_pages": 5,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": [
+        "iucn_status not found in PDF",
+        "distribution not found in lead paragraph"
+      ]
+    },
+    {
+      "id": "tityus_serrulatus",
+      "common_name": "Brazilian yellow scorpion",
+      "scientific_name": "Tityus serrulatus",
+      "taxon_group": "Scorpions",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Arachnida",
+        "order": "Scorpiones",
+        "family": "Buthidae",
+        "genus": "Tityus"
+      },
+      "iucn_status": null,
+      "summary": "Tityus serrulatus, the Brazilian yellow scorpion, is a species of scorpion of the family Buthidae. It is native to Brazil, and its venom is extremely toxic. It is the most dangerous scorpion in South America and is responsible for the most fatal cases.",
+      "distribution": "It is native to Brazil, and its venom is extremely toxic.",
+      "venom_facts": [
+        "The venom of this species seems to have different lethalities according to its distribution, T. serrulatus from Distrito Federal has an LD50 of 51.6 μg/kg, compared to LD50 from T. serrulatus from Minas Gerais, 26 μg/kg.",
+        "In Brazil, scorpions are credited with causing the highest incidence of human envenomations of all venomous animals.",
+        "It is native to Brazil, and its venom is extremely toxic.",
+        "The tail is tipped with a venom-injecting barb capable of immobilizing prey or delivering defensive strikes.",
+        "They cause more than all other venomous animals, including snakes and spiders, combined."
+      ],
+      "related_papers": {
+        "direct_ids": [],
+        "related_ids": [
+          11,
+          "ref-140",
+          "ref-148"
+        ]
+      },
+      "source_file": "Scorpions/Tityus_serrulatus.pdf",
+      "source_pages": 5,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": [
+        "iucn_status not found in PDF"
+      ]
+    },
+    {
+      "id": "brown_recluse_spider",
+      "common_name": "Brown recluse spider",
+      "scientific_name": "Loxosceles reclusa",
+      "taxon_group": "Spiders",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Arachnida",
+        "order": "Araneae",
+        "family": "Sicariidae",
+        "genus": "Loxosceles"
+      },
+      "iucn_status": null,
+      "summary": "The brown recluse (Loxosceles reclusa, Sicariidae, formerly placed in a family \"Loxoscelidae\") is a recluse spider with necrotic venom. Similar to those of other recluse spiders, their bites sometimes require medical attention. The brown recluse is one of two spiders in North America with dangerous venom, the other being the black widow.",
+      "distribution": null,
+      "venom_facts": [
+        "So far, no known necrotoxins have been isolated from the venom of any of these spiders, and some arachnologists have disputed the accuracy of spider identifications carried out by bite victims, family members, medical responders, and other non-experts in arachnology.",
+        "Antivenom is available in South America for the venom of related species of recluse spiders.",
+        "However, the toxicity of hobo spider venom has been called into question: Actual bites (rather than syringe injections) have not been shown to cause necrosis, and no necrotic hobo spider bites have ever been reported where it is native.",
+        "There is an ELISA-based test for brown recluse venom that can determine whether a wound is a brown recluse bite, although it is not commercially available and not in routine clinical use.",
+        "For example, the venom of the hobo spider, a common European species now established in the northwestern United States and southern British Columbia, has been reported to produce similar symptoms as the brown recluse bite when injected into laboratory rabbits."
+      ],
+      "related_papers": {
+        "direct_ids": [],
+        "related_ids": [
+          "ref-116",
+          "ref-133",
+          "ref-144"
+        ]
+      },
+      "source_file": "Spiders/Brown_recluse_spider.pdf",
+      "source_pages": 12,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": [
+        "iucn_status not found in PDF",
+        "distribution not found in lead paragraph"
+      ]
+    },
+    {
+      "id": "latrodectus_mactans",
+      "common_name": "Southern black widow",
+      "scientific_name": "Latrodectus mactans",
+      "taxon_group": "Spiders",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Arachnida",
+        "order": "Araneae",
+        "family": "Theridiidae",
+        "genus": "Latrodectus"
+      },
+      "iucn_status": null,
+      "summary": "Latrodectus mactans, known as southern black widow or simply black widow, and the shoe-button spider, is a venomous species of spider in the genus Latrodectus. The females are well known for their distinctive black and red coloring and because they occasionally eat their mates after reproduction. The species is native to North America.",
+      "distribution": "The species is native to North America.",
+      "venom_facts": [
+        "Although the reputation of these spiders is notorious and their venom does affect humans, only mature females are capable of envenomation in humans; their chelicerae—the hollow, needle-like mouthparts that inject venom—are approximately 1 mm, or .04 in. in length, making them long enough to inject venom into humans, unlike those of the much smaller males.",
+        "In 1933, Allan Blair allowed himself to be bitten by the spider in order to investigate the toxicity of its venom in humans and as a means of convincing skeptics at the time who thought that the spider's venom might not be dangerous to humans.",
+        "The venom injected by the female black widow is known as alpha-latrotoxin which binds to receptors at the neuromuscular motor end plate of both sympathetic and parasympathetic nerves, resulting in increased synaptic concentration of catecholamines.",
+        "Latrotoxins A number of smaller polypeptides—toxins interacting with cation channels, which can affect the functioning of calcium, sodium, or potassium channels.",
+        "When the prey is entangled by the web, Latrodectus mactans quickly comes out of its retreat, wraps the prey securely in its strong web, then bites and envenoms its prey."
+      ],
+      "related_papers": {
+        "direct_ids": [],
+        "related_ids": [
+          "ref-054",
+          "ref-095",
+          "ref-157",
+          "ref-180"
+        ]
+      },
+      "source_file": "Spiders/Latrodectus_mactans.pdf",
+      "source_pages": 6,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": [
+        "iucn_status not found in PDF"
+      ]
+    },
+    {
+      "id": "phoneutria_nigriventer",
+      "common_name": "Brazilian wandering spider",
+      "scientific_name": "Phoneutria nigriventer",
+      "taxon_group": "Spiders",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Arachnida",
+        "order": "Araneae",
+        "family": "Ctenidae",
+        "genus": "Phoneutria"
+      },
+      "iucn_status": null,
+      "summary": "Phoneutria nigriventer is a species of medically significant spider in the family Ctenidae, found in the Southern Cone of South America (Brazil, Uruguay, Paraguay, and Argentina).",
+      "distribution": "Phoneutria nigriventer is a species of medically significant spider in the family Ctenidae, found in the Southern Cone of South America (Brazil, Uruguay, Paraguay, and Argentina).",
+      "venom_facts": [
+        "In addition, the venom causes intense pain and inflammation following a bite, due to an excitatory effect the venom has on the serotonin 5-HT4 receptor of sensory nerves.",
+        "The venom of P. nigriventer has been reported to contain at least six neurotoxic peptides globally known as PhTx3 and individually identified as Tx3-1 to Tx3-6.",
+        "Differences between the venom of male and female Phoneutria nigriventer have been reported, with females producing a greater quantity of venom.",
+        "Tx3-3 has also been named ω-Phoneutria nigriventer toxin ω-PnTx3-3 and Tx3-4, phonetoxin IIA or ω-Ptx-IIA.",
+        "P. nigriventer can choose to deliver a dry bite (without injecting venom) or a minimal dose."
+      ],
+      "related_papers": null,
+      "source_file": "Spiders/Phoneutria_nigriventer.pdf",
+      "source_pages": 5,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": [
+        "iucn_status not found in PDF"
+      ]
+    },
+    {
+      "id": "redback_spider",
+      "common_name": "Redback spider",
+      "scientific_name": "Latrodectus hasselti",
+      "taxon_group": "Spiders",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Arachnida",
+        "order": "Araneae",
+        "family": "Theridiidae",
+        "genus": "Latrodectus"
+      },
+      "iucn_status": null,
+      "summary": "The redback spider (Latrodectus hasselti), also known as the Australian black widow, is a species of highly venomous spider believed to originate in Australia, but which is now found in Southeast Asia, Japan and New Zealand. It has also been found in packing crates in the United States with colonies elsewhere outside Australia. It is a member of the cosmopolitan genus Latrodectus, the widow spiders.",
+      "distribution": "The redback spider (Latrodectus hasselti), also known as the Australian black widow, is a species of highly venomous spider believed to originate in Australia, but which is now found in Southeast Asia, Japan and New Zealand.",
+      "venom_facts": [
+        "It contains a complex mixture of cellular constituents, enzymes and a number of high-molecular-weight toxins, including insect toxins and a vertebrate neurotoxin called alpha-latrotoxin, which causes intense pain in humans.",
+        "Redback antivenom was developed by Commonwealth Serum Laboratories, then a government body involved with discovering antivenoms for many venomous Australian creatures.",
+        "Predominantly neurotoxic to vertebrates, the venom gives rise to the syndrome of latrodectism in humans; this starts with pain around the bite site, which typically becomes severe and progresses up the bitten limb and persists for over 24 hours.",
+        "A significant proportion of bites will not result in envenomation or any symptoms developing; around 2–20% of bite victims have been treated with antivenom.",
+        "While it is rare that patients report symptoms of envenomation lasting weeks or months following a bite, there are case reports from the 1990s in which antivenom was reported to be effective in the relief of chronic symptoms when administered weeks or months after a bite."
+      ],
+      "related_papers": {
+        "direct_ids": [],
+        "related_ids": [
+          "ref-054",
+          "ref-095",
+          "ref-157",
+          "ref-180"
+        ]
+      },
+      "source_file": "Spiders/Redback_spider.pdf",
+      "source_pages": 30,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": [
+        "iucn_status not found in PDF"
+      ]
+    },
+    {
+      "id": "sydney_funnel_web_spider",
+      "common_name": "Sydney funnel-web spider",
+      "scientific_name": "Atrax robustus",
+      "taxon_group": "Spiders",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Arthropoda",
+        "class": "Arachnida",
+        "order": "Araneae",
+        "family": "Atracidae",
+        "genus": "Atrax"
+      },
+      "iucn_status": null,
+      "summary": "The Sydney funnel-web spider (Atrax robustus) is a species of venomous mygalomorph spider native to eastern Australia, usually found within a 100 km (62 mi) radius of Sydney. It is a member of a group of spiders known as Australian funnel- web spiders. Its bite is capable of causing serious illness or death in humans if left untreated.",
+      "distribution": "The Sydney funnel-web spider (Atrax robustus) is a species of venomous mygalomorph spider native to eastern Australia, usually found within a 100 km (62 mi) radius of Sydney.",
+      "venom_facts": [
+        "There has been no reported case of severe envenoming by female Sydney funnel-web spiders, which is consistent with the finding that the venom of female specimens is less potent than the venom of their male counterparts.",
+        "Delta-Atracotoxin is an ion channel inhibitor which makes the venom highly toxic for humans and other primates.",
+        "This same study revealed that children are at particular risk of severe Sydney funnel-web spider envenoming, with 42% of all cases of severe envenoming being children.",
+        "In September 2012 stocks of antivenom were running low, and people were asked to catch the spiders so that they could be milked for their venom.",
+        "In doses of the order of 5 mg/kg administered intravenously, Delta atracotoxin the active compound in the venom, kills monkeys in 3–4 hours; the symptoms seen in monkeys were dyspnea, blood pressure fluctuations, culminating in severe hypotension, lacrimation, salivation, skeletal muscle fasciculation and death."
+      ],
+      "related_papers": {
+        "direct_ids": [],
+        "related_ids": [
+          77,
+          64,
+          18,
+          "ref-124"
+        ]
+      },
+      "source_file": "Spiders/Sydney_funnel-web_spider.pdf",
+      "source_pages": 7,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": [
+        "iucn_status not found in PDF"
+      ]
+    },
+    {
+      "id": "synanceia_verrucosa",
+      "common_name": "Reef stonefish",
+      "scientific_name": "Synanceia verrucosa",
+      "taxon_group": "Venomous Fish",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Actinopterygii",
+        "order": "Perciformes",
+        "family": "Synanceiidae",
+        "genus": "Synanceia"
+      },
+      "iucn_status": "Least Concern",
+      "summary": "Synanceia verrucosa, the reef stonefish, is a species of venomous, marine ray-finned fish, belonging to the subfamily Synanceiinae, which is classified as being within the family Scorpaenidae, the scorpionfishes and their relatives. It is the most widespread species of stonefish, mostly found in shallow waters of the Red Sea and the Indo- Pacific. It possesses highly effective venom that can kill humans.",
+      "distribution": "It is the most widespread species of stonefish, mostly found in shallow waters of the Red Sea and the Indo- Pacific.",
+      "venom_facts": [
+        "The venom consists of a mixture of proteins, including the hemolytic stonustoxin, the proteinaceous verrucotoxin, and the cardiotoxic cardioleputin.",
+        "Synanceia verrucosa, the reef stonefish, is a species of venomous, marine ray-finned fish, belonging to the subfamily Synanceiinae, which is classified as being within the family Scorpaenidae, the scorpionfishes and their relatives.",
+        "It possesses highly effective venom that can kill humans.",
+        "The dorsal spines are of equal length with a thicker sheath of skin containing the venom glands at their base.",
+        "The 13 dorsal spines with attendant venom sacs are an additional adaptation that protect the animal when necessary."
+      ],
+      "related_papers": null,
+      "source_file": "Venomous Fish/Synanceia_verrucosa.pdf",
+      "source_pages": 5,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": []
+    },
+    {
+      "id": "gila_monster",
+      "common_name": "Gila monster",
+      "scientific_name": "Heloderma suspectum",
+      "taxon_group": "Venomous Lizards",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Reptilia",
+        "order": "Squamata",
+        "suborder": "Anguimorpha",
+        "family": "Helodermatidae",
+        "genus": "Heloderma"
+      },
+      "iucn_status": "Near Threatened",
+      "summary": "The Gila monster (/ˈhiːlə/ HEE-lə; Heloderma suspectum) is a species of venomous lizard native to the Southwestern United States and the northwestern Mexican state of Sonora. It is a heavy, slow-moving reptile, up to 22 in (56 cm) long, and it is the only venomous lizard native to the United States. The Gila monster is sluggish in nature, so it is not generally dangerous and very rarely poses a real threat to humans, though the bite is painful.",
+      "distribution": "The Gila monster (/ˈhiːlə/ HEE-lə; Heloderma suspectum) is a species of venomous lizard native to the Southwestern United States and the northwestern Mexican state of Sonora.",
+      "venom_facts": [
+        "Myths that have formed about the Gila monster include that the animal's breath is toxic enough to kill humans, that it can spit venom like a spitting cobra, that it can leap several feet in the air to attack, and that it did not have an anus and therefore expelled waste from its mouth, the source of its venom and \"fetid breath\".",
+        "The lower teeth have venom grooves to transmit the venom to the prey.",
+        "The Gila monster produces venom in modified salivary glands at the end of its lower jaws, unlike snakes, whose venom is produced in glands behind the eyes.",
+        "Four potentially lethal toxins have been isolated from the Gila monster's venom, which cause hemorrhage in internal organs and exophthalmos (bulging of the eyes), and helothermine, which causes lethargy, partial paralysis of the limbs, and hypothermia in rats.",
+        "Bites are painful and require emergency intervention, as the venom may induce shock."
+      ],
+      "related_papers": {
+        "direct_ids": [
+          22
+        ],
+        "related_ids": []
+      },
+      "source_file": "Venomous Lizard/Gila_monster.pdf",
+      "source_pages": 14,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": []
+    },
+    {
+      "id": "mexican_beaded_lizard",
+      "common_name": "Mexican beaded lizard",
+      "scientific_name": "Heloderma horridum",
+      "taxon_group": "Venomous Lizards",
+      "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Reptilia",
+        "order": "Squamata",
+        "suborder": "Anguimorpha",
+        "family": "Helodermatidae",
+        "genus": "Heloderma"
+      },
+      "iucn_status": "Least Concern",
+      "summary": "The Mexican beaded lizard (Heloderma horridum) or beaded lizard is a species of venomous lizard in the family Helodermatidae, one of the two species of venomous beaded lizards found principally in Mexico and southern Guatemala. The Mexican beaded lizard is apart of one of the two genera of lizards capable of overtly injecting venom, Heloderma (Beaded lizards and the Gila monster), and Varanus (Monitor Lizards). The Mexican beaded lizard is larger than the Gila monster, with duller coloration, black with yellowish bands.",
+      "distribution": "The Mexican beaded lizard (Heloderma horridum) or beaded lizard is a species of venomous lizard in the family Helodermatidae, one of the two species of venomous beaded lizards found principally in Mexico and southern Guatemala.",
+      "venom_facts": [
+        "The Mexican beaded lizard (Heloderma horridum) or beaded lizard is a species of venomous lizard in the family Helodermatidae, one of the two species of venomous beaded lizards found principally in Mexico and southern Guatemala.",
+        "This venom has been found to contain several enzymes useful for manufacturing drugs in the treatment of diabetes, and research on the pharmacological use of its venom is ongoing.",
+        "The beaded lizard's venom is a weak hemotoxin, and although human deaths are rare, it can cause respiratory failure.",
+        "The Mexican beaded lizard is apart of one of the two genera of lizards capable of overtly injecting venom, Heloderma (Beaded lizards and the Gila monster), and Varanus (Monitor Lizards).",
+        "As it is a specialized predator that feeds primarily upon eggs, the primary use of its venom is still a source of debate among scientists."
+      ],
+      "related_papers": {
+        "direct_ids": [
+          22
+        ],
+        "related_ids": []
+      },
+      "source_file": "Venomous Lizard/Mexican_beaded_lizard.pdf",
+      "source_pages": 7,
+      "attribution_note": "Text extracted from the supplied PDF, which appears to be a Wikipedia article. Wikipedia text is CC BY-SA 4.0: keep attribution and a link to the original article, or rewrite in your own words.",
+      "needs_review": []
+    }
+  ]
+}

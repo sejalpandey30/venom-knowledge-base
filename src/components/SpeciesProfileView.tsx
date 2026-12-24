@@ -32,6 +32,7 @@ import { speciesToBibTeX, speciesToMarkdown, triggerDownload } from '@/lib/expor
 import { HighlightText } from '@/components/HighlightText';
 import { WorldMap } from '@/components/WorldMap';
 import { AppLink } from '@/components/AppLink';
+import { getSpeciesProfile, getSpeciesPublicationLinks } from '@/lib/publications';
 import {
   AntivenomBadge,
   FamilyBadge,
@@ -84,6 +85,8 @@ export function SpeciesProfileView({
   const venomTypeMap = useMemo(() => getVenomTypeMap(), []);
   const antivenomMap = useMemo(() => getAntivenomMap(), []);
   const venomGroupMap = useMemo(() => getVenomGroupMap(), []);
+  const publicationLinks = useMemo(() => getSpeciesPublicationLinks(s), [s]);
+  const speciesProfile = useMemo(() => getSpeciesProfile(s), [s]);
 
   const jumpToRef = (refId: string) => {
     const label = refLabelMap.get(refId) ?? refId;
@@ -164,6 +167,10 @@ export function SpeciesProfileView({
       ? ([['sec-rx', 'Therapeutics']] as Array<[string, string]>)
       : []),
     ['sec-av', 'Antivenom'],
+    ...(speciesProfile ? ([['sec-profile-notes', 'Natural History']] as Array<[string, string]>) : []),
+    ...(publicationLinks.direct.length > 0 || publicationLinks.related.length > 0
+      ? ([['sec-publications', 'Publications']] as Array<[string, string]>)
+      : []),
     ['sec-refs', `References (${s.paperRefs.length})`],
   ];
 
@@ -233,6 +240,50 @@ export function SpeciesProfileView({
               </>
             )}
           </Text>
+          {(publicationLinks.direct.length > 0 || publicationLinks.related.length > 0) && (
+            <div className="atlas-species-publications">
+              {publicationLinks.direct.length > 0 && (
+                <AppLink
+                  to={`/publications?q=${encodeURIComponent(s.scientificName)}&taxon=${encodeURIComponent(
+                    s.venomGroup === 'snake'
+                      ? 'Snakes'
+                      : s.venomGroup === 'spider'
+                        ? 'Spiders'
+                        : s.venomGroup === 'scorpion'
+                          ? 'Scorpions'
+                          : s.venomGroup === 'lizard'
+                            ? 'Venomous Lizards'
+                            : s.venomGroup === 'hymenoptera'
+                              ? 'Hymenoptera'
+                              : 'All taxa'
+                  )}`}
+                >
+                  Papers on this species ({publicationLinks.direct.length})
+                </AppLink>
+              )}
+              {publicationLinks.related.length > 0 && (
+                <span>
+                  <AppLink
+                    to={`/publications?taxon=${encodeURIComponent(
+                      s.venomGroup === 'snake'
+                        ? 'Snakes'
+                        : s.venomGroup === 'spider'
+                          ? 'Spiders'
+                          : s.venomGroup === 'scorpion'
+                            ? 'Scorpions'
+                            : s.venomGroup === 'lizard'
+                              ? 'Venomous Lizards'
+                              : s.venomGroup === 'hymenoptera'
+                                ? 'Hymenoptera'
+                                : 'All taxa'
+                    )}`}
+                  >
+                    Related group papers ({publicationLinks.related.length})
+                  </AppLink>
+                </span>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="atlas-profile-actions">
@@ -724,6 +775,111 @@ export function SpeciesProfileView({
               />
             ))}
           </div>
+        </section>
+      )}
+
+      {speciesProfile && (
+        <section className="atlas-entry" id="sec-profile-notes">
+          {renderEntryTitle('sec-profile-notes-title', 'Extended Natural History')}
+          {speciesProfile.distribution && (
+            <p className="atlas-prose">
+              <strong>Distribution:</strong>{' '}
+              {speciesProfile.distribution}
+            </p>
+          )}
+          {speciesProfile.venom_facts.filter((fact) => fact && !s.summary.includes(fact)).length > 0 && (
+            <div className="atlas-species-profile-facts">
+              {speciesProfile.venom_facts
+                .filter((fact) => fact && !s.summary.includes(fact))
+                .map((fact) => (
+                  <p className="atlas-note" key={fact}>
+                    {fact}
+                  </p>
+                ))}
+            </div>
+          )}
+          {speciesProfile.attribution_note && (
+            <p className="atlas-ref-meta">
+              Source attribution: {speciesProfile.attribution_note}
+            </p>
+          )}
+        </section>
+      )}
+
+      {/* Publications tagged to this species */}
+      {(publicationLinks.direct.length > 0 || publicationLinks.related.length > 0) && (
+        <section className="atlas-entry" id="sec-publications">
+          {renderEntryTitle(
+            'sec-publications-title',
+            'Publications',
+            <span className="atlas-ref-meta">
+              {publicationLinks.direct.length + publicationLinks.related.length} matching papers
+            </span>
+          )}
+
+          {publicationLinks.direct.length > 0 && (
+            <div className="atlas-species-publication-list">
+              <h4>Papers on this species</h4>
+              {publicationLinks.direct.map((paper) => (
+                <article className="atlas-species-publication" key={`direct-${paper.id}`}>
+                  <div className="atlas-row-between">
+                    <strong>P{String(paper.id).padStart(3, '0')}</strong>
+                    <span className="atlas-species-publication-type">{paper.type}</span>
+                  </div>
+                  <p className="atlas-species-publication-title">{paper.title || 'Untitled publication'}</p>
+                  <p className="atlas-ref-meta">
+                    {paper.authors}
+                    {paper.venue ? ` · ${paper.venue}` : ''}
+                    {paper.year ? ` · ${paper.year}` : ''}
+                  </p>
+                  {paper.themes.length > 0 && (
+                    <div className="atlas-species-publication-themes">
+                      {paper.themes.map((theme) => (
+                        <span key={theme}>{theme}</span>
+                      ))}
+                    </div>
+                  )}
+                  {paper.url ? (
+                    <a href={paper.url} target="_blank" rel="noopener noreferrer" className="atlas-link">
+                      View publication →
+                    </a>
+                  ) : (
+                    <span className="atlas-species-publication-no-link">No direct link yet</span>
+                  )}
+                  {paper.species.some((tag) => tag.inferred) && (
+                    <span className="atlas-species-publication-review">Inferred species tag · needs review</span>
+                  )}
+                </article>
+              ))}
+            </div>
+          )}
+
+          {publicationLinks.related.length > 0 && (
+            <div className="atlas-species-publication-list">
+              <h4>Related group papers</h4>
+              {publicationLinks.related.map((paper) => (
+                <article className="atlas-species-publication" key={`related-${paper.id}`}>
+                  <div className="atlas-row-between">
+                    <strong>P{String(paper.id).padStart(3, '0')}</strong>
+                    <span className="atlas-species-publication-type">{paper.type}</span>
+                  </div>
+                  <p className="atlas-species-publication-title">{paper.title || 'Untitled publication'}</p>
+                  <p className="atlas-ref-meta">
+                    {paper.authors}
+                    {paper.venue ? ` · ${paper.venue}` : ''}
+                    {paper.year ? ` · ${paper.year}` : ''}
+                  </p>
+                  {paper.url ? (
+                    <a href={paper.url} target="_blank" rel="noopener noreferrer" className="atlas-link">
+                      View publication →
+                    </a>
+                  ) : (
+                    <span className="atlas-species-publication-no-link">No direct link yet</span>
+                  )}
+                </article>
+              ))}
+            </div>
+          )}
         </section>
       )}
 

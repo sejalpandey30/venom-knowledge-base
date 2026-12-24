@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   Moon,
   PlusCircle,
+  Library,
   Search,
   Sun,
   Syringe,
@@ -23,7 +24,8 @@ const NAV_ITEMS = [
   { to: '/toxins', label: 'Toxins', index: '04', icon: FlaskConical },
   { to: '/antivenoms', label: 'Antivenoms', index: '05', icon: Syringe },
   { to: '/sources', label: 'Sources', index: '06', icon: BookOpenText },
-  { to: '/contribute', label: 'Add Species', index: '07', icon: PlusCircle },
+  { to: '/publications', label: 'Publications', index: '07', icon: Library },
+  { to: '/contribute', label: 'Add Species', index: '08', icon: PlusCircle },
 ];
 
 export function Layout() {

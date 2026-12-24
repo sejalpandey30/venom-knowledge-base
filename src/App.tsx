@@ -10,6 +10,7 @@ const ComparePage = lazy(() => import('@/pages/ComparePage').then((m) => ({ defa
 const ToxinsPage = lazy(() => import('@/pages/ToxinsPage').then((m) => ({ default: m.ToxinsPage })));
 const AntivenomsPage = lazy(() => import('@/pages/AntivenomsPage').then((m) => ({ default: m.AntivenomsPage })));
 const SourcesPage = lazy(() => import('@/pages/SourcesPage').then((m) => ({ default: m.SourcesPage })));
+const PublicationsPage = lazy(() => import('@/pages/PublicationsPage').then((m) => ({ default: m.PublicationsPage })));
 const ContributePage = lazy(() => import('@/pages/ContributePage').then((m) => ({ default: m.ContributePage })));
 
 function PageLoader() {
@@ -29,6 +30,7 @@ export default function App() {
             <Route path="toxins" element={<Suspense fallback={<PageLoader />}><ToxinsPage /></Suspense>} />
             <Route path="antivenoms" element={<Suspense fallback={<PageLoader />}><AntivenomsPage /></Suspense>} />
             <Route path="sources" element={<Suspense fallback={<PageLoader />}><SourcesPage /></Suspense>} />
+            <Route path="publications" element={<Suspense fallback={<PageLoader />}><PublicationsPage /></Suspense>} />
             <Route path="contribute" element={<Suspense fallback={<PageLoader />}><ContributePage /></Suspense>} />
           </Route>
         </Routes>

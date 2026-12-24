@@ -1147,6 +1147,207 @@ a.atlas-taxon:hover {
   color: var(--color-text-accent);
 }
 
+.atlas-species-publications {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.65rem;
+  font-family: var(--font-family-code);
+  font-size: 0.68rem;
+}
+
+.atlas-publications {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.atlas-publication-taxon {
+  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
+}
+
+.atlas-publication-taxon-head,
+.atlas-publication-group-head,
+.atlas-publication-card-top,
+.atlas-row-between {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.atlas-publication-taxon-head h2,
+.atlas-publication-group-head h3 {
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.atlas-publication-taxon-head h2 {
+  font-size: 1.15rem;
+}
+
+.atlas-publication-taxon-head span,
+.atlas-publication-group-head span {
+  font-family: var(--font-family-code);
+  font-size: 0.68rem;
+  color: var(--color-text-secondary);
+}
+
+.atlas-publication-group {
+  margin-top: 1rem;
+}
+
+.atlas-publication-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 0.65rem;
+  margin-top: 0.55rem;
+}
+
+.atlas-publication-card {
+  min-width: 0;
+  padding: 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.55rem;
+  background: var(--color-background-surface);
+}
+
+.atlas-publication-card h4 {
+  margin: 0.55rem 0 0.35rem;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: var(--color-text-primary);
+}
+
+.atlas-publication-id,
+.atlas-publication-cover,
+.atlas-publication-tags span,
+.atlas-publication-link {
+  font-family: var(--font-family-code);
+  font-size: 0.64rem;
+}
+
+.atlas-publication-id {
+  color: var(--color-text-accent);
+}
+
+.atlas-publication-cover {
+  color: var(--color-warning);
+}
+
+.atlas-publication-meta {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.atlas-publication-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.55rem;
+}
+
+.atlas-publication-tags span {
+  padding: 0.18rem 0.38rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+}
+
+.atlas-publication-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.65rem;
+  color: var(--color-text-accent);
+  text-decoration: none;
+}
+
+.atlas-publication-no-link {
+  color: var(--color-text-secondary);
+}
+
+.atlas-publication-review {
+  margin-top: 0.55rem;
+  font-family: var(--font-family-code);
+  font-size: 0.62rem;
+  color: var(--color-warning);
+}
+
+.atlas-species-publication-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+}
+
+.atlas-species-publication-list h4 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: 0.82rem;
+}
+
+.atlas-species-publication {
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-background-surface);
+}
+
+.atlas-species-publication strong {
+  font-family: var(--font-family-code);
+  font-size: 0.68rem;
+  color: var(--color-text-accent);
+}
+
+.atlas-species-publication-title {
+  margin: 0.45rem 0 0.25rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text-primary);
+}
+
+.atlas-species-publication-type,
+.atlas-species-publication-no-link,
+.atlas-species-publication-review {
+  font-family: var(--font-family-code);
+  font-size: 0.62rem;
+  color: var(--color-text-secondary);
+}
+
+.atlas-species-publication-review {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--color-warning);
+}
+
+.atlas-species-publication-themes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.45rem 0;
+}
+
+.atlas-species-publication-themes span {
+  padding: 0.15rem 0.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-family: var(--font-family-code);
+  font-size: 0.58rem;
+  color: var(--color-text-secondary);
+}
+
+.atlas-species-profile-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
 /* ------------------------------------------------------------- explorer -- */
 
 .atlas-filters {
@@ -1304,6 +1505,12 @@ a.atlas-taxon:hover {
   font-family: var(--font-family-code);
   font-size: 0.64rem;
   color: var(--color-text-secondary);
+}
+
+.atlas-result-publications {
+  font-family: var(--font-family-code);
+  font-size: 0.64rem;
+  color: var(--color-text-accent);
 }
 
 .atlas-result-score {

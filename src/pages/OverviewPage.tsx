@@ -20,6 +20,7 @@ import { AppLink } from '@/components/AppLink';
 import { Eyebrow, LedgerCell, MeterBar, SectionHeading } from '@/components/atlas';
 import { ToneBadge } from '@/components/badges';
 import type { BadgeTone } from '@/lib/dataset';
+import { getTaxonPaperCount } from '@/lib/publications';
 
 const TOOLTIP_STYLE = {
   background: 'var(--color-background-popover)',
@@ -448,32 +449,82 @@ export function OverviewPage() {
             action={<AppLink to="/contribute">Scaffold a species →</AppLink>}
           />
           <div className="atlas-taxa">
-            {venomGroups.map((g) => {
-              const count = species.filter((s) => s.venomGroup === g.id).length;
-              const active = activeGroups.has(g.id);
-              const body = (
-                <>
-                  <span className="atlas-taxon-name">{g.pluralLabel}</span>
-                  <span className="atlas-taxon-status">
-                    {active ? `${count} species active →` : 'Schema ready'}
-                  </span>
-                </>
-              );
-              return active ? (
-                <a
-                  key={g.id}
-                  href={`#/explorer?group=${encodeURIComponent(g.id)}`}
-                  className="atlas-taxon"
-                  data-active="true"
-                >
-                  {body}
-                </a>
-              ) : (
-                <div key={g.id} className="atlas-taxon" data-active="false">
-                  {body}
-                </div>
-              );
-            })}
+            {(() => {
+              const publicationTaxonMap: Record<string, string> = {
+                snake: 'Snakes',
+                spider: 'Spiders',
+                scorpion: 'Scorpions',
+                cone_snail: 'Cone Snails',
+                jellyfish: 'Jellyfish',
+                cephalopod: 'Cephalopods',
+                lizard: 'Venomous Lizards',
+                amphibian: 'Amphibians',
+                hymenoptera: 'Hymenoptera',
+                fish: 'Venomous Fish',
+              };
+              const tiles = venomGroups.map((g) => {
+                const count = species.filter((s) => s.venomGroup === g.id).length;
+                const active = activeGroups.has(g.id);
+                const publicationTaxon = publicationTaxonMap[g.id];
+                const paperCount = publicationTaxon ? getTaxonPaperCount(publicationTaxon) : 0;
+                const body = (
+                  <>
+                    <span className="atlas-taxon-name">{g.pluralLabel}</span>
+                    <span className="atlas-taxon-status">
+                      {active ? `${count} species active` : 'Schema ready'}
+                      {publicationTaxon && paperCount > 0 ? ` · ${paperCount} papers` : ''}
+                      {' →'}
+                    </span>
+                  </>
+                );
+                return publicationTaxon ? (
+                  <a
+                    key={g.id}
+                    href={`#/publications?taxon=${encodeURIComponent(publicationTaxon)}`}
+                    className="atlas-taxon"
+                    data-active="true"
+                  >
+                    {body}
+                  </a>
+                ) : active ? (
+                  <a
+                    key={g.id}
+                    href={`#/explorer?group=${encodeURIComponent(g.id)}`}
+                    className="atlas-taxon"
+                    data-active="true"
+                  >
+                    {body}
+                  </a>
+                ) : (
+                  <div key={g.id} className="atlas-taxon" data-active="false">
+                    {body}
+                  </div>
+                );
+              });
+              const extraTaxa = [
+                'Other Arthropods',
+                'Other Invertebrates',
+                'Venomous Mammals',
+                'Multi-taxon',
+                'General Pharmacology',
+              ];
+              return [
+                ...tiles,
+                ...extraTaxa.map((taxon) => (
+                  <a
+                    key={taxon}
+                    href={`#/publications?taxon=${encodeURIComponent(taxon)}`}
+                    className="atlas-taxon"
+                    data-active="true"
+                  >
+                    <span className="atlas-taxon-name">{taxon}</span>
+                    <span className="atlas-taxon-status">
+                      {getTaxonPaperCount(taxon)} papers →
+                    </span>
+                  </a>
+                )),
+              ];
+            })()}
           </div>
         </section>
       </div>
