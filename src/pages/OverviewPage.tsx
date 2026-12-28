@@ -127,14 +127,22 @@ export function OverviewPage() {
               src="/images/specimen-scan.png"
               alt="Fluorescent scan of a hooded cobra and a coiled viper glowing in acid-lime contours on black"
             />
+            <span className="lab-scan-beam" aria-hidden="true" />
+            <span className="lab-scan-corner lab-scan-corner-tl" aria-hidden="true" />
+            <span className="lab-scan-corner lab-scan-corner-tr" aria-hidden="true" />
+            <span className="lab-scan-corner lab-scan-corner-bl" aria-hidden="true" />
+            <span className="lab-scan-corner lab-scan-corner-br" aria-hidden="true" />
             <div className="lab-scan-hud" aria-hidden="true">
               <div className="lab-scan-hud-row">
-                <span>Scan · 01</span>
-                <span>Elapidae / Viperidae</span>
+                <span className="lab-scan-chip">Scan · 01</span>
+                <span className="lab-scan-chip">Elapidae / Viperidae</span>
               </div>
               <div className="lab-scan-hud-row">
-                <span>Live readout</span>
-                <span>{stats.speciesCount} specimens</span>
+                <span className="lab-scan-chip lab-scan-chip-live">
+                  <span className="lab-pulse" />
+                  Live readout
+                </span>
+                <span className="lab-scan-chip">{stats.speciesCount} specimens</span>
               </div>
             </div>
           </div>
@@ -240,7 +248,14 @@ export function OverviewPage() {
                     labelStyle={{ color: 'var(--color-text-secondary)' }}
                     itemStyle={{ color: 'var(--color-text-primary)' }}
                   />
-                  <Bar dataKey="count" fill="var(--color-accent)" radius={[0, 4, 4, 0]} maxBarSize={16} />
+                  <Bar
+                    dataKey="count"
+                    fill="var(--color-accent)"
+                    radius={[0, 4, 4, 0]}
+                    maxBarSize={16}
+                    animationDuration={850}
+                    animationEasing="ease-out"
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -257,6 +272,8 @@ export function OverviewPage() {
                 <PieChart>
                   <Pie
                     data={avStatus}
+                    animationDuration={850}
+                    animationEasing="ease-out"
                     dataKey="value"
                     nameKey="name"
                     innerRadius={52}
@@ -401,7 +418,14 @@ export function OverviewPage() {
                       labelStyle={{ color: 'var(--color-text-secondary)' }}
                       itemStyle={{ color: 'var(--color-text-primary)' }}
                     />
-                    <Bar dataKey="count" fill="var(--color-accent)" radius={[0, 4, 4, 0]} maxBarSize={14} />
+                    <Bar
+                      dataKey="count"
+                      fill="var(--color-accent)"
+                      radius={[0, 4, 4, 0]}
+                      maxBarSize={14}
+                      animationDuration={850}
+                      animationEasing="ease-out"
+                    />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

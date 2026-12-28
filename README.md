@@ -69,6 +69,10 @@ tests/                     # Vitest tests
 
 The interface is built on the [Astryx](https://github.com/facebook/astryx) design system (`@astryxdesign/core@0.7.0`) with a custom "Venom Lab Console" theme in `src/theme.ts`: an obsidian dark mode with acid-lime data accents and a clean daylight-lab light mode, Space Grotesk for headings, Inter for UI copy, and JetBrains Mono for identifiers, labels, and citations. The shell is a sticky console sidebar on desktop with a compact top bar and pill nav on mobile; content sits in rounded bento panels, and the overview opens with a fluorescent specimen scan generated for the theme.
 
+**Brand mark & favicon.** The logo is a top-down pit-viper head (slit eyes, forked tongue) on an obsidian tile, defined once as geometry in `src/components/BrandMark.tsx` and mirrored in `public/favicon.svg`. The raster icon set (`favicon.ico`, `favicon-16/32.png`, `apple-touch-icon.png`, `icon-192/512.png`, `icon-maskable-512.png`) and `public/site.webmanifest` are generated from the same SVG; regenerate them together if the mark changes.
+
+**Motion system.** Timings live in `src/styles/index.css` as `--atlas-ease` (expo-out) and `--atlas-motion-fast/base/slow`. Route changes fade the page wrapper; `useScrollReveal` (`src/lib/reveal.ts`) arms `[data-reveal]` targets for a staggered rise-and-fade and keeps watching for lazily loaded route content, skipping itself entirely for `prefers-reduced-motion`. Ledger stats count up (`atlas.tsx`), proportional rules draw in once revealed, the hero specimen scan sweeps a scanning beam over a slowly drifting plate, and the sidebar theme toggle, nav indicator, and buttons share the same easing tokens.
+
 The theme is compiled ahead of time. After editing `src/theme.ts`, rebuild the committed artifacts:
 
 ```bash

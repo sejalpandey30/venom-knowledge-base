@@ -3,6 +3,7 @@ import { HashRouter, Route, Routes } from 'react-router-dom';
 import { AtlasProviders } from '@/providers';
 import { Layout } from '@/components/Layout';
 import { SnakeCursor } from '@/components/SnakeCursor';
+import { BrandMark } from '@/components/BrandMark';
 
 const OverviewPage = lazy(() => import('@/pages/OverviewPage').then((m) => ({ default: m.OverviewPage })));
 const ExplorerPage = lazy(() => import('@/pages/ExplorerPage').then((m) => ({ default: m.ExplorerPage })));
@@ -15,7 +16,13 @@ const PublicationsPage = lazy(() => import('@/pages/PublicationsPage').then((m) 
 const ContributePage = lazy(() => import('@/pages/ContributePage').then((m) => ({ default: m.ContributePage })));
 
 function PageLoader() {
-  return <div className="atlas-empty">Loading view…</div>;
+  return (
+    <div className="lab-loader" role="status" aria-live="polite">
+      <BrandMark className="lab-loader-mark" />
+      <span className="lab-loader-label">Loading view</span>
+      <span className="lab-loader-bar" aria-hidden="true" />
+    </div>
+  );
 }
 
 export default function App() {
