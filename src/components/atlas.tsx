@@ -1,6 +1,55 @@
-import type { ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Heading } from '@astryxdesign/core/Heading';
 import { Text } from '@astryxdesign/core/Text';
+
+const READOUT_DURATION_MS = 900;
+const READOUT_DELAY_MS = 140;
+
+interface Readout {
+  to: number;
+  label: (value: number) => string;
+}
+
+/** Parses `60`, `77%`, or `211/211` into a count-up target; other values stay static. */
+function parseReadout(key: string): Readout | null {
+  if (/^\d+$/.test(key)) {
+    return { to: Number(key), label: (value) => String(Math.round(value)) };
+  }
+  const fraction = key.match(/^(\d+)\/(\d+)$/);
+  if (fraction) {
+    return { to: Number(fraction[1]), label: (value) => `${Math.round(value)}/${fraction[2]}` };
+  }
+  const percent = key.match(/^(\d+(?:\.\d+)?)%$/);
+  if (percent) {
+    const decimals = (percent[1].split('.')[1] ?? '').length;
+    return { to: Number(percent[1]), label: (value) => `${value.toFixed(decimals)}%` };
+  }
+  return null;
+}
+
+function useCountUp(value: ReactNode): ReactNode {
+  const key = typeof value === 'string' || typeof value === 'number' ? String(value) : '';
+  const readout = useMemo(() => parseReadout(key), [key]);
+  const [count, setCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!readout) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+    let frame = 0;
+    const start = performance.now() + READOUT_DELAY_MS;
+    const tick = (now: number) => {
+      const progress = Math.min(Math.max((now - start) / READOUT_DURATION_MS, 0), 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(readout.to * eased);
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [readout]);
+
+  return readout && count !== null ? readout.label(count) : value;
+}
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return <span className="atlas-eyebrow">{children}</span>;
@@ -82,6 +131,7 @@ interface LedgerCellProps {
 
 /** One tile in the statistics readout strip. */
 export function LedgerCell({ label, value, sub, icon }: LedgerCellProps) {
+  const readout = useCountUp(value);
   return (
     <div className="atlas-ledger-cell">
       <span className="atlas-ledger-top">
@@ -92,7 +142,7 @@ export function LedgerCell({ label, value, sub, icon }: LedgerCellProps) {
         ) : null}
         <span className="atlas-ledger-label">{label}</span>
       </span>
-      <span className="atlas-ledger-value">{value}</span>
+      <span className="atlas-ledger-value">{readout}</span>
       {sub ? <span className="atlas-ledger-sub">{sub}</span> : null}
     </div>
   );

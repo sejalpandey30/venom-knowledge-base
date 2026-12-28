@@ -209,7 +209,7 @@ export function SpeciesProfileView({
       )}
 
       {/* Monograph entry header */}
-      <header className="atlas-profile-head">
+      <header className="atlas-profile-head" data-reveal={isPageTitle ? '' : undefined}>
         <div className="atlas-stack-tight">
           <div className="atlas-row">
             <FamilyBadge family={s.taxonomy.family} />
@@ -561,7 +561,14 @@ export function SpeciesProfileView({
                     itemStyle={{ color: 'var(--color-text-primary)' }}
                     labelStyle={{ color: 'var(--color-text-secondary)' }}
                   />
-                  <Bar dataKey="value" fill="var(--color-accent)" radius={[0, 3, 3, 0]} maxBarSize={18} />
+                  <Bar
+                    dataKey="value"
+                    fill="var(--color-accent)"
+                    radius={[0, 3, 3, 0]}
+                    maxBarSize={18}
+                    animationDuration={850}
+                    animationEasing="ease-out"
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </div>
