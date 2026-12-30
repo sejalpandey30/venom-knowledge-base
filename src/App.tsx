@@ -14,6 +14,9 @@ const AntivenomsPage = lazy(() => import('@/pages/AntivenomsPage').then((m) => (
 const SourcesPage = lazy(() => import('@/pages/SourcesPage').then((m) => ({ default: m.SourcesPage })));
 const PublicationsPage = lazy(() => import('@/pages/PublicationsPage').then((m) => ({ default: m.PublicationsPage })));
 const ContributePage = lazy(() => import('@/pages/ContributePage').then((m) => ({ default: m.ContributePage })));
+const KnowledgeGraphPage = lazy(() =>
+  import('@/pages/KnowledgeGraphPage').then((m) => ({ default: m.KnowledgeGraphPage }))
+);
 
 function PageLoader() {
   return (
@@ -40,6 +43,7 @@ export default function App() {
             <Route path="sources" element={<Suspense fallback={<PageLoader />}><SourcesPage /></Suspense>} />
             <Route path="publications" element={<Suspense fallback={<PageLoader />}><PublicationsPage /></Suspense>} />
             <Route path="contribute" element={<Suspense fallback={<PageLoader />}><ContributePage /></Suspense>} />
+            <Route path="knowledge-graph" element={<Suspense fallback={<PageLoader />}><KnowledgeGraphPage /></Suspense>} />
           </Route>
         </Routes>
       </HashRouter>

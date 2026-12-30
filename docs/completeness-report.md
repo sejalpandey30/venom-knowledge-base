@@ -1,6 +1,6 @@
 # Species Data Completeness Report
 
-- **Generated**: 2026-12-23
+- **Generated**: 2026-12-29
 - **Species count**: 60
 - **Average completeness score**: 77%
 - **Verified references**: 211 / 211

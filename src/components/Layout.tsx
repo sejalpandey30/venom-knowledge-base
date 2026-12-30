@@ -8,12 +8,13 @@ import {
   Moon,
   PlusCircle,
   Library,
+  Network,
   Search,
   Sun,
   Syringe,
 } from 'lucide-react';
 import { Icon } from '@astryxdesign/core/Icon';
-import { DATASET } from '@/lib/dataset';
+import { DATASET, getReferenceStatusSummary } from '@/lib/dataset';
 import { useColorMode } from '@/color-mode';
 import { useScrollReveal } from '@/lib/reveal';
 import { AppLink } from '@/components/AppLink';
@@ -28,12 +29,14 @@ const NAV_ITEMS = [
   { to: '/sources', label: 'Sources', index: '06', icon: BookOpenText },
   { to: '/publications', label: 'Publications', index: '07', icon: Library },
   { to: '/contribute', label: 'Add Species', index: '08', icon: PlusCircle },
+  { to: '/knowledge-graph', label: 'Knowledge Graph', index: '09', icon: Network },
 ];
 
 export function Layout() {
   const { pathname } = useLocation();
   const { mode, toggleMode } = useColorMode();
   const { stats } = DATASET;
+  const referenceStatus = getReferenceStatusSummary();
   const isDark = mode === 'dark';
   const modeLabel = isDark ? 'Light mode' : 'Dark mode';
   const mainRef = useRef<HTMLElement | null>(null);
@@ -97,8 +100,8 @@ export function Layout() {
           <span className="lab-brand-text">
             <span className="lab-brand-title">Venom Knowledge Base</span>
             <span className="lab-brand-sub">
-              {stats.speciesCount} species · {stats.verifiedReferenceCount}/{stats.referenceCount}{' '}
-              verified
+              {stats.speciesCount} species · {referenceStatus.verified} verified /{' '}
+              {referenceStatus.secondary} secondary
             </span>
           </span>
         </AppLink>
@@ -126,9 +129,10 @@ export function Layout() {
           <div className="lab-status">
             <span className="lab-pulse" aria-hidden="true" />
             <span>
-              <strong>Literature verified</strong>
+              <strong>Reference metadata</strong>
               <br />
-              {stats.verifiedReferenceCount}/{stats.referenceCount} references audited ·{' '}
+              {referenceStatus.verified} verified · {referenceStatus.secondary} secondary ·{' '}
+              {referenceStatus.withVerificationDate}/{stats.referenceCount} dates recorded ·{' '}
               {stats.regionCount} regions mapped
             </span>
           </div>
@@ -153,8 +157,8 @@ export function Layout() {
             <span className="lab-brand-text">
               <span className="lab-brand-title">Venom Knowledge Base</span>
               <span className="lab-brand-sub">
-                {stats.speciesCount} species · {stats.verifiedReferenceCount}/
-                {stats.referenceCount} verified
+                {stats.speciesCount} species · {referenceStatus.verified} verified /{' '}
+                {referenceStatus.secondary} secondary
               </span>
             </span>
           </AppLink>
@@ -190,9 +194,10 @@ export function Layout() {
                 <Icon icon="warning" color="warning" size="sm" />
                 <span>
                   <strong>Research &amp; educational reference only — not medical advice.</strong>{' '}
-                  Summaries are paraphrased from cited peer-reviewed sources and verified against
-                  PubMed, Europe PMC, and Crossref. Always consult primary literature and emergency
-                  medical care for any envenoming.
+                  Summaries link to cited sources where available. Citation status and recorded
+                  verification dates are shown in the Sources library; some references are
+                  secondary or have no recorded verification date. Always consult primary
+                  literature and emergency medical care for any envenoming.
                 </span>
               </div>
               <div className="atlas-footer-date">

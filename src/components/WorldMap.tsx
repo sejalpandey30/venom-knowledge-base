@@ -42,7 +42,7 @@ export function WorldMap({
       ? species.filter((s) => s.regions.some((r) => highlightRegionLabels.includes(r)))
       : species;
 
-    const isoCounts = new Map<string, number>();
+    const speciesByIso = new Map<string, Set<string>>();
     const markerCounts = new Map<string, { region: Region; count: number; names: string[] }>();
 
     const relevantRegions =
@@ -55,8 +55,9 @@ export function WorldMap({
       if (!matchingSpecies.length && !highlightRegionLabels) continue;
 
       for (const code of reg.isoNumericCodes) {
-        const prev = isoCounts.get(code) ?? 0;
-        isoCounts.set(code, Math.max(prev, matchingSpecies.length));
+        const speciesInCountry = speciesByIso.get(code) ?? new Set<string>();
+        matchingSpecies.forEach((s) => speciesInCountry.add(s.id));
+        speciesByIso.set(code, speciesInCountry);
       }
 
       if (reg.centroid) {
@@ -81,7 +82,9 @@ export function WorldMap({
     return {
       countries: geo.features,
       pathGen: pathGenerator,
-      countsByIso: isoCounts,
+      countsByIso: new Map(
+        Array.from(speciesByIso, ([code, countrySpecies]) => [code, countrySpecies.size])
+      ),
       regionMarkers: projectedMarkers,
     };
   }, [species, regions, highlightRegionLabels, width, height]);

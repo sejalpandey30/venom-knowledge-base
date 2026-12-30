@@ -14,7 +14,7 @@ import {
 import { ArrowRight, Dna, FileCheck2, Gauge, Globe2 } from 'lucide-react';
 import { Button } from '@astryxdesign/core/Button';
 import { Icon } from '@astryxdesign/core/Icon';
-import { DATASET } from '@/lib/dataset';
+import { DATASET, getReferenceStatusSummary } from '@/lib/dataset';
 import { WorldMap } from '@/components/WorldMap';
 import { AppLink } from '@/components/AppLink';
 import { Eyebrow, LedgerCell, MeterBar, SectionHeading } from '@/components/atlas';
@@ -40,6 +40,7 @@ const THERAPEUTIC_STATUS: Record<string, { label: string; tone: BadgeTone }> = {
 export function OverviewPage() {
   const navigate = useNavigate();
   const { stats, species, toxinFamilies, venomTypes, venomGroups, regions, antivenoms } = DATASET;
+  const referenceStatus = getReferenceStatusSummary();
 
   const toxinCounts = toxinFamilies
     .map((tf) => ({
@@ -99,7 +100,7 @@ export function OverviewPage() {
         <div className="lab-hero-copy">
           <Eyebrow>
             <span className="lab-pulse" aria-hidden="true" />
-            {stats.venomGroupCount} Taxon Groups · Extensible Schema · UniProt &amp; PubMed Verified
+            {stats.venomGroupCount} Taxon Groups · Extensible Schema · Literature-Linked Data
           </Eyebrow>
           <h1 id="hero-title" className="lab-hero-title">
             Venom &amp; Antivenom <span className="lab-hero-em">Knowledge</span> Dashboard
@@ -164,9 +165,9 @@ export function OverviewPage() {
           />
           <LedgerCell
             icon={<Icon icon={FileCheck2} size="sm" />}
-            label="Verified References"
-            value={`${stats.verifiedReferenceCount}/${stats.referenceCount}`}
-            sub={`${Math.round((stats.verifiedReferenceCount / Math.max(1, stats.referenceCount)) * 100)}% audited`}
+            label="Reference Metadata Status"
+            value={`${referenceStatus.verified} verified · ${referenceStatus.secondary} secondary`}
+            sub={`${referenceStatus.withVerificationDate}/${stats.referenceCount} have a verification date`}
           />
           <LedgerCell
             icon={<Icon icon={Globe2} size="sm" />}

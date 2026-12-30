@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { expandQueryTerms, splitHighlightParts } from '@/lib/search';
 import { speciesListToCsv, speciesToBibTeX, speciesToMarkdown } from '@/lib/export';
 import { DATASET } from '@/lib/dataset';
+import { PUBLICATIONS } from '@/lib/publications';
 import { validateAll } from '../scripts/validate-data';
 
 describe('search & highlighting utilities', () => {
@@ -61,6 +62,13 @@ describe('dataset integrity & export', () => {
     const csv = speciesListToCsv(DATASET.species.slice(0, 3));
     expect(csv.split('\n')[0]).toContain('scientificName');
     expect(csv.split('\n').length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('does not expose missing publication titles as catalog values', () => {
+    const placeholderTitles = PUBLICATIONS.papers.filter((paper) =>
+      /\b(title missing|missing in source data)\b/i.test(paper.title)
+    );
+    expect(placeholderTitles).toEqual([]);
   });
 
   it('has accurate genome citation for Ophiophagus hannah (Vonk et al. 2013, not S3)', () => {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T07:17:16.348Z",
+  "generatedAt": "2026-12-29T11:17:14.460Z",
   "stats": {
     "speciesCount": 60,
     "venomGroupCount": 10,
@@ -274,7 +274,7 @@
         "snake"
       ],
       "uniprotKeyword": "Three-finger toxin",
-      "venomZoneUrl": "https://venomzone.expasy.org/200"
+      "venomZoneUrl": "https://venomzone.expasy.org/1856"
     },
     {
       "id": "PLA2",
@@ -304,7 +304,7 @@
         "lizard"
       ],
       "uniprotKeyword": "Phospholipase A2",
-      "venomZoneUrl": "https://venomzone.expasy.org/207"
+      "venomZoneUrl": "https://venomzone.expasy.org/1177"
     },
     {
       "id": "SVMP",
@@ -332,7 +332,7 @@
         "snake"
       ],
       "uniprotKeyword": "Metalloprotease",
-      "venomZoneUrl": "https://venomzone.expasy.org/211"
+      "venomZoneUrl": "https://venomzone.expasy.org/1696"
     },
     {
       "id": "SVSP",
@@ -361,7 +361,7 @@
         "lizard"
       ],
       "uniprotKeyword": "Serine protease",
-      "venomZoneUrl": "https://venomzone.expasy.org/212"
+      "venomZoneUrl": "https://venomzone.expasy.org/1736"
     },
     {
       "id": "CTL",
@@ -385,7 +385,7 @@
         "snake"
       ],
       "uniprotKeyword": "C-type lectin",
-      "venomZoneUrl": "https://venomzone.expasy.org/209"
+      "venomZoneUrl": "https://venomzone.expasy.org/2516"
     },
     {
       "id": "Kunitz",
@@ -412,7 +412,7 @@
         "cone_snail"
       ],
       "uniprotKeyword": "Kunitz",
-      "venomZoneUrl": "https://venomzone.expasy.org/203"
+      "venomZoneUrl": "https://venomzone.expasy.org/1456"
     },
     {
       "id": "CRISP",
@@ -436,7 +436,7 @@
         "lizard"
       ],
       "uniprotKeyword": "CRISP",
-      "venomZoneUrl": "https://venomzone.expasy.org/202"
+      "venomZoneUrl": "https://venomzone.expasy.org/1318"
     },
     {
       "id": "LAAO",
@@ -459,7 +459,7 @@
         "snake"
       ],
       "uniprotKeyword": "L-amino-acid oxidase",
-      "venomZoneUrl": "https://venomzone.expasy.org/210"
+      "venomZoneUrl": "https://venomzone.expasy.org/1836"
     },
     {
       "id": "DIS",
@@ -481,7 +481,7 @@
         "snake"
       ],
       "uniprotKeyword": "Disintegrin",
-      "venomZoneUrl": "https://venomzone.expasy.org/204"
+      "venomZoneUrl": "https://venomzone.expasy.org/1737"
     },
     {
       "id": "FXa_FVa",
@@ -593,7 +593,7 @@
         "cone_snail"
       ],
       "uniprotKeyword": "Conotoxin",
-      "venomZoneUrl": "https://venomzone.expasy.org/2005"
+      "venomZoneUrl": "https://venomzone.expasy.org/search?query=conotoxin"
     },
     {
       "id": "NaTx",

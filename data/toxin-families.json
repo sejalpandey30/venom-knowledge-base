@@ -10,7 +10,7 @@
     "typicalMassKda": "6–9 kDa",
     "venomGroups": ["snake"],
     "uniprotKeyword": "Three-finger toxin",
-    "venomZoneUrl": "https://venomzone.expasy.org/200"
+    "venomZoneUrl": "https://venomzone.expasy.org/1856"
   },
   {
     "id": "PLA2",
@@ -23,7 +23,7 @@
     "typicalMassKda": "13–15 kDa (monomer; higher in complexes)",
     "venomGroups": ["snake", "hymenoptera", "scorpion", "lizard"],
     "uniprotKeyword": "Phospholipase A2",
-    "venomZoneUrl": "https://venomzone.expasy.org/207"
+    "venomZoneUrl": "https://venomzone.expasy.org/1177"
   },
   {
     "id": "SVMP",
@@ -36,7 +36,7 @@
     "typicalMassKda": "20–100 kDa",
     "venomGroups": ["snake"],
     "uniprotKeyword": "Metalloprotease",
-    "venomZoneUrl": "https://venomzone.expasy.org/211"
+    "venomZoneUrl": "https://venomzone.expasy.org/1696"
   },
   {
     "id": "SVSP",
@@ -49,7 +49,7 @@
     "typicalMassKda": "26–67 kDa",
     "venomGroups": ["snake", "lizard"],
     "uniprotKeyword": "Serine protease",
-    "venomZoneUrl": "https://venomzone.expasy.org/212"
+    "venomZoneUrl": "https://venomzone.expasy.org/1736"
   },
   {
     "id": "CTL",
@@ -62,7 +62,7 @@
     "typicalMassKda": "25–30 kDa (heterodimer; multimers >100 kDa)",
     "venomGroups": ["snake"],
     "uniprotKeyword": "C-type lectin",
-    "venomZoneUrl": "https://venomzone.expasy.org/209"
+    "venomZoneUrl": "https://venomzone.expasy.org/2516"
   },
   {
     "id": "Kunitz",
@@ -75,7 +75,7 @@
     "typicalMassKda": "6–7 kDa",
     "venomGroups": ["snake", "spider", "scorpion", "cone_snail"],
     "uniprotKeyword": "Kunitz",
-    "venomZoneUrl": "https://venomzone.expasy.org/203"
+    "venomZoneUrl": "https://venomzone.expasy.org/1456"
   },
   {
     "id": "CRISP",
@@ -88,7 +88,7 @@
     "typicalMassKda": "24–28 kDa",
     "venomGroups": ["snake", "lizard"],
     "uniprotKeyword": "CRISP",
-    "venomZoneUrl": "https://venomzone.expasy.org/202"
+    "venomZoneUrl": "https://venomzone.expasy.org/1318"
   },
   {
     "id": "LAAO",
@@ -101,7 +101,7 @@
     "typicalMassKda": "50–65 kDa (homodimer ~110–130 kDa)",
     "venomGroups": ["snake"],
     "uniprotKeyword": "L-amino-acid oxidase",
-    "venomZoneUrl": "https://venomzone.expasy.org/210"
+    "venomZoneUrl": "https://venomzone.expasy.org/1836"
   },
   {
     "id": "DIS",
@@ -114,7 +114,7 @@
     "typicalMassKda": "4–15 kDa",
     "venomGroups": ["snake"],
     "uniprotKeyword": "Disintegrin",
-    "venomZoneUrl": "https://venomzone.expasy.org/204"
+    "venomZoneUrl": "https://venomzone.expasy.org/1737"
   },
   {
     "id": "FXa_FVa",
@@ -171,7 +171,7 @@
     "typicalMassKda": "1–5 kDa",
     "venomGroups": ["cone_snail"],
     "uniprotKeyword": "Conotoxin",
-    "venomZoneUrl": "https://venomzone.expasy.org/2005"
+    "venomZoneUrl": "https://venomzone.expasy.org/search?query=conotoxin"
   },
   {
     "id": "NaTx",

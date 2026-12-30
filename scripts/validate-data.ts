@@ -115,6 +115,7 @@ export function validateAll(): { issues: ValidationIssue[]; speciesCount: number
   }
 
   const antivenoms = new Set<string>();
+  const validAntivenoms: Array<ReturnType<typeof AntivenomSchema.parse>> = [];
   const rawAntivenoms = readJson(path.join(DATA_DIR, 'antivenoms.json'));
   if (Array.isArray(rawAntivenoms)) {
     rawAntivenoms.forEach((av, idx) => {
@@ -123,6 +124,7 @@ export function validateAll(): { issues: ValidationIssue[]; speciesCount: number
         issues.push({ level: 'error', file: `data/antivenoms.json[${idx}]`, message: parsed.error.message });
       } else {
         antivenoms.add(parsed.data.id);
+        validAntivenoms.push(parsed.data);
       }
     });
   }
@@ -203,6 +205,30 @@ export function validateAll(): { issues: ValidationIssue[]; speciesCount: number
         }
       }
     });
+  }
+
+  const speciesIds = new Set(validSpecies.map((species) => species.id));
+  for (const antivenom of validAntivenoms) {
+    for (const speciesId of antivenom.immunizingSpeciesIds) {
+      if (!speciesIds.has(speciesId)) {
+        issues.push({
+          level: 'error',
+          file: `data/antivenoms.json#${antivenom.id}`,
+          message: `immunizingSpeciesIds references unknown species "${speciesId}"`,
+        });
+      }
+    }
+    for (const refId of antivenom.refIds) {
+      if (!refs.has(refId)) {
+        issues.push({
+          level: 'error',
+          file: `data/antivenoms.json#${antivenom.id}`,
+          message: `refIds references unknown refId "${refId}"`,
+        });
+      } else {
+        usedRefIds.add(refId);
+      }
+    }
   }
 
   for (const refId of refs.keys()) {
