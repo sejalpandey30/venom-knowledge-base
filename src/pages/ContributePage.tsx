@@ -109,7 +109,7 @@ export function ContributePage() {
             Build a schema-validated JSON record for any venomous taxon (snakes, spiders, scorpions,
             cone snails, jellyfish, cephalopods, lizards, amphibians, or insects). Drop the file
             into the suggested repository folder and run{' '}
-            <Code size="inherit" style={{ whiteSpace: 'nowrap' }}>{'npm run validate && npm run build'}</Code>
+            <Code size="inherit" className="atlas-inline-code">{'npm run validate && npm run build'}</Code>
             .
           </>
         }

@@ -27,6 +27,7 @@ import { getSpeciesPublicationLinks } from '@/lib/publications';
 export function ExplorerPage() {
   const [params, setParams] = useSearchParams();
   const inputRef = useRef<HTMLInputElement>(null);
+  const detailRef = useRef<HTMLElement>(null);
 
   const [q, setQ] = useState(params.get('q') ?? '');
   const [group, setGroup] = useState(params.get('group') ?? '');
@@ -104,6 +105,19 @@ export function ExplorerPage() {
     if (slug) next.set('species', slug);
     else next.delete('species');
     setParams(next, { replace: true });
+
+    if (!slug) return;
+    const pane = detailRef.current;
+    if (!pane) return;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const isStacked = window.matchMedia?.('(max-width: 1023.98px)').matches;
+    // Stacked layouts swap the list for the profile; on desktop only pull a
+    // deeply-scrolled profile back to its top so the sticky list stays put.
+    if (isStacked || pane.getBoundingClientRect().top < 0) {
+      requestAnimationFrame(() => {
+        pane.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      });
+    }
   };
 
   const clearFilters = () => {
@@ -377,7 +391,11 @@ export function ExplorerPage() {
           )}
         </section>
 
-        <article className={`atlas-detail-pane ${selected ? '' : 'atlas-pane-hidden-mobile'}`}>
+        <article
+          ref={detailRef}
+          className={`atlas-detail-pane ${selected ? '' : 'atlas-pane-hidden-mobile'}`}
+          aria-label="Species profile"
+        >
           {selected ? (
             <SpeciesProfileView
               species={selected}

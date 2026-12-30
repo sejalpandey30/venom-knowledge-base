@@ -93,7 +93,7 @@ interface SectionHeadingProps {
   id?: string;
 }
 
-/** Numbered section heading used to open a monograph-style section. */
+/** Section heading used to open a panel; the optional index is for numbered pages. */
 export function SectionHeading({
   index,
   title,
@@ -132,6 +132,7 @@ interface LedgerCellProps {
 /** One tile in the statistics readout strip. */
 export function LedgerCell({ label, value, sub, icon }: LedgerCellProps) {
   const readout = useCountUp(value);
+  const isLong = typeof value === 'string' && value.length > 10;
   return (
     <div className="atlas-ledger-cell">
       <span className="atlas-ledger-top">
@@ -142,7 +143,7 @@ export function LedgerCell({ label, value, sub, icon }: LedgerCellProps) {
         ) : null}
         <span className="atlas-ledger-label">{label}</span>
       </span>
-      <span className="atlas-ledger-value">{readout}</span>
+      <span className={`atlas-ledger-value${isLong ? ' is-long' : ''}`}>{readout}</span>
       {sub ? <span className="atlas-ledger-sub">{sub}</span> : null}
     </div>
   );
