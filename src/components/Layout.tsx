@@ -16,6 +16,7 @@ import {
 import { Icon } from '@astryxdesign/core/Icon';
 import { DATASET, getReferenceStatusSummary } from '@/lib/dataset';
 import { useColorMode } from '@/color-mode';
+import { OVERVIEW_SECTIONS } from '@/lib/overview-sections';
 import { useScrollReveal } from '@/lib/reveal';
 import { AppLink } from '@/components/AppLink';
 import { BrandMark } from '@/components/BrandMark';
@@ -41,9 +42,12 @@ export function Layout() {
   const modeLabel = isDark ? 'Light mode' : 'Dark mode';
   const mainRef = useRef<HTMLElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
+  const progressRef = useRef<HTMLSpanElement | null>(null);
   const [navIndicator, setNavIndicator] = useState<{ top: number; height: number } | null>(
     null
   );
+  const [activeSection, setActiveSection] = useState<string>(OVERVIEW_SECTIONS[0].id);
+  const isOverview = pathname === '/';
 
   useScrollReveal(mainRef, pathname);
 
@@ -53,13 +57,107 @@ export function Layout() {
 
   useLayoutEffect(() => {
     const nav = navRef.current;
-    const active = nav?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!nav || !active) {
+    if (!nav) {
       setNavIndicator(null);
       return;
     }
-    setNavIndicator({ top: active.offsetTop + 7, height: active.offsetHeight - 14 });
+    const update = () => {
+      const active = nav.querySelector<HTMLElement>('[aria-current="page"]');
+      if (!active) {
+        setNavIndicator(null);
+        return;
+      }
+      setNavIndicator({ top: active.offsetTop + 7, height: active.offsetHeight - 14 });
+    };
+    update();
+    window.addEventListener('resize', update);
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    observer?.observe(nav);
+    return () => {
+      window.removeEventListener('resize', update);
+      observer?.disconnect();
+    };
   }, [pathname]);
+
+  // Scroll-spy for the Overview section index, which lives in the rail.
+  useEffect(() => {
+    if (!isOverview) return;
+    const main = mainRef.current;
+    const sectionIds = OVERVIEW_SECTIONS.map((section) => section.id);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const elements = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter((element): element is HTMLElement => element !== null);
+      if (elements.length === 0) return;
+      const marker = window.innerHeight * 0.38;
+      let current = elements[0].id;
+      for (const element of elements) {
+        if (element.getBoundingClientRect().top <= marker) current = element.id;
+        else break;
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = elements[elements.length - 1].id;
+      }
+      setActiveSection(current);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    const observer =
+      main && typeof MutationObserver !== 'undefined' ? new MutationObserver(schedule) : null;
+    if (main && observer) observer.observe(main, { childList: true, subtree: true });
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      observer?.disconnect();
+    };
+  }, [isOverview]);
+
+  // Slim reading-progress line pinned to the top of the main column.
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const fill = progressRef.current;
+      if (!fill) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+      fill.style.transform = `scaleX(${progress})`;
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    const observer =
+      mainRef.current && typeof MutationObserver !== 'undefined'
+        ? new MutationObserver(schedule)
+        : null;
+    if (mainRef.current && observer) {
+      observer.observe(mainRef.current, { childList: true, subtree: true });
+    }
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      observer?.disconnect();
+    };
+  }, [pathname]);
+
+  const jumpToSection = (id: string) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    setActiveSection(id);
+  };
 
   const isActive = (to: string, isEnd?: boolean) =>
     isEnd ? pathname === '/' : pathname === to || pathname.startsWith(`${to}/`);
@@ -125,6 +223,25 @@ export function Layout() {
           </nav>
         </div>
 
+        {isOverview ? (
+          <div className="lab-rail-section lab-rail-index">
+            <span className="lab-rail-label">On this page</span>
+            <nav className="lab-section-nav" aria-label="Overview sections">
+              {OVERVIEW_SECTIONS.map((section) => (
+                <button
+                  key={section.id}
+                  type="button"
+                  className="lab-section-link"
+                  aria-current={activeSection === section.id ? 'location' : undefined}
+                  onClick={() => jumpToSection(section.id)}
+                >
+                  {section.label}
+                </button>
+              ))}
+            </nav>
+          </div>
+        ) : null}
+
         <div className="lab-rail-foot">
           <div className="lab-status">
             <span className="lab-pulse" aria-hidden="true" />
@@ -151,6 +268,10 @@ export function Layout() {
       </aside>
 
       <div className="lab-column">
+        <div className="lab-progress" aria-hidden="true">
+          <span className="lab-progress-fill" ref={progressRef} />
+        </div>
+
         <header className="lab-mobilebar">
           <AppLink to="/" className="lab-brand">
             <BrandMark className="lab-brand-mark" />

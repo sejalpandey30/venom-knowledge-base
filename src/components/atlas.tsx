@@ -93,7 +93,7 @@ interface SectionHeadingProps {
   id?: string;
 }
 
-/** Numbered section heading used to open a monograph-style section. */
+/** Section heading used to open a panel; the optional index is for numbered pages. */
 export function SectionHeading({
   index,
   title,
