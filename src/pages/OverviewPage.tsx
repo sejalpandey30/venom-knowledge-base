@@ -175,9 +175,6 @@ export function OverviewPage() {
       </section>
 
       <div className="atlas-sections">
-        {/* Neutralization gaps */}
-        <NeutralizationGaps species={species} />
-
         {/* Distribution */}
         <section className="atlas-section" id="overview-distribution" data-spy-section>
           <SectionHeading
@@ -191,6 +188,9 @@ export function OverviewPage() {
             onSelectRegion={(label) => navigate(`/explorer?region=${encodeURIComponent(label)}`)}
           />
         </section>
+
+        {/* Neutralization gaps */}
+        <NeutralizationGaps species={species} />
 
         {/* Prevalence & coverage */}
         <div className="lab-grid-2" id="overview-coverage" data-spy-section>

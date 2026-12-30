@@ -1,7 +1,7 @@
 /** Section anchors on the Overview, shared by the rail scroll-spy and the page itself. */
 export const OVERVIEW_SECTIONS = [
-  { id: 'overview-gaps', label: 'Neutralization gaps' },
   { id: 'overview-distribution', label: 'Global distribution' },
+  { id: 'overview-gaps', label: 'Neutralization gaps' },
   { id: 'overview-coverage', label: 'Prevalence & coverage' },
   { id: 'overview-syndromes', label: 'Syndromes & therapeutics' },
   { id: 'overview-deep-dive', label: 'Deep-dive analytics' },
