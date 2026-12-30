@@ -71,8 +71,8 @@ export function SourcesPage() {
     <div>
       <PageIntro
         eyebrow="06 · Sources"
-        title="Verified Reference Library"
-        description="Centralized deduplicated bibliography audited against PubMed E-utilities, Europe PMC, and Crossref."
+        title="Reference Library"
+        description="Centralized bibliography with recorded metadata-verification statuses from PubMed E-utilities, Europe PMC, Crossref, or direct URL checks."
       />
 
       <section className="atlas-filters" aria-label="Filter references">

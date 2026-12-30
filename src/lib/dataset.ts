@@ -3,6 +3,18 @@ import rawDataset from '@/data/generated/dataset.json';
 
 export const DATASET = rawDataset as unknown as KnowledgeBaseDataset;
 
+export function getReferenceStatusSummary() {
+  return Object.values(DATASET.references).reduce(
+    (summary, reference) => {
+      if (reference.verification.status === 'verified') summary.verified += 1;
+      if (reference.verification.status === 'secondary') summary.secondary += 1;
+      if (reference.verification.lastVerified) summary.withVerificationDate += 1;
+      return summary;
+    },
+    { verified: 0, secondary: 0, withVerificationDate: 0 }
+  );
+}
+
 export function getToxinMap() {
   return new Map(DATASET.toxinFamilies.map((t) => [t.id, t]));
 }

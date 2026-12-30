@@ -390,8 +390,9 @@ export function ExplorerPage() {
               <Heading level={2}>Select a species to explore its profile</Heading>
               <Text color="secondary" as="p">
                 Search by scientific or common name, toxin family (<Code>3FTx</Code>,{' '}
-                <Code>PLA2</Code>, <Code>SVMP</Code>), venom type, region, or paper title. Every
-                claim links directly to its verified source.
+                <Code>PLA2</Code>, <Code>SVMP</Code>), venom type, region, or paper title. Species
+                summaries link to cited sources where available; check source status in the
+                References library.
               </Text>
             </div>
           )}

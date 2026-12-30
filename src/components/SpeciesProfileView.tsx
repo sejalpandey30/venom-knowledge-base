@@ -87,6 +87,14 @@ export function SpeciesProfileView({
   const venomGroupMap = useMemo(() => getVenomGroupMap(), []);
   const publicationLinks = useMemo(() => getSpeciesPublicationLinks(s), [s]);
   const speciesProfile = useMemo(() => getSpeciesProfile(s), [s]);
+  const extendedProfileFacts =
+    speciesProfile?.venom_facts.filter(
+      (fact) =>
+        fact &&
+        !s.summary.includes(fact) &&
+        !s.distribution.text.includes(fact) &&
+        !speciesProfile.distribution?.includes(fact)
+    ) ?? [];
 
   const jumpToRef = (refId: string) => {
     const label = refLabelMap.get(refId) ?? refId;
@@ -134,16 +142,12 @@ export function SpeciesProfileView({
   const quantifiedChartData = s.quantified.map((q) => ({
     label: `${q.toxinFamilyId} (${q.basis === 'transcriptome' ? 'RNA' : 'Prot'})`,
     population: q.population,
-    value:
-      q.percentage !== undefined
-        ? q.percentage
-        : q.minPct !== undefined && q.maxPct !== undefined
-          ? (q.minPct + q.maxPct) / 2
-          : 0,
+    value: q.percentage ?? q.maxPct ?? q.minPct ?? 0,
     display:
       q.percentage !== undefined
         ? `${q.percentage}%`
         : `${q.minPct ?? '?'}–${q.maxPct ?? '?'}%`,
+    refId: q.refId,
   }));
 
   const iucn = s.iucnStatus ?? s.fieldGuide?.iucnStatus;
@@ -167,7 +171,9 @@ export function SpeciesProfileView({
       ? ([['sec-rx', 'Therapeutics']] as Array<[string, string]>)
       : []),
     ['sec-av', 'Antivenom'],
-    ...(speciesProfile ? ([['sec-profile-notes', 'Natural History']] as Array<[string, string]>) : []),
+    ...(speciesProfile
+      ? ([['sec-profile-notes', 'Extended Natural History']] as Array<[string, string]>)
+      : []),
     ...(publicationLinks.direct.length > 0 || publicationLinks.related.length > 0
       ? ([['sec-publications', 'Publications']] as Array<[string, string]>)
       : []),
@@ -182,7 +188,7 @@ export function SpeciesProfileView({
     ['Clinical', s.completeness.clinical],
     ['Genome', s.completeness.genome],
     ['Antivenom', s.completeness.antivenom],
-    ['Refs ≥75%', s.completeness.verifiedRefs],
+    ['Refs ≥75% verified / secondary', s.completeness.verifiedRefs],
   ];
 
   const renderEntryTitle = (id: string, title: ReactNode, note?: ReactNode) => (
@@ -221,12 +227,6 @@ export function SpeciesProfileView({
             )}
             {iucn && <ToneBadge label={`IUCN: ${iucn}`} tone={iucnTone(iucn)} />}
             <AntivenomBadge status={s.antivenom.hasEffectiveAntivenom} />
-            {s.uniprotData && s.uniprotData.reviewedVenomProteins > 0 && (
-              <Badge
-                variant="info"
-                label={`UniProt: ${s.uniprotData.reviewedVenomProteins} reviewed`}
-              />
-            )}
           </div>
           <Heading level={isPageTitle ? 1 : 2} className="atlas-profile-name">
             {s.scientificName}
@@ -367,7 +367,7 @@ export function SpeciesProfileView({
           <span>Profile Completeness</span>
           <span className="atlas-completeness-meta">
             <strong>{s.completeness.score}%</strong> · {s.verifiedRefCount}/{s.totalRefCount}{' '}
-            verified refs
+            verified / secondary refs
           </span>
         </div>
         <ProgressBar label="Profile completeness" value={s.completeness.score} isLabelHidden />
@@ -491,7 +491,7 @@ export function SpeciesProfileView({
               <TableRow isHeaderRow>
                 <TableHeaderCell>Population / Scope</TableHeaderCell>
                 <TableHeaderCell>Finding</TableHeaderCell>
-                <TableHeaderCell>Source</TableHeaderCell>
+                <TableHeaderCell>Source citation</TableHeaderCell>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -545,12 +545,10 @@ export function SpeciesProfileView({
                     tickLine={false}
                   />
                   <Tooltip
-                    formatter={(val: number, _name, item) => [
-                      `${val}%`,
-                      (item?.payload as { display?: string } | undefined)?.display
-                        ? `Reported share (${(item?.payload as { display?: string }).display})`
-                        : 'Reported share',
-                    ]}
+                    formatter={(val: number, _name, item) => {
+                      const payload = item?.payload as { display?: string } | undefined;
+                      return [payload?.display ?? `${val}%`, 'Reported share'];
+                    }}
                     labelFormatter={(label, payload) => {
                       const population = (
                         payload?.[0]?.payload as { population?: string } | undefined
@@ -572,18 +570,30 @@ export function SpeciesProfileView({
                 </BarChart>
               </ResponsiveContainer>
             </div>
+            <p className="atlas-entry-note">
+              For ranges, bars end at the reported upper bound; hover to see the full reported
+              value. Protein and transcript measurements use different bases.
+            </p>
+            <p className="atlas-entry-note">
+              Sources: {renderCites([...new Set(quantifiedChartData.map((item) => item.refId))])}
+            </p>
           </div>
         )}
 
         {s.notableToxins.length > 0 && (
-          <div className="atlas-row">
-            <span className="atlas-entry-label atlas-entry-note">Notable toxins:</span>
-            {s.notableToxins.map((nt) => (
-              <span key={nt} className="atlas-plain-tag">
-                {nt}
-              </span>
-            ))}
-          </div>
+          <>
+            <div className="atlas-row">
+              <span className="atlas-entry-label atlas-entry-note">Notable toxins:</span>
+              {s.notableToxins.map((nt) => (
+                <span key={nt} className="atlas-plain-tag">
+                  {nt}
+                </span>
+              ))}
+            </div>
+            <p className="atlas-entry-note">
+              Per-toxin citations are not linked individually in this record.
+            </p>
+          </>
         )}
       </section>
 
@@ -594,28 +604,33 @@ export function SpeciesProfileView({
           {(s.toxicology.venomYield ||
             s.toxicology.estimatedHumanLethalDose ||
             s.toxicology.untreatedMortality) && (
-            <div className="atlas-metric-grid">
-              {s.toxicology.venomYield && (
-                <div className="atlas-ledger-cell">
-                  <span className="atlas-ledger-label">Venom yield</span>
-                  <span className="atlas-field-value">{s.toxicology.venomYield}</span>
-                </div>
-              )}
-              {s.toxicology.estimatedHumanLethalDose && (
-                <div className="atlas-ledger-cell">
-                  <span className="atlas-ledger-label">Est. human lethal dose</span>
-                  <span className="atlas-field-value">
-                    {s.toxicology.estimatedHumanLethalDose}
-                  </span>
-                </div>
-              )}
-              {s.toxicology.untreatedMortality && (
-                <div className="atlas-ledger-cell">
-                  <span className="atlas-ledger-label">Untreated mortality</span>
-                  <span className="atlas-field-value">{s.toxicology.untreatedMortality}</span>
-                </div>
-              )}
-            </div>
+            <>
+              <div className="atlas-metric-grid">
+                {s.toxicology.venomYield && (
+                  <div className="atlas-ledger-cell">
+                    <span className="atlas-ledger-label">Venom yield</span>
+                    <span className="atlas-field-value">{s.toxicology.venomYield}</span>
+                  </div>
+                )}
+                {s.toxicology.estimatedHumanLethalDose && (
+                  <div className="atlas-ledger-cell">
+                    <span className="atlas-ledger-label">Est. human lethal dose</span>
+                    <span className="atlas-field-value">
+                      {s.toxicology.estimatedHumanLethalDose}
+                    </span>
+                  </div>
+                )}
+                {s.toxicology.untreatedMortality && (
+                  <div className="atlas-ledger-cell">
+                    <span className="atlas-ledger-label">Untreated mortality</span>
+                    <span className="atlas-field-value">{s.toxicology.untreatedMortality}</span>
+                  </div>
+                )}
+              </div>
+              <p className="atlas-entry-note">
+                Individual citations are not linked to these summary values in this record.
+              </p>
+            </>
           )}
           {s.toxicology.ld50.length > 0 && (
             <div className="atlas-table-scroll">
@@ -636,7 +651,13 @@ export function SpeciesProfileView({
                       <TableCell>
                         {[entry.model, entry.note].filter(Boolean).join(' · ') || '—'}
                       </TableCell>
-                      <TableCell>{renderCites(entry.refIds)}</TableCell>
+                      <TableCell>
+                        {entry.refIds.length > 0 ? (
+                          renderCites(entry.refIds)
+                        ) : (
+                          <span className="atlas-entry-note">Citation not linked in this record</span>
+                        )}
+                      </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -794,15 +815,13 @@ export function SpeciesProfileView({
               {speciesProfile.distribution}
             </p>
           )}
-          {speciesProfile.venom_facts.filter((fact) => fact && !s.summary.includes(fact)).length > 0 && (
+          {extendedProfileFacts.length > 0 && (
             <div className="atlas-species-profile-facts">
-              {speciesProfile.venom_facts
-                .filter((fact) => fact && !s.summary.includes(fact))
-                .map((fact) => (
-                  <p className="atlas-note" key={fact}>
-                    {fact}
-                  </p>
-                ))}
+              {extendedProfileFacts.map((fact) => (
+                <p className="atlas-note" key={fact}>
+                  {fact}
+                </p>
+              ))}
             </div>
           )}
           {speciesProfile.attribution_note && (

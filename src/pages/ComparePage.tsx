@@ -210,7 +210,7 @@ export function ComparePage() {
                 {compared.map((s) => (
                   <TableCell key={s.id}>
                     <span className="atlas-mono">
-                      {s.completeness.score}% · {s.verifiedRefCount}/{s.totalRefCount} verified
+                      {s.completeness.score}% · {s.verifiedRefCount}/{s.totalRefCount} verified / secondary
                     </span>
                   </TableCell>
                 ))}

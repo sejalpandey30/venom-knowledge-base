@@ -2786,7 +2786,7 @@
     },
     {
       "id": 45,
-      "title": "(Title missing in source data)",
+      "title": "Chapter in Venomous Reptiles and Their Toxins: Evolution, Pathophysiology and Biodiscovery",
       "authors": "",
       "venue": "Venomous Reptiles and Their Toxins: Evolution, Pathophysiology and Biodiscovery, Oxford Press",
       "type": "Book chapter",
@@ -2801,7 +2801,7 @@
       "press": false,
       "issues": [
         "no paper-specific link",
-        "title missing"
+        "chapter title not present in source data"
       ],
       "species": [],
       "collection": "Lab publications",
