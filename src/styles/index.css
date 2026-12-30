@@ -7,21 +7,22 @@
   --atlas-panel-radius: 16px;
   --atlas-gap: 1.1rem;
 
-  /* Chart series — categorical, tuned per color scheme */
-  --atlas-series-1: light-dark(#3a660d, #c9f24f);
-  --atlas-series-2: light-dark(#0b6a86, #62d9f5);
-  --atlas-series-3: light-dark(#96590a, #f6c453);
-  --atlas-series-4: light-dark(#5b3fb0, #b9a2ff);
-  --atlas-series-5: light-dark(#a2354f, #ff9fbc);
-  --atlas-series-6: light-dark(#0f7a55, #4fe3a5);
-  --atlas-series-7: light-dark(#3d5c94, #9cc0ff);
-  --atlas-series-8: light-dark(#6f6408, #e8dc63);
+  /* Chart series — categorical, tuned per color scheme. Light values are
+     deepened so every hue clears 5:1 on white chart backgrounds. */
+  --atlas-series-1: light-dark(#3a6e06, #c9f24f);
+  --atlas-series-2: light-dark(#0a627f, #62d9f5);
+  --atlas-series-3: light-dark(#8a5208, #f6c453);
+  --atlas-series-4: light-dark(#53369f, #b9a2ff);
+  --atlas-series-5: light-dark(#96294a, #ff9fbc);
+  --atlas-series-6: light-dark(#0c6f4c, #4fe3a5);
+  --atlas-series-7: light-dark(#35548c, #9cc0ff);
+  --atlas-series-8: light-dark(#655a06, #e8dc63);
 
   /* Sequential map ramp — acid lime */
-  --atlas-density-1: light-dark(#dcebc4, #1c2c12);
-  --atlas-density-2: light-dark(#b0d184, #32491d);
-  --atlas-density-3: light-dark(#72ad3c, #5a812c);
-  --atlas-density-4: light-dark(#3a660d, #c9f24f);
+  --atlas-density-1: light-dark(#d7eabf, #1c2c12);
+  --atlas-density-2: light-dark(#a6d074, #32491d);
+  --atlas-density-3: light-dark(#67a62f, #5a812c);
+  --atlas-density-4: light-dark(#2f5f07, #c9f24f);
 
   /* Antivenom-gap map ramp — derived from semantic status tokens */
   --atlas-gap-severe: color-mix(in srgb, var(--color-error) 74%, var(--color-background-card));
@@ -42,10 +43,19 @@
 html[data-theme='dark'] {
   --atlas-glow: #c9f24f12;
   --atlas-grid-line: #ffffff08;
+  --shadow-low: 0 2px 4px #00000040, 0 8px 20px #00000033;
+  --shadow-med: 0 2px 6px #0000004d, 0 14px 36px #0000004d;
+  --shadow-high: 0 4px 10px #00000059, 0 16px 40px #00000066;
 }
 
+/* Daylight lab — a brighter paper-white wash with a lime light spill, crisp
+   ink-tinted elevation, and a quieter grid so white cards read as lifted. */
 html[data-theme='light'] {
-  --atlas-grid-line: #0c1a1208;
+  --atlas-glow: #c4f24a1f;
+  --atlas-grid-line: #0a17100a;
+  --shadow-low: 0 1px 2px #0a171011, 0 6px 16px #0a17100d;
+  --shadow-med: 0 1px 2px #0a171013, 0 12px 28px #0a171012;
+  --shadow-high: 0 2px 6px #0a17101c, 0 12px 30px #0a171024;
 }
 
 html,
@@ -818,10 +828,10 @@ mark {
 .atlas-pre {
   margin: 0;
   padding: 0.9rem 1rem;
-  border: 1px solid #1b2f24;
+  border: 1px solid light-dark(#c4d5c8, #1b2f24);
   border-radius: var(--radius-element);
-  background: light-dark(#0d1811, #060c08);
-  color: #d6e6da;
+  background: light-dark(#f1f6ef, #060c08);
+  color: light-dark(#1b2e22, #d6e6da);
   font-family: var(--font-family-code);
   font-size: 0.74rem;
   line-height: 1.6;
@@ -864,6 +874,11 @@ mark {
 
 .atlas-page-desc p {
   color: var(--color-text-secondary);
+}
+
+.atlas-inline-code {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .atlas-page-actions {
@@ -1018,6 +1033,14 @@ mark {
   letter-spacing: -0.035em;
   line-height: 1;
   color: var(--color-text-primary);
+}
+
+/* Worded readouts (e.g. "189 verified · 22 secondary") carry long unbroken
+   words; scale them down so two tiles still fit on a narrow phone. */
+.atlas-ledger-value.is-long {
+  font-size: clamp(1.1rem, 5.9vw, 1.6rem);
+  line-height: 1.12;
+  overflow-wrap: break-word;
 }
 
 .atlas-ledger-sub {
