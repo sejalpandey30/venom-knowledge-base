@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://venom-knowledge-base.vercel.app/sitemap.xml
