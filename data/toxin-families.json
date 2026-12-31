@@ -156,7 +156,7 @@
     "aliases": ["knottin", "cystine knot", "spider neurotoxin"],
     "category": "peptide",
     "primaryEffects": ["Voltage-gated Na+/Ca2+/K+ channel modulation", "Pain/paralysis"],
-    "mechanism": "Three-disulfide knot scaffold conferring high stability; foundational toxin architecture in spiders, scorpions, and cone snails (placeholder for non-snake expansion).",
+    "mechanism": "Compact peptides stabilized by a three-disulfide cystine-knot motif; members can modulate ion channels, with targets and effects varying across taxa.",
     "typicalMassKda": "3–6 kDa",
     "venomGroups": ["spider", "scorpion", "cone_snail"]
   },

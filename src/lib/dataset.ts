@@ -1,7 +1,32 @@
 import type { CompiledSpecies, KnowledgeBaseDataset, Reference } from '@/schemas';
-import rawDataset from '@/data/generated/dataset.json';
+import datasetUrl from '@/data/generated/dataset.json?url';
 
-export const DATASET = rawDataset as unknown as KnowledgeBaseDataset;
+export let DATASET: KnowledgeBaseDataset;
+
+let datasetLoad: Promise<void> | undefined;
+
+export function loadDataset(load: () => Promise<unknown> = fetchDataset): Promise<void> {
+  if (!datasetLoad) {
+    datasetLoad = load()
+      .then((rawDataset) => {
+        DATASET = rawDataset as KnowledgeBaseDataset;
+      })
+      .catch((error: unknown) => {
+        datasetLoad = undefined;
+        throw error;
+      });
+  }
+
+  return datasetLoad;
+}
+
+async function fetchDataset(): Promise<unknown> {
+  const response = await fetch(datasetUrl);
+  if (!response.ok) {
+    throw new Error(`Failed to load the knowledge-base dataset (${response.status}).`);
+  }
+  return response.json();
+}
 
 export function getReferenceStatusSummary() {
   return Object.values(DATASET.references).reduce(
