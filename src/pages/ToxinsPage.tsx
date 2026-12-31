@@ -16,7 +16,7 @@ export function ToxinsPage() {
       <PageIntro
         eyebrow="04 · Toxins"
         title="Toxin Families & Venom Types"
-        description="Mechanistic reference linking protein/peptide families and clinical envenoming syndromes directly to profiled species. Includes starter scaffolds for spiders, scorpions, and cone snails."
+        description="Mechanistic reference connecting toxin families and clinical venom types to species profiles across the current dataset."
       />
 
       <div className="atlas-sections">
@@ -111,7 +111,7 @@ export function ToxinsPage() {
                       ))
                     ) : (
                       <Text type="supporting" as="span">
-                        Ready for future non-snake species
+                        No profiled species linked yet
                       </Text>
                     )}
                     {matching.length > 8 && (

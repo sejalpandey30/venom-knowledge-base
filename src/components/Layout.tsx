@@ -314,15 +314,12 @@ export function Layout() {
               <div className="atlas-footer-note">
                 <Icon icon="warning" color="warning" size="sm" />
                 <span>
-                  <strong>Research &amp; educational reference only — not medical advice.</strong>{' '}
-                  Summaries link to cited sources where available. Citation status and recorded
-                  verification dates are shown in the Sources library; some references are
-                  secondary or have no recorded verification date. Always consult primary
-                  literature and emergency medical care for any envenoming.
+                  <strong>For research and education only — not medical advice.</strong>{' '}
+                  Consult cited sources; suspected envenoming requires urgent medical care.
                 </span>
               </div>
               <div className="atlas-footer-date">
-                Data compiled: {DATASET.generatedAt.slice(0, 10)}
+                Data: {DATASET.generatedAt.slice(0, 10)}
               </div>
             </div>
           </div>
